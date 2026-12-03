@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "MyPrompter",
+  "short_name": "Prompter",
+  "description": "Teleprompter simples, rápido e pronto para usar offline.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Teleprompter simples, rápido e pronto para usar offline.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MyPrompter">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MyPrompter</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --panel: #15161c;
+      --border: #2a2c36;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #facc15;
+      --accent-rgb: 250 204 21;
+      --focus: .1;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    .app { display: flex; flex-direction: column; width: 100%; height: 100%; height: 100dvh; padding-top: var(--safe-top); padding-bottom: var(--safe-bottom); }
+    .toolbar { z-index: 3; display: grid; gap: 8px; padding: 10px 12px; background: #121318; border-bottom: 1px solid var(--border); }
+    .actions, .controls { display: flex; align-items: center; gap: 7px; width: min(100%, 980px); margin: auto; }
+    .actions { justify-content: space-between; }
+    .actions-group { display: flex; align-items: center; gap: 6px; }
+    .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .btn { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 11px; border: 1px solid var(--border); border-radius: 10px; background: #1c1e26; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { border-color: var(--accent); background: var(--accent); color: #09090b; }
+    .btn.active { color: var(--accent); border-color: var(--accent); background: rgb(var(--accent-rgb) / .14); }
+    .btn-icon { width: 36px; padding: 0; }
+    .control { min-width: 0; display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 8px; border: 1px solid var(--border); border-radius: 10px; background: #0c0d12; }
+    .control label { color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .control input { width: 100%; min-width: 20px; accent-color: var(--accent); }
+    .value { min-width: 34px; color: var(--accent); text-align: right; font: 700 11px ui-monospace, monospace; }
+    .options { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: min(100%, 980px); margin: auto; }
+    .segments, .colors { display: flex; align-items: center; gap: 4px; }
+    .seg { min-height: 28px; padding: 0 9px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .seg.selected { background: var(--accent); color: #09090b; }
+    .swatch { width: 20px; height: 20px; padding: 0; border: 2px solid transparent; border-radius: 50%; }
+    .swatch.selected { border-color: white; box-shadow: 0 0 0 1px #555; }
+    .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+    .guide { position: absolute; z-index: 1; top: 38%; left: 50%; width: min(92%, 760px); height: 82px; transform: translate(-50%, -50%); border: 1px solid rgb(var(--accent-rgb) / .85); border-radius: 14px; background: rgb(var(--accent-rgb) / .08); pointer-events: none; }
+    .guide.solid { background: var(--accent); }
+    .reader { position: absolute; inset: 0; overflow-y: auto; padding: 0 max(5vw, 16px); scrollbar-width: none; touch-action: pan-y; }
+    .reader::-webkit-scrollbar { display: none; }
+    .track { width: min(100%, 760px); margin: 0 auto; padding: 38vh 12px 62vh; }
+    .verse { margin: 0 0 .45em; padding: 5px 8px; border-radius: 8px; color: rgb(255 255 255 / var(--focus)); font-size: clamp(24px, 5.5vw, 44px); font-weight: 750; line-height: 1.34; overflow-wrap: anywhere; cursor: pointer; }
+    .verse.current { position: relative; z-index: 2; color: var(--accent); }
+    .guide.solid ~ .reader .verse.current { color: #09090b; }
+    .reader.mirrored { transform: scaleX(-1); }
+    .reader.card-mode { overflow: hidden; }
+    .card { position: absolute; z-index: 2; top: 38%; left: 50%; width: min(90%, 760px); padding: 22px; transform: translate(-50%, -50%); border: 1px solid rgb(var(--accent-rgb) / .85); border-radius: 16px; background: rgb(var(--accent-rgb) / .08); color: var(--accent); font-size: clamp(24px, 5.5vw, 44px); font-weight: 750; line-height: 1.34; }
+    .card.solid { background: var(--accent); color: #09090b; }
+    .toast { position: fixed; z-index: 10; bottom: calc(20px + var(--safe-bottom)); left: 50%; max-width: 90vw; padding: 9px 14px; transform: translate(-50%, 12px); border: 1px solid var(--border); border-radius: 999px; background: #1c1e26; opacity: 0; transition: .18s; pointer-events: none; font-size: 13px; }
+    .toast.visible { transform: translate(-50%, 0); opacity: 1; }
+    .backdrop { position: fixed; z-index: 8; inset: 0; display: grid; place-items: center; padding: 14px; background: rgb(0 0 0 / .78); }
+    .backdrop[hidden] { display: none; }
+    .dialog { display: flex; flex-direction: column; width: min(100%, 680px); max-height: 90dvh; padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); }
+    .dialog header, .dialog footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+    .dialog footer { justify-content: flex-end; padding: 12px 0 0; }
+    .dialog h1 { margin: 0; font-size: 16px; }
+    .dialog textarea { width: 100%; min-height: 40vh; resize: vertical; padding: 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; background: #09090b; color: var(--text); line-height: 1.5; }
+    .dialog textarea:focus { border-color: var(--accent); }
+    @media (min-width: 760px) { .controls { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 380px) { .btn { padding: 0 8px; font-size: 11px; } .options { gap: 3px; } .seg { padding: 0 6px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="toolbar">
+      <div class="actions">
+        <div class="actions-group">
+          <button id="play" class="btn btn-primary" type="button">▶ Iniciar</button>
+          <button id="reset" class="btn btn-icon" type="button" aria-label="Recomeçar" title="Recomeçar">↺</button>
+        </div>
+        <div class="actions-group">
+          <button id="solid" class="btn btn-icon" type="button" aria-label="Alternar realce" title="Realce sólido">◉</button>
+          <button id="mirror" class="btn btn-icon" type="button" aria-label="Espelhar texto" title="Espelhar">⇄</button>
+          <button id="edit" class="btn" type="button">✎ Editar</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="control"><label for="speed">Velocidade</label><input id="speed" type="range" min="0.2" max="10" step="0.1" value="1"><span id="speedValue" class="value">1.0x</span></div>
+        <div class="control"><label for="focus">Foco</label><input id="focus" type="range" min="5" max="100" step="5" value="10"><span id="focusValue" class="value">10%</span></div>
+        <div class="control"><label for="fontSize">Fonte</label><input id="fontSize" type="range" min="20" max="64" step="1" value="40"><span id="fontValue" class="value">40px</span></div>
+        <div class="control"><label>Modo</label><div class="segments"><button class="seg selected" data-mode="scroll" type="button">Scroll</button><button class="seg" data-mode="card" type="button">Card</button></div><div class="colors"><button class="swatch selected" data-color="#facc15" type="button" style="background:#facc15" aria-label="Amarelo"></button><button class="swatch" data-color="#fff" type="button" style="background:#fff" aria-label="Branco"></button><button class="swatch" data-color="#38bdf8" type="button" style="background:#38bdf8" aria-label="Ciano"></button></div></div>
+      </div>
+    </header>
+    <section class="stage" aria-label="Área de leitura">
+      <div id="guide" class="guide"></div>
+      <div id="reader" class="reader"><div id="track" class="track"></div></div>
+      <div id="card" class="card" hidden></div>
+    </section>
+  </main>
+  <div id="editor" class="backdrop" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <header><h1 id="dialogTitle">Editar roteiro</h1><button id="close" class="btn btn-icon" type="button" aria-label="Fechar">✕</button></header>
+      <textarea id="script" aria-label="Texto do roteiro" placeholder="Cada linha será exibida como um trecho."></textarea>
+      <footer><button id="apply" class="btn btn-primary" type="button">Salvar roteiro</button></footer>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const initialText = [
+        "Acordo cedo antes do sol nascer,",
+        "com foco total no que preciso fazer.",
+        "Toque em qualquer trecho para centralizá-lo.",
+        "Arraste o texto para navegar livremente.",
+        "Toque em Editar e cole o seu roteiro."
+      ].join("\n");
+      const state = { text: initialText, speed: 1, focus: 10, fontSize: 40, color: "#facc15", solid: false, mirror: false, mode: "scroll" };
+      const reader = $("reader"), track = $("track"), card = $("card"), guide = $("guide");
+      let verses = [], active = 0, running = false, raf = 0, lastTime = 0, toastTimer = 0;
+
+      function notify(message) {
+        $("toast").textContent = message;
+        $("toast").classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $("toast").classList.remove("visible"), 2200);
+      }
+
+      function persist() {
+        try {
+          localStorage.setItem("myprompter-state", JSON.stringify(state));
+        } catch (error) {
+          console.error("Não foi possível salvar as preferências.", error);
+          notify("Não foi possível salvar neste dispositivo.");
+        }
+      }
+
+      function restore() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("myprompter-state") || "null");
+          if (!saved) return;
+          if (typeof saved.text === "string" && saved.text.trim()) state.text = saved.text;
+          if (Number.isFinite(saved.speed)) state.speed = Math.min(10, Math.max(.2, saved.speed));
+          if (Number.isFinite(saved.focus)) state.focus = Math.min(100, Math.max(5, saved.focus));
+          if (Number.isFinite(saved.fontSize)) state.fontSize = Math.min(64, Math.max(20, saved.fontSize));
+          if (["#facc15", "#fff", "#38bdf8"].includes(saved.color)) state.color = saved.color;
+          if (typeof saved.solid === "boolean") state.solid = saved.solid;
+          if (typeof saved.mirror === "boolean") state.mirror = saved.mirror;
+          if (["scroll", "card"].includes(saved.mode)) state.mode = saved.mode;
+        } catch (error) {
+          console.error("Preferências salvas inválidas.", error);
+        }
+      }
+
+      function render() {
+        verses = state.text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+        if (!verses.length) verses = ["Adicione seu texto em Editar."];
+        track.replaceChildren(...verses.map((text, index) => {
+          const paragraph = document.createElement("p");
+          paragraph.className = "verse";
+          paragraph.textContent = text;
+          paragraph.addEventListener("click", () => jumpTo(index));
+          return paragraph;
+        }));
+        active = Math.min(active, verses.length - 1);
+        drawSettings();
+        drawActive();
+      }
+
+      function drawSettings() {
+        document.documentElement.style.setProperty("--accent", state.color);
+        const rgb = state.color === "#facc15" ? "250 204 21" : state.color === "#38bdf8" ? "56 189 248" : "255 255 255";
+        document.documentElement.style.setProperty("--accent-rgb", rgb);
+        document.documentElement.style.setProperty("--focus", String(state.focus / 100));
+        track.style.setProperty("--verse-size", `${state.fontSize}px`);
+        document.querySelectorAll(".verse").forEach(el => { el.style.fontSize = `${state.fontSize}px`; });
+        $("speed").value = state.speed;
+        $("speedValue").textContent = `${state.speed.toFixed(1)}x`;
+        $("focus").value = state.focus;
+        $("focusValue").textContent = `${state.focus}%`;
+        $("fontSize").value = state.fontSize;
+        $("fontValue").textContent = `${state.fontSize}px`;
+        $("solid").classList.toggle("active", state.solid);
+        guide.classList.toggle("solid", state.solid);
+        $("mirror").classList.toggle("active", state.mirror);
+        reader.classList.toggle("mirrored", state.mirror);
+        reader.classList.toggle("card-mode", state.mode === "card");
+        guide.hidden = state.mode === "card";
+        card.hidden = state.mode !== "card";
+        document.querySelectorAll("[data-mode]").forEach(button => button.classList.toggle("selected", button.dataset.mode === state.mode));
+        document.querySelectorAll("[data-color]").forEach(button => button.classList.toggle("selected", button.dataset.color === state.color));
+      }
+
+      function drawActive() {
+        [...track.children].forEach((el, index) => el.classList.toggle("current", index === active));
+        card.textContent = verses[active] || "";
+        card.classList.toggle("solid", state.solid);
+      }
+
+      function jumpTo(index) {
+        active = Math.max(0, Math.min(verses.length - 1, index));
+        drawActive();
+        if (state.mode === "scroll") {
+          const element = track.children[active];
+          if (element) reader.scrollTo({ top: element.offsetTop - reader.clientHeight * .38, behavior: "smooth" });
+        }
+      }
+
+      function stop() {
+        running = false;
+        $("play").textContent = "▶ Iniciar";
+        $("play").classList.remove("active");
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      }
+
+      function tick(time) {
+        const elapsed = Math.min(.1, (time - lastTime) / 1000);
+        lastTime = time;
+        if (state.mode === "scroll") {
+          reader.scrollTop += state.speed * 38 * elapsed;
+          const middle = reader.scrollTop + reader.clientHeight * .38;
+          let closest = 0, distance = Infinity;
+          [...track.children].forEach((el, index) => {
+            const d = Math.abs(el.offsetTop + el.offsetHeight / 2 - middle);
+            if (d < distance) { distance = d; closest = index; }
+          });
+          if (closest !== active) { active = closest; drawActive(); }
+          if (reader.scrollTop + reader.clientHeight >= reader.scrollHeight - 2) {
+            stop();
+            notify("Fim do roteiro.");
+            return;
+          }
+        } else {
+          cardElapsed += elapsed;
+          if (cardElapsed > Math.max(1.2, (verses[active].length / 18 + .6) / state.speed)) {
+            cardElapsed = 0;
+            if (active >= verses.length - 1) { stop(); notify("Fim do roteiro."); return; }
+            active++;
+            drawActive();
+          }
+        }
+        raf = requestAnimationFrame(tick);
+      }
+      let cardElapsed = 0;
+      function play() {
+        if (running) { stop(); return; }
+        running = true;
+        $("play").textContent = "Ⅱ Pausar";
+        $("play").classList.add("active");
+        lastTime = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+
+      $("play").addEventListener("click", play);
+      $("reset").addEventListener("click", () => { stop(); active = 0; cardElapsed = 0; reader.scrollTo({ top: 0, behavior: "instant" }); drawActive(); });
+      $("solid").addEventListener("click", () => { state.solid = !state.solid; drawSettings(); persist(); });
+      $("mirror").addEventListener("click", () => { state.mirror = !state.mirror; drawSettings(); persist(); });
+      $("speed").addEventListener("input", event => { state.speed = Number(event.target.value); drawSettings(); persist(); });
+      $("focus").addEventListener("input", event => { state.focus = Number(event.target.value); drawSettings(); persist(); });
+      $("fontSize").addEventListener("input", event => { state.fontSize = Number(event.target.value); drawSettings(); persist(); });
+      document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => { state.mode = button.dataset.mode; drawSettings(); persist(); }));
+      document.querySelectorAll("[data-color]").forEach(button => button.addEventListener("click", () => { state.color = button.dataset.color; drawSettings(); persist(); }));
+      $("edit").addEventListener("click", () => { stop(); $("script").value = state.text; $("editor").hidden = false; $("script").focus(); });
+      $("close").addEventListener("click", () => { $("editor").hidden = true; });
+      $("editor").addEventListener("click", event => { if (event.target === $("editor")) $("editor").hidden = true; });
+      $("apply").addEventListener("click", () => {
+        const text = $("script").value.trim();
+        if (!text) { notify("Digite ou cole algum texto antes de salvar."); return; }
+        state.text = text; active = 0; render(); persist(); $("editor").hidden = true; notify("Roteiro salvo.");
+      });
+      window.addEventListener("keydown", event => {
+        if (!$("editor").hidden) { if (event.key === "Escape") $("editor").hidden = true; return; }
+        if (event.code === "Space") { event.preventDefault(); play(); }
+        if (event.key.toLowerCase() === "r") $("reset").click();
+      });
+      window.addEventListener("resize", () => drawActive());
+
+      restore();
+      render();
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.error("Falha ao registrar o service worker.", error)));
+      }
+    })();
+  </script>
+</body>
+</html>
