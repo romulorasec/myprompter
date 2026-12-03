@@ -1,297 +1,2219 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#09090b">
-  <meta name="description" content="Teleprompter simples, rápido e pronto para usar offline.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Teleprompter Pro</title>
+
+  <!-- PWA / Web App Tags (iOS & Android) -->
+  <meta name="application-name" content="Teleprompter Pro">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="MyPrompter">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>MyPrompter</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icon.svg">
+  <meta name="apple-mobile-web-app-title" content="Teleprompter Pro">
+  <meta name="theme-color" content="#09090b">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- App Icon (SVG Data URI + dynamic PNG fallback for iOS Home Screen) -->
+  <link id="appIconSvg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='48' y='184' width='416' height='144' rx='32' fill='%23facc15'/%3E%3Crect x='96' y='234' width='320' height='44' rx='22' fill='%2309090b'/%3E%3Crect x='96' y='108' width='220' height='28' rx='14' fill='%23ffffff' fill-opacity='0.25'/%3E%3Crect x='96' y='376' width='260' height='28' rx='14' fill='%23ffffff' fill-opacity='0.25'/%3E%3C/svg%3E">
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='48' y='184' width='416' height='144' rx='32' fill='%23facc15'/%3E%3Crect x='96' y='234' width='320' height='44' rx='22' fill='%2309090b'/%3E%3Crect x='96' y='108' width='220' height='28' rx='14' fill='%23ffffff' fill-opacity='0.25'/%3E%3Crect x='96' y='376' width='260' height='28' rx='14' fill='%23ffffff' fill-opacity='0.25'/%3E%3C/svg%3E">
+
+  <!-- Inline Web App Manifest -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Teleprompter%20Pro%22%2C%22short_name%22%3A%22Teleprompter%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2309090b%22%2C%22theme_color%22%3A%22%2309090b%22%2C%22orientation%22%3A%22any%22%7D">
+
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #09090b;
-      --panel: #15161c;
-      --border: #2a2c36;
+      --bg: #000000;
+      --panel: #111217;
+      --panel-border: #232630;
+      --btn-bg: #1a1d26;
+      --btn-hover: #252936;
       --text: #f4f4f5;
-      --muted: #a1a1aa;
+      --muted: #9ca3af;
       --accent: #facc15;
-      --accent-rgb: 250 204 21;
-      --focus: .1;
+      --accent-rgb: 250, 204, 21;
+      --accent-text: #09090b;
+      --focus-opacity: 0.10;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    button, input, textarea { font: inherit; }
-    button { color: inherit; cursor: pointer; }
-    .app { display: flex; flex-direction: column; width: 100%; height: 100%; height: 100dvh; padding-top: var(--safe-top); padding-bottom: var(--safe-bottom); }
-    .toolbar { z-index: 3; display: grid; gap: 8px; padding: 10px 12px; background: #121318; border-bottom: 1px solid var(--border); }
-    .actions, .controls { display: flex; align-items: center; gap: 7px; width: min(100%, 980px); margin: auto; }
-    .actions { justify-content: space-between; }
-    .actions-group { display: flex; align-items: center; gap: 6px; }
-    .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .btn { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 11px; border: 1px solid var(--border); border-radius: 10px; background: #1c1e26; font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .btn:active { transform: scale(.97); }
-    .btn-primary { border-color: var(--accent); background: var(--accent); color: #09090b; }
-    .btn.active { color: var(--accent); border-color: var(--accent); background: rgb(var(--accent-rgb) / .14); }
-    .btn-icon { width: 36px; padding: 0; }
-    .control { min-width: 0; display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 8px; border: 1px solid var(--border); border-radius: 10px; background: #0c0d12; }
-    .control label { color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
-    .control input { width: 100%; min-width: 20px; accent-color: var(--accent); }
-    .value { min-width: 34px; color: var(--accent); text-align: right; font: 700 11px ui-monospace, monospace; }
-    .options { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: min(100%, 980px); margin: auto; }
-    .segments, .colors { display: flex; align-items: center; gap: 4px; }
-    .seg { min-height: 28px; padding: 0 9px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; }
-    .seg.selected { background: var(--accent); color: #09090b; }
-    .swatch { width: 20px; height: 20px; padding: 0; border: 2px solid transparent; border-radius: 50%; }
-    .swatch.selected { border-color: white; box-shadow: 0 0 0 1px #555; }
-    .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-    .guide { position: absolute; z-index: 1; top: 38%; left: 50%; width: min(92%, 760px); height: 82px; transform: translate(-50%, -50%); border: 1px solid rgb(var(--accent-rgb) / .85); border-radius: 14px; background: rgb(var(--accent-rgb) / .08); pointer-events: none; }
-    .guide.solid { background: var(--accent); }
-    .reader { position: absolute; inset: 0; overflow-y: auto; padding: 0 max(5vw, 16px); scrollbar-width: none; touch-action: pan-y; }
-    .reader::-webkit-scrollbar { display: none; }
-    .track { width: min(100%, 760px); margin: 0 auto; padding: 38vh 12px 62vh; }
-    .verse { margin: 0 0 .45em; padding: 5px 8px; border-radius: 8px; color: rgb(255 255 255 / var(--focus)); font-size: clamp(24px, 5.5vw, 44px); font-weight: 750; line-height: 1.34; overflow-wrap: anywhere; cursor: pointer; }
-    .verse.current { position: relative; z-index: 2; color: var(--accent); }
-    .guide.solid ~ .reader .verse.current { color: #09090b; }
-    .reader.mirrored { transform: scaleX(-1); }
-    .reader.card-mode { overflow: hidden; }
-    .card { position: absolute; z-index: 2; top: 38%; left: 50%; width: min(90%, 760px); padding: 22px; transform: translate(-50%, -50%); border: 1px solid rgb(var(--accent-rgb) / .85); border-radius: 16px; background: rgb(var(--accent-rgb) / .08); color: var(--accent); font-size: clamp(24px, 5.5vw, 44px); font-weight: 750; line-height: 1.34; }
-    .card.solid { background: var(--accent); color: #09090b; }
-    .toast { position: fixed; z-index: 10; bottom: calc(20px + var(--safe-bottom)); left: 50%; max-width: 90vw; padding: 9px 14px; transform: translate(-50%, 12px); border: 1px solid var(--border); border-radius: 999px; background: #1c1e26; opacity: 0; transition: .18s; pointer-events: none; font-size: 13px; }
-    .toast.visible { transform: translate(-50%, 0); opacity: 1; }
-    .backdrop { position: fixed; z-index: 8; inset: 0; display: grid; place-items: center; padding: 14px; background: rgb(0 0 0 / .78); }
-    .backdrop[hidden] { display: none; }
-    .dialog { display: flex; flex-direction: column; width: min(100%, 680px); max-height: 90dvh; padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); }
-    .dialog header, .dialog footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
-    .dialog footer { justify-content: flex-end; padding: 12px 0 0; }
-    .dialog h1 { margin: 0; font-size: 16px; }
-    .dialog textarea { width: 100%; min-height: 40vh; resize: vertical; padding: 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; background: #09090b; color: var(--text); line-height: 1.5; }
-    .dialog textarea:focus { border-color: var(--accent); }
-    @media (min-width: 760px) { .controls { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (max-width: 380px) { .btn { padding: 0 8px; font-size: 11px; } .options { gap: 3px; } .seg { padding: 0 6px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    /* ================= TOP CONTROL BAR ================= */
+    .topbar-wrap {
+      padding: 8px 10px 6px;
+      background: linear-gradient(180deg, rgba(9,9,11,0.98) 0%, rgba(9,9,11,0.88) 100%);
+      z-index: 40;
+      flex-shrink: 0;
+    }
+
+    .topbar {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .row-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--btn-bg);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 0 14px;
+      height: 36px;
+      font-weight: 700;
+      min-width: 92px;
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid var(--panel-border);
+      flex-shrink: 0;
+    }
+
+    .btn-icon.active {
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent);
+    }
+
+    .btn-action {
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--panel-border);
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    .btn-action.active {
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent);
+    }
+
+    .spacer {
+      flex: 1;
+    }
+
+    .pill-box {
+      background: #0c0e13;
+      border: 1px solid var(--panel-border);
+      border-radius: 11px;
+      padding: 4px 8px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .pill-tag {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .pill-tag.off {
+      background: #222633;
+      color: var(--muted);
+    }
+
+    .slider-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #e4e4e7;
+      min-width: 36px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: #272b38;
+      outline: none;
+      margin: 0;
+      min-width: 40px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #09090b;
+      box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.5);
+      cursor: pointer;
+    }
+
+    .seg-group {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .seg-btn {
+      flex: 1;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 7px;
+      font-size: 12px;
+      background: transparent;
+      color: #a1a1aa;
+      font-weight: 600;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .color-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 4px;
+      flex-shrink: 0;
+    }
+
+    .color-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .color-dot.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.22);
+      transform: scale(1.06);
+    }
+
+    /* ================= SYNC & AUDIT BAR ================= */
+    .sync-bar {
+      max-width: 760px;
+      margin: 6px auto 0;
+      background: #10131c;
+      border: 1px solid #262b3b;
+      border-radius: 12px;
+      padding: 5px 8px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .sync-bar.visible {
+      display: flex;
+    }
+
+    .sync-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.12);
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .sync-btn {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      border-radius: 7px;
+      border: 1px solid #2b3142;
+      background: #181c28;
+    }
+
+    .sync-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.14);
+    }
+
+    .sync-offset {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #d4d4d8;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #181b25;
+      cursor: pointer;
+    }
+
+    .audit-strip {
+      max-width: 760px;
+      margin: 5px auto 0;
+      background: rgba(16, 20, 30, 0.92);
+      border: 1px dashed rgba(var(--accent-rgb), 0.45);
+      border-radius: 10px;
+      padding: 5px 10px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #d4d4d8;
+    }
+
+    .audit-strip.visible {
+      display: flex;
+    }
+
+    .audit-strip b {
+      color: var(--accent);
+    }
+
+    /* ================= STAGE ================= */
+    .stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .stage.mirrored .stage-flip {
+      transform: scaleX(-1);
+    }
+
+    .stage-flip {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Reading Guide Box */
+    .reading-guide {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(92vw, 760px);
+      height: 84px;
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 10;
+      border: 1.5px solid rgba(var(--accent-rgb), 0.85);
+      background: rgba(var(--accent-rgb), 0.08);
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.14);
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .reading-guide.solid {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.35);
+    }
+
+    .guide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+    }
+
+    .guide-arrow.left {
+      left: -14px;
+      border-left: 9px solid var(--accent);
+    }
+
+    .guide-arrow.right {
+      right: -14px;
+      border-right: 9px solid var(--accent);
+    }
+
+    /* Scroll Mode Layers */
+    .scroller {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      z-index: 5;
+      touch-action: pan-y;
+    }
+
+    .scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .track-inner {
+      width: min(92vw, 760px);
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+      box-sizing: border-box;
+    }
+
+    .verse {
+      margin: 0;
+      padding: 14px 0;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      text-align: left;
+      word-break: break-word;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .scroller .verse {
+      color: rgba(255, 255, 255, var(--focus-opacity));
+    }
+
+    /* Clipped High-Contrast Mirror Layer */
+    .highlight-viewport {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+      will-change: clip-path;
+    }
+
+    .mirror-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      will-change: transform;
+    }
+
+    .highlight-viewport .verse {
+      color: var(--accent);
+    }
+
+    .highlight-viewport.solid-text .verse {
+      color: #09090b;
+    }
+
+    .audit-badge {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 5px;
+      margin-right: 8px;
+      vertical-align: middle;
+      background: rgba(var(--accent-rgb), 0.18);
+      color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), 0.4);
+    }
+
+    body.audit-on .audit-badge {
+      display: inline-block;
+    }
+
+    .highlight-viewport.solid-text .audit-badge {
+      background: rgba(9, 9, 11, 0.15);
+      color: #09090b;
+      border-color: rgba(9, 9, 11, 0.35);
+    }
+
+    /* Card Mode Stage */
+    .card-stage {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .card-stage.active {
+      display: flex;
+    }
+
+    .card-prev, .card-next {
+      width: min(92vw, 760px);
+      padding: 10px 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, var(--focus-opacity));
+      text-align: left;
+      pointer-events: auto;
+      cursor: pointer;
+      min-height: 44px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .card-current-box {
+      width: min(92vw, 760px);
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(var(--accent-rgb), 0.85);
+      background: rgba(var(--accent-rgb), 0.08);
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.14);
+      color: var(--accent);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      text-align: left;
+      position: relative;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card-current-box.solid {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #09090b;
+      box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.35);
+    }
+
+    .card-progress-bar {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 6px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .card-current-box.solid .card-progress-bar {
+      background: rgba(9, 9, 11, 0.18);
+    }
+
+    .card-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+    }
+
+    .card-current-box.solid .card-progress-fill {
+      background: #09090b;
+    }
+
+    /* ================= TAP-SYNC RECORDING BANNER ================= */
+    .tap-rec-bar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + var(--safe-bottom));
+      transform: translateX(-50%);
+      width: min(92vw, 520px);
+      background: #141722;
+      border: 1.5px solid #ef4444;
+      border-radius: 16px;
+      padding: 12px;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+    }
+
+    .tap-rec-bar.visible {
+      display: flex;
+    }
+
+    .tap-rec-btn {
+      height: 52px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    /* ================= YOUTUBE MINI PLAYER ================= */
+    .yt-dock {
+      position: fixed;
+      right: 12px;
+      bottom: calc(12px + var(--safe-bottom));
+      width: 220px;
+      background: #11131b;
+      border: 1px solid #2b3040;
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 50;
+      display: none;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.7);
+    }
+
+    .yt-dock.visible {
+      display: block;
+    }
+
+    .yt-dock.minimized .yt-frame-wrap {
+      height: 0;
+      overflow: hidden;
+    }
+
+    .yt-dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      background: #181c28;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e4e4e7;
+    }
+
+    .yt-frame-wrap {
+      width: 220px;
+      height: 124px;
+      background: #000;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(96vw, 620px);
+      max-height: 88vh;
+      background: #12141c;
+      border: 1px solid #282d3d;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid #232736;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid #232736;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: #090b10;
+      color: #f4f4f5;
+      border: 1px solid #2a2f40;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 240px;
+      resize: vertical;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #0b0d13;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid #232736;
+    }
+
+    .tab-btn {
+      height: 32px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: transparent;
+      color: #a1a1aa;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #09090b;
+      font-weight: 700;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .lrc-result {
+      background: #0d1018;
+      border: 1px solid #252a3a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lrc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .lrc-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hint-box {
+      font-size: 12.5px;
+      color: #a1a1aa;
+      background: #0c0f17;
+      border: 1px solid #232838;
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #181c28;
+      color: #f4f4f5;
+      border: 1px solid rgba(var(--accent-rgb), 0.55);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Offscreen measurement node */
+    #measureNode {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      visibility: hidden;
+      pointer-events: none;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      word-break: break-word;
+    }
+
+    @media (max-width: 440px) {
+      .btn-primary { min-width: 82px; padding: 0 10px; font-size: 12.5px; }
+      .btn-action { padding: 0 8px; font-size: 12px; }
+      .pill-box { padding: 4px 6px; gap: 5px; }
+      .slider-val { min-width: 32px; font-size: 11.5px; }
+    }
   </style>
 </head>
 <body>
-  <main class="app">
-    <header class="toolbar">
-      <div class="actions">
-        <div class="actions-group">
-          <button id="play" class="btn btn-primary" type="button">▶ Iniciar</button>
-          <button id="reset" class="btn btn-icon" type="button" aria-label="Recomeçar" title="Recomeçar">↺</button>
+
+  <!-- TOP CONTROLS -->
+  <div class="topbar-wrap">
+    <div class="topbar">
+      <!-- Row 1: Play, Reset, Solid Guide, Mirror, Music, Edit -->
+      <div class="row">
+        <button id="btnPlay" class="btn-primary" title="Iniciar / Pausar">
+          <span id="playIcon">▶</span>
+          <span id="playLabel">Iniciar</span>
+        </button>
+
+        <button id="btnReset" class="btn-icon" title="Recomeçar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+
+        <div class="spacer"></div>
+
+        <button id="btnSolidGuide" class="btn-icon" title="Estilo do Realçador (Sólido / Moldura)">
+          <svg id="solidGuideIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="7"/></svg>
+        </button>
+
+        <button id="btnMirror" class="btn-icon" title="Espelhar Texto">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16l-4-4 4-4"/><path d="M17 8l4 4-4 4"/><path d="M3 12h18"/></svg>
+        </button>
+
+        <button id="btnMusic" class="btn-action" title="Sincronizar Música">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Música</span>
+        </button>
+
+        <button id="btnEdit" class="btn-action" title="Editar Texto">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Editar</span>
+        </button>
+      </div>
+
+      <!-- Row 2: Speed & Focus -->
+      <div class="row-grid-2">
+        <div class="pill-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <input id="speedRange" type="range" min="0.2" max="10.0" step="0.1" value="1.0">
+          <span id="speedVal" class="slider-val">1.0x</span>
         </div>
-        <div class="actions-group">
-          <button id="solid" class="btn btn-icon" type="button" aria-label="Alternar realce" title="Realce sólido">◉</button>
-          <button id="mirror" class="btn btn-icon" type="button" aria-label="Espelhar texto" title="Espelhar">⇄</button>
-          <button id="edit" class="btn" type="button">✎ Editar</button>
+
+        <div class="pill-box">
+          <button id="btnFocusToggle" class="pill-tag">Foco</button>
+          <input id="focusRange" type="range" min="0" max="100" step="1" value="10">
+          <span id="focusVal" class="slider-val">10%</span>
         </div>
       </div>
-      <div class="controls">
-        <div class="control"><label for="speed">Velocidade</label><input id="speed" type="range" min="0.2" max="10" step="0.1" value="1"><span id="speedValue" class="value">1.0x</span></div>
-        <div class="control"><label for="focus">Foco</label><input id="focus" type="range" min="5" max="100" step="5" value="10"><span id="focusValue" class="value">10%</span></div>
-        <div class="control"><label for="fontSize">Fonte</label><input id="fontSize" type="range" min="20" max="64" step="1" value="40"><span id="fontValue" class="value">40px</span></div>
-        <div class="control"><label>Modo</label><div class="segments"><button class="seg selected" data-mode="scroll" type="button">Scroll</button><button class="seg" data-mode="card" type="button">Card</button></div><div class="colors"><button class="swatch selected" data-color="#facc15" type="button" style="background:#facc15" aria-label="Amarelo"></button><button class="swatch" data-color="#fff" type="button" style="background:#fff" aria-label="Branco"></button><button class="swatch" data-color="#38bdf8" type="button" style="background:#38bdf8" aria-label="Ciano"></button></div></div>
+
+      <!-- Row 3: Line Mode & Animation Mode + Colors -->
+      <div class="row-grid-2">
+        <div class="pill-box">
+          <div class="seg-group" id="lineModeGroup">
+            <button class="seg-btn active" data-lines="auto">Auto</button>
+            <button class="seg-btn" data-lines="1">1L</button>
+            <button class="seg-btn" data-lines="2">2L</button>
+            <button class="seg-btn" data-lines="3">3L</button>
+          </div>
+        </div>
+
+        <div class="pill-box">
+          <div class="seg-group" id="animModeGroup" style="flex:1">
+            <button class="seg-btn active" data-mode="scroll">Scroll</button>
+            <button class="seg-btn" data-mode="card">Card</button>
+          </div>
+          <div class="color-dots">
+            <button class="color-dot active" data-color="#facc15" data-rgb="250, 204, 21" style="background:#facc15" title="Amarelo"></button>
+            <button class="color-dot" data-color="#ffffff" data-rgb="255, 255, 255" style="background:#ffffff" title="Branco"></button>
+            <button class="color-dot" data-color="#38bdf8" data-rgb="56, 189, 248" style="background:#38bdf8" title="Ciano"></button>
+          </div>
+        </div>
       </div>
-    </header>
-    <section class="stage" aria-label="Área de leitura">
-      <div id="guide" class="guide"></div>
-      <div id="reader" class="reader"><div id="track" class="track"></div></div>
-      <div id="card" class="card" hidden></div>
-    </section>
-  </main>
-  <div id="editor" class="backdrop" hidden>
-    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
-      <header><h1 id="dialogTitle">Editar roteiro</h1><button id="close" class="btn btn-icon" type="button" aria-label="Fechar">✕</button></header>
-      <textarea id="script" aria-label="Texto do roteiro" placeholder="Cada linha será exibida como um trecho."></textarea>
-      <footer><button id="apply" class="btn btn-primary" type="button">Salvar roteiro</button></footer>
-    </section>
+    </div>
+
+    <!-- Sync Control Bar -->
+    <div id="syncBar" class="sync-bar">
+      <span id="syncClock" class="sync-clock">00:00.0</span>
+      <button id="btnOffsetMinus" class="sync-btn">-0.5s</button>
+      <span id="syncOffsetVal" class="sync-offset" title="Toque para zerar o offset">0.0s</span>
+      <button id="btnOffsetPlus" class="sync-btn">+0.5s</button>
+      <button id="btnResync" class="sync-btn" style="color:var(--accent);border-color:rgba(var(--accent-rgb),0.45)">◎ Re-sync</button>
+      <div class="spacer"></div>
+      <button id="btnAudit" class="sync-btn">Auditar</button>
+      <button id="btnExitSync" class="sync-btn" title="Desativar modo sincronizado">✕</button>
+    </div>
+
+    <!-- Live Audit Diagnostic Strip -->
+    <div id="auditStrip" class="audit-strip">
+      <span>Origem: <b id="auditOrigin">Manual</b></span>
+      <span>Verso: <b id="auditVerse">1/1</b></span>
+      <span>Áudio: <b id="auditAudio">00:00.0</b></span>
+      <span>Efetivo: <b id="auditEff">00:00.0</b></span>
+      <span>Alvo: <b id="auditTarget">--:--.-</b></span>
+    </div>
   </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- MAIN STAGE -->
+  <div id="stage" class="stage">
+    <div class="stage-flip">
+      <!-- Reading Guide (Scroll Mode) -->
+      <div id="readingGuide" class="reading-guide">
+        <div class="guide-arrow left"></div>
+        <div class="guide-arrow right"></div>
+      </div>
+
+      <!-- Base Dimmed Scroll Layer -->
+      <div id="scroller" class="scroller">
+        <div id="promptTrack" class="track-inner"></div>
+      </div>
+
+      <!-- Clipped Highlight Mirror Layer -->
+      <div id="highlightViewport" class="highlight-viewport">
+        <div id="mirrorTrack" class="mirror-track">
+          <div id="mirrorInner" class="track-inner"></div>
+        </div>
+      </div>
+
+      <!-- Card Mode Stage -->
+      <div id="cardStage" class="card-stage">
+        <div id="cardPrev" class="card-prev"></div>
+        <div id="cardCurrentBox" class="card-current-box">
+          <div id="cardCurrentText"></div>
+          <div class="card-progress-bar">
+            <div id="cardProgressFill" class="card-progress-fill"></div>
+          </div>
+        </div>
+        <div id="cardNext" class="card-next"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAP-SYNC RECORDING BAR -->
+  <div id="tapRecBar" class="tap-rec-bar">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+      <span style="color:#f87171;font-weight:700;">● GRAVANDO TEMPOS (TAP-SYNC)</span>
+      <span id="tapRecStatus" style="font-family:monospace;color:#e4e4e7;">Verso 1 / 1 • 00:00.0</span>
+    </div>
+    <button id="btnTapMark" class="tap-rec-btn">TOCAR PARA MARCAR PRÓXIMO VERSO</button>
+    <div style="display:flex;gap:8px;">
+      <button id="btnTapSave" class="btn-action" style="flex:1;background:var(--accent);color:#09090b;border:none;font-weight:700;">Salvar Tempos</button>
+      <button id="btnTapCancel" class="btn-action" style="flex:1;">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- YOUTUBE MINI-PLAYER DOCK -->
+  <div id="ytDock" class="yt-dock">
+    <div class="yt-dock-header">
+      <span>▶ YouTube Sync</span>
+      <div style="display:flex;gap:4px;">
+        <button id="btnYtMin" class="sync-btn" style="height:22px;padding:0 6px;">_</button>
+        <button id="btnYtClose" class="sync-btn" style="height:22px;padding:0 6px;">✕</button>
+      </div>
+    </div>
+    <div class="yt-frame-wrap">
+      <div id="ytPlayerContainer"></div>
+    </div>
+  </div>
+
+  <!-- EDIT TEXT MODAL -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Editar Roteiro / Letra</h3>
+        <button id="btnCloseEdit" class="btn-icon" style="width:30px;height:30px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="textStats" style="font-size:12px;color:#9ca3af;">0 versos • 0 palavras</span>
+          <div style="display:flex;gap:6px;">
+            <button id="btnPaste" class="btn-action" style="height:32px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+              <span>Colar</span>
+            </button>
+            <button id="btnClearText" class="btn-action" style="height:32px;color:#f87171;">Limpar</button>
+          </div>
+        </div>
+        <textarea id="scriptInput" placeholder="Digite ou cole sua letra aqui... (suporta formato .LRC com [00:15.40])"></textarea>
+      </div>
+      <div class="modal-footer">
+        <span style="font-size:11.5px;color:#9ca3af;">Dica: cada linha vira um trecho independente.</span>
+        <button id="btnSaveScript" class="btn-primary">Salvar e Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC SYNC MODAL -->
+  <div id="musicModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Sincronização Musical</h3>
+        <button id="btnCloseMusic" class="btn-icon" style="width:30px;height:30px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tabSearch">1. Buscar Tempos</button>
+          <button class="tab-btn" data-tab="tabAudio">2. Áudio</button>
+          <button class="tab-btn" data-tab="tabTap">3. Tap-Sync</button>
+        </div>
+
+        <!-- TAB 1: LRCLIB SEARCH -->
+        <div id="tabSearch" class="tab-panel active">
+          <div style="display:flex;gap:6px;">
+            <input id="lrcQuery" type="text" placeholder="Ex: Legião Urbana Tempo Perdido">
+            <button id="btnLrcSearch" class="btn-primary" style="min-width:86px;height:44px;">Buscar</button>
+          </div>
+          <div id="lrcStatus" class="hint-box">
+            Busca gratuita e aberta na base <b>LRCLIB</b> (sem login). Você pode importar a letra sincronizada ou aplicar só os tempos na letra que já colocou no editor.
+          </div>
+          <div id="lrcResults" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <!-- TAB 2: AUDIO SOURCE -->
+        <div id="tabAudio" class="tab-panel">
+          <div class="hint-box">
+            <b>Modo YouTube:</b> Cole um link do YouTube / YouTube Music para sincronizar automaticamente o relógio, play, pause e saltos por toque.
+          </div>
+          <div style="display:flex;gap:6px;">
+            <input id="ytUrlInput" type="text" placeholder="https://www.youtube.com/watch?v=...">
+            <button id="btnLoadYt" class="btn-primary" style="min-width:96px;height:44px;">Carregar</button>
+          </div>
+          <div class="hint-box">
+            <b>Modo Externo (Spotify / Apple Music / Caixa de som):</b> Se preferir tocar a música fora do app, ative o cronômetro interno e use <b>-0.5s / +0.5s</b> ou <b>◎ Re-sync</b> para cravar o tempo ao vivo.
+          </div>
+          <button id="btnUseExternal" class="btn-action" style="height:40px;width:100%;">Usar Modo Externo (Cronômetro Sincronizado)</button>
+        </div>
+
+        <!-- TAB 3: TAP-SYNC -->
+        <div id="tabTap" class="tab-panel">
+          <div class="hint-box">
+            Ideal para músicas autorais, acústicas ou ao vivo. Dê play na música (no YouTube carregado ou externamente) e toque no botão vermelho cada vez que o próximo verso começar.
+          </div>
+          <button id="btnStartTapSync" class="btn-primary" style="width:100%;height:44px;">Iniciar Gravação de Tempos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="measureNode"></div>
+
   <script>
     (() => {
-      "use strict";
-      const $ = (id) => document.getElementById(id);
-      const initialText = [
+      /* ================= DYNAMIC PNG ICON FOR iOS HOME SCREEN ================= */
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180; c.height = 180;
+        const ctx = c.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#09090b';
+          ctx.fillRect(0, 0, 180, 180);
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(18, 64, 144, 52, 14) : ctx.rect(18, 64, 144, 52);
+          ctx.fill();
+          ctx.fillStyle = '#09090b';
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(34, 82, 112, 16, 8) : ctx.rect(34, 82, 112, 16);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.28)';
+          ctx.fillRect(34, 36, 84, 10);
+          ctx.fillRect(34, 134, 96, 10);
+          document.getElementById('appleTouchIcon').href = c.toDataURL('image/png');
+        }
+      } catch (e) {}
+
+      /* ================= DEFAULT SCRIPT ================= */
+      const DEFAULT_SCRIPT = [
         "Acordo cedo antes do sol nascer,",
-        "com foco total no que preciso fazer.",
-        "Toque em qualquer trecho para centralizá-lo.",
-        "Arraste o texto para navegar livremente.",
-        "Toque em Editar e cole o seu roteiro."
+        "com foco total no que eu quero fazer.",
+        "Saio de casa pra tentar vencer,",
+        "cada passo certo me faz crescer.",
+        "Sem olhar pra trás, sigo na direção,",
+        "com a mente firme e o ritmo na mão.",
+        "Se o tempo acelerar, eu mantenho a visão,",
+        "cada palavra entra no compasso da canção."
       ].join("\n");
-      const state = { text: initialText, speed: 1, focus: 10, fontSize: 40, color: "#facc15", solid: false, mirror: false, mode: "scroll" };
-      const reader = $("reader"), track = $("track"), card = $("card"), guide = $("guide");
-      let verses = [], active = 0, running = false, raf = 0, lastTime = 0, toastTimer = 0;
 
-      function notify(message) {
-        $("toast").textContent = message;
-        $("toast").classList.add("visible");
+      /* ================= STATE ================= */
+      const STORAGE_KEY = "teleprompter_pro_pwa_v1";
+      const state = {
+        rawText: DEFAULT_SCRIPT,
+        verses: [],
+        timestamps: [], // array of seconds (numbers) or empty
+        syncOrigin: "Manual",
+        isPlaying: false,
+        speed: 1.0,
+        focusEnabled: true,
+        focusLevel: 10, // Default 10%
+        lineMode: "auto", // auto | 1 | 2 | 3
+        animMode: "scroll", // scroll | card
+        accentColor: "#facc15",
+        accentRgb: "250, 204, 21",
+        solidGuide: false,
+        mirrored: false,
+        // Scroll engine
+        scrollFloat: 0,
+        activeIndex: 0,
+        guideHeight: 84,
+        isTouching: false,
+        touchReleaseUntil: 0,
+        // Card engine
+        cardElapsed: 0,
+        // Music Sync engine
+        syncActive: false,
+        audioSource: "external", // external | youtube
+        syncOffset: 0.0,
+        extStartPerf: 0,
+        extBaseTime: 0,
+        auditMode: false,
+        // Tap-Sync recording
+        tapRecording: false,
+        tapRecordedTimes: [],
+        tapIndex: 0,
+        tapStartPerf: 0,
+        // YouTube
+        ytPlayer: null,
+        ytReady: false,
+        ytVideoId: null
+      };
+
+      /* ================= DOM REFS ================= */
+      const $ = id => document.getElementById(id);
+      const btnPlay = $("btnPlay"), playIcon = $("playIcon"), playLabel = $("playLabel");
+      const btnReset = $("btnReset"), btnSolidGuide = $("btnSolidGuide"), solidGuideIcon = $("solidGuideIcon");
+      const btnMirror = $("btnMirror"), btnMusic = $("btnMusic"), btnEdit = $("btnEdit");
+      const speedRange = $("speedRange"), speedVal = $("speedVal");
+      const btnFocusToggle = $("btnFocusToggle"), focusRange = $("focusRange"), focusVal = $("focusVal");
+      const lineModeGroup = $("lineModeGroup"), animModeGroup = $("animModeGroup");
+      const stage = $("stage"), readingGuide = $("readingGuide"), scroller = $("scroller");
+      const promptTrack = $("promptTrack"), highlightViewport = $("highlightViewport");
+      const mirrorTrack = $("mirrorTrack"), mirrorInner = $("mirrorInner");
+      const cardStage = $("cardStage"), cardPrev = $("cardPrev"), cardCurrentBox = $("cardCurrentBox");
+      const cardCurrentText = $("cardCurrentText"), cardNext = $("cardNext"), cardProgressFill = $("cardProgressFill");
+      const syncBar = $("syncBar"), syncClock = $("syncClock"), syncOffsetVal = $("syncOffsetVal");
+      const btnOffsetMinus = $("btnOffsetMinus"), btnOffsetPlus = $("btnOffsetPlus"), btnResync = $("btnResync");
+      const btnAudit = $("btnAudit"), btnExitSync = $("btnExitSync");
+      const auditStrip = $("auditStrip"), auditOrigin = $("auditOrigin"), auditVerse = $("auditVerse");
+      const auditAudio = $("auditAudio"), auditEff = $("auditEff"), auditTarget = $("auditTarget");
+      const editModal = $("editModal"), scriptInput = $("scriptInput"), textStats = $("textStats");
+      const musicModal = $("musicModal"), lrcQuery = $("lrcQuery"), lrcStatus = $("lrcStatus"), lrcResults = $("lrcResults");
+      const ytUrlInput = $("ytUrlInput"), ytDock = $("ytDock");
+      const tapRecBar = $("tapRecBar"), tapRecStatus = $("tapRecStatus"), btnTapMark = $("btnTapMark");
+      const toastEl = $("toast"), measureNode = $("measureNode");
+
+      /* ================= PERSISTENCE ================= */
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (typeof saved.rawText === "string" && saved.rawText.trim()) state.rawText = saved.rawText;
+          if (Array.isArray(saved.timestamps)) state.timestamps = saved.timestamps;
+          if (typeof saved.syncOrigin === "string") state.syncOrigin = saved.syncOrigin;
+          if (typeof saved.speed === "number") state.speed = saved.speed;
+          if (typeof saved.focusLevel === "number") state.focusLevel = saved.focusLevel;
+          if (typeof saved.focusEnabled === "boolean") state.focusEnabled = saved.focusEnabled;
+          if (["auto", "1", "2", "3"].includes(saved.lineMode)) state.lineMode = saved.lineMode;
+          if (["scroll", "card"].includes(saved.animMode)) state.animMode = saved.animMode;
+          if (typeof saved.accentColor === "string") state.accentColor = saved.accentColor;
+          if (typeof saved.accentRgb === "string") state.accentRgb = saved.accentRgb;
+          if (typeof saved.solidGuide === "boolean") state.solidGuide = saved.solidGuide;
+          if (typeof saved.mirrored === "boolean") state.mirrored = saved.mirrored;
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            rawText: state.rawText,
+            timestamps: state.timestamps,
+            syncOrigin: state.syncOrigin,
+            speed: state.speed,
+            focusLevel: state.focusLevel,
+            focusEnabled: state.focusEnabled,
+            lineMode: state.lineMode,
+            animMode: state.animMode,
+            accentColor: state.accentColor,
+            accentRgb: state.accentRgb,
+            solidGuide: state.solidGuide,
+            mirrored: state.mirrored
+          }));
+        } catch (e) {}
+      }
+
+      /* ================= HELPERS ================= */
+      let toastTimer = null;
+      function showToast(msg, duration = 2600) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => $("toast").classList.remove("visible"), 2200);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), duration);
       }
 
-      function persist() {
-        try {
-          localStorage.setItem("myprompter-state", JSON.stringify(state));
-        } catch (error) {
-          console.error("Não foi possível salvar as preferências.", error);
-          notify("Não foi possível salvar neste dispositivo.");
+      function formatTime(sec) {
+        if (sec == null || isNaN(sec)) return "--:--.-";
+        const sign = sec < 0 ? "-" : "";
+        const s = Math.abs(sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${sign}${String(m).padStart(2, "0")}:${r < 10 ? "0" : ""}${r.toFixed(1)}`;
+      }
+
+      /* Parse text with optional LRC timestamps (supports multiple tags per line) */
+      function parseScript(text, preserveManualTimestamps = false) {
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const tagRegex = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
+        const parsedEntries = [];
+        let foundLrc = false;
+
+        for (const line of lines) {
+          const matches = [...line.matchAll(tagRegex)];
+          if (matches.length > 0) {
+            foundLrc = true;
+            const cleanText = line.replace(tagRegex, "").trim();
+            if (!cleanText) continue;
+            for (const m of matches) {
+              const mins = parseInt(m[1], 10);
+              const secs = parseInt(m[2], 10);
+              const fracStr = m[3] || "0";
+              const frac = parseInt(fracStr, 10) / (fracStr.length === 3 ? 1000 : fracStr.length === 2 ? 100 : 10);
+              parsedEntries.push({ time: mins * 60 + secs + frac, text: cleanText });
+            }
+          } else {
+            parsedEntries.push({ time: null, text: line });
+          }
+        }
+
+        if (foundLrc) {
+          const timed = parsedEntries.filter(e => e.time !== null).sort((a, b) => a.time - b.time);
+          return {
+            verses: timed.map(e => e.text),
+            timestamps: timed.map(e => e.time),
+            hasLrc: true
+          };
+        }
+
+        const verses = lines.length ? lines : ["Digite seu texto em Editar..."];
+        const timestamps = (preserveManualTimestamps && state.timestamps.length === verses.length)
+          ? [...state.timestamps]
+          : [];
+        return { verses, timestamps, hasLrc: false };
+      }
+
+      /* ================= FONT SIZING (BINARY SEARCH OFFSCREEN) ================= */
+      function computeVerseFontSize(text, containerWidth) {
+        const w = Math.max(200, containerWidth - 40);
+        if (state.lineMode === "auto") {
+          const base = Math.round(Math.max(22, Math.min(44, w * 0.068)));
+          return base;
+        }
+        const targetLines = parseInt(state.lineMode, 10);
+        measureNode.style.width = (w - 6) + "px"; // safety margin for iOS
+        measureNode.textContent = text;
+
+        let lo = 14, hi = 56, best = 18;
+        while (lo <= hi) {
+          const mid = Math.floor((lo + hi) / 2);
+          measureNode.style.fontSize = mid + "px";
+          const lineH = mid * 1.32;
+          const actualLines = Math.round(measureNode.offsetHeight / lineH);
+          if (actualLines <= targetLines) {
+            best = mid;
+            lo = mid + 1;
+          } else {
+            hi = mid - 1;
+          }
+        }
+        return best;
+      }
+
+      /* ================= BUILD TRACKS ================= */
+      function buildTracks() {
+        promptTrack.innerHTML = "";
+        mirrorInner.innerHTML = "";
+
+        const stageH = stage.clientHeight || window.innerHeight * 0.7;
+        const padV = Math.round(stageH / 2);
+        promptTrack.style.paddingTop = padV + "px";
+        promptTrack.style.paddingBottom = padV + "px";
+        mirrorInner.style.paddingTop = padV + "px";
+        mirrorInner.style.paddingBottom = padV + "px";
+
+        const trackW = Math.min(window.innerWidth * 0.92, 760);
+
+        state.verses.forEach((v, idx) => {
+          const fs = computeVerseFontSize(v, trackW);
+          const ts = state.timestamps[idx];
+          const badgeHtml = ts != null ? `<span class="audit-badge">[${formatTime(ts)}]</span>` : "";
+
+          const pBase = document.createElement("p");
+          pBase.className = "verse";
+          pBase.dataset.index = idx;
+          pBase.style.fontSize = fs + "px";
+          pBase.innerHTML = badgeHtml + escapeHtml(v);
+          pBase.addEventListener("click", () => onVerseTap(idx));
+          promptTrack.appendChild(pBase);
+
+          const pMirror = document.createElement("p");
+          pMirror.className = "verse";
+          pMirror.style.fontSize = fs + "px";
+          pMirror.innerHTML = badgeHtml + escapeHtml(v);
+          mirrorInner.appendChild(pMirror);
+        });
+
+        state.activeIndex = Math.min(state.activeIndex, Math.max(0, state.verses.length - 1));
+        snapToVerse(state.activeIndex, false);
+        updateCardView();
+        syncMirrorAndClip();
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      /* ================= VISUAL SETTINGS ================= */
+      function applyVisualSettings() {
+        document.documentElement.style.setProperty("--accent", state.accentColor);
+        document.documentElement.style.setProperty("--accent-rgb", state.accentRgb);
+        const effFocus = state.focusEnabled ? (state.focusLevel / 100) : 1.0;
+        document.documentElement.style.setProperty("--focus-opacity", effFocus.toFixed(2));
+
+        // Solid guide button & styles (unified for Scroll & Card)
+        btnSolidGuide.classList.toggle("active", state.solidGuide);
+        solidGuideIcon.setAttribute("fill", state.solidGuide ? "currentColor" : "none");
+        readingGuide.classList.toggle("solid", state.solidGuide);
+        highlightViewport.classList.toggle("solid-text", state.solidGuide);
+        cardCurrentBox.classList.toggle("solid", state.solidGuide);
+
+        // Mirror
+        btnMirror.classList.toggle("active", state.mirrored);
+        stage.classList.toggle("mirrored", state.mirrored);
+
+        // Focus pill
+        btnFocusToggle.classList.toggle("off", !state.focusEnabled);
+        focusRange.value = state.focusLevel;
+        focusVal.textContent = state.focusLevel + "%";
+
+        // Speed
+        speedRange.value = state.speed.toFixed(1);
+        speedVal.textContent = state.speed.toFixed(1) + "x";
+
+        // Mode toggles
+        lineModeGroup.querySelectorAll(".seg-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.lines === state.lineMode);
+        });
+        animModeGroup.querySelectorAll(".seg-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.mode === state.animMode);
+        });
+        document.querySelectorAll(".color-dot").forEach(d => {
+          d.classList.toggle("active", d.dataset.color === state.accentColor);
+        });
+
+        // Show Scroll vs Card stage
+        const isCard = state.animMode === "card";
+        cardStage.classList.toggle("active", isCard);
+        readingGuide.style.display = isCard ? "none" : "block";
+        scroller.style.display = isCard ? "none" : "block";
+        highlightViewport.style.display = isCard ? "none" : "block";
+
+        // Sync bar visibility
+        const hasTimestamps = state.timestamps.length === state.verses.length && state.timestamps.length > 0;
+        if (!hasTimestamps) state.syncActive = false;
+        syncBar.classList.toggle("visible", state.syncActive || state.auditMode);
+        btnMusic.classList.toggle("active", state.syncActive);
+
+        // Audit strip
+        document.body.classList.toggle("audit-on", state.auditMode);
+        btnAudit.classList.toggle("active", state.auditMode);
+        auditStrip.classList.toggle("visible", state.auditMode);
+        auditOrigin.textContent = state.syncOrigin;
+        syncOffsetVal.textContent = (state.syncOffset >= 0 ? "+" : "") + state.syncOffset.toFixed(1) + "s";
+
+        updateCardView();
+        syncMirrorAndClip();
+      }
+
+      /* ================= SCROLL & CLIP-PATH SYNC ================= */
+      function getVerseCenterScrollTop(idx) {
+        const el = promptTrack.children[idx];
+        if (!el) return 0;
+        const stageH = stage.clientHeight || 1;
+        return el.offsetTop + el.offsetHeight / 2 - stageH / 2;
+      }
+
+      function snapToVerse(idx, smooth = false) {
+        const clamped = Math.max(0, Math.min(state.verses.length - 1, idx));
+        state.activeIndex = clamped;
+        const target = Math.max(0, getVerseCenterScrollTop(clamped));
+        state.scrollFloat = target;
+        if (smooth) {
+          scroller.scrollTo({ top: target, behavior: "smooth" });
+        } else {
+          scroller.scrollTop = target;
+        }
+        syncMirrorAndClip();
+        updateCardView();
+      }
+
+      function findNearestVerseIndex() {
+        const stageH = stage.clientHeight || 1;
+        const centerY = scroller.scrollTop + stageH / 2;
+        let bestIdx = 0, bestDist = Infinity;
+        const children = promptTrack.children;
+        for (let i = 0; i < children.length; i++) {
+          const el = children[i];
+          const mid = el.offsetTop + el.offsetHeight / 2;
+          const d = Math.abs(mid - centerY);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        }
+        return bestIdx;
+      }
+
+      function syncMirrorAndClip() {
+        if (state.animMode !== "scroll") return;
+        const st = scroller.scrollTop;
+        mirrorTrack.style.transform = `translate3d(0, ${-st}px, 0)`;
+
+        const idx = findNearestVerseIndex();
+        state.activeIndex = idx;
+        const el = promptTrack.children[idx];
+        const targetH = el ? Math.max(64, el.offsetHeight + 8) : 84;
+        // Smoothly interpolate guide height without CSS transition lag
+        state.guideHeight += (targetH - state.guideHeight) * 0.28;
+        if (Math.abs(targetH - state.guideHeight) < 0.5) state.guideHeight = targetH;
+
+        const gH = Math.round(state.guideHeight);
+        readingGuide.style.height = gH + "px";
+
+        const stageW = stage.clientWidth || window.innerWidth;
+        const stageH = stage.clientHeight || window.innerHeight;
+        const gW = Math.min(stageW * 0.92, 760);
+        const topInset = Math.max(0, (stageH - gH) / 2);
+        const leftInset = Math.max(0, (stageW - gW) / 2);
+
+        highlightViewport.style.clipPath = `inset(${topInset}px ${leftInset}px ${topInset}px ${leftInset}px round 16px)`;
+        highlightViewport.style.webkitClipPath = `inset(${topInset}px ${leftInset}px ${topInset}px ${leftInset}px round 16px)`;
+      }
+
+      /* ================= CARD MODE ================= */
+      function getCardDuration(idx) {
+        if (state.syncActive && state.timestamps.length === state.verses.length) {
+          const cur = state.timestamps[idx];
+          const nxt = state.timestamps[idx + 1];
+          if (nxt != null && nxt > cur) return Math.max(0.5, nxt - cur);
+          return 4.0;
+        }
+        const txt = state.verses[idx] || "";
+        const baseSec = Math.max(1.8, (txt.length * 0.068) + 0.9);
+        return baseSec / Math.max(0.2, state.speed);
+      }
+
+      function updateCardView() {
+        const idx = state.activeIndex;
+        const prev = state.verses[idx - 1] || "";
+        const curr = state.verses[idx] || "";
+        const next = state.verses[idx + 1] || "";
+
+        const trackW = Math.min(window.innerWidth * 0.92, 760);
+        const fs = computeVerseFontSize(curr, trackW);
+        const ts = state.timestamps[idx];
+        const badgeHtml = ts != null ? `<span class="audit-badge">[${formatTime(ts)}]</span>` : "";
+
+        cardPrev.textContent = prev;
+        cardPrev.style.fontSize = Math.max(16, Math.round(fs * 0.72)) + "px";
+
+        cardCurrentText.style.fontSize = fs + "px";
+        cardCurrentText.innerHTML = badgeHtml + escapeHtml(curr);
+
+        cardNext.textContent = next;
+        cardNext.style.fontSize = Math.max(16, Math.round(fs * 0.72)) + "px";
+      }
+
+      /* ================= AUDIO CLOCK (YOUTUBE / EXTERNAL) ================= */
+      function getAudioClock() {
+        if (state.audioSource === "youtube" && state.ytPlayer && state.ytReady && typeof state.ytPlayer.getCurrentTime === "function") {
+          return state.ytPlayer.getCurrentTime() || 0;
+        }
+        if (state.isPlaying || state.tapRecording) {
+          return state.extBaseTime + (performance.now() - state.extStartPerf) / 1000;
+        }
+        return state.extBaseTime;
+      }
+
+      function setAudioClock(sec) {
+        const s = Math.max(0, sec);
+        state.extBaseTime = s;
+        state.extStartPerf = performance.now();
+        if (state.audioSource === "youtube" && state.ytPlayer && state.ytReady && typeof state.ytPlayer.seekTo === "function") {
+          state.ytPlayer.seekTo(s, true);
         }
       }
 
-      function restore() {
-        try {
-          const saved = JSON.parse(localStorage.getItem("myprompter-state") || "null");
-          if (!saved) return;
-          if (typeof saved.text === "string" && saved.text.trim()) state.text = saved.text;
-          if (Number.isFinite(saved.speed)) state.speed = Math.min(10, Math.max(.2, saved.speed));
-          if (Number.isFinite(saved.focus)) state.focus = Math.min(100, Math.max(5, saved.focus));
-          if (Number.isFinite(saved.fontSize)) state.fontSize = Math.min(64, Math.max(20, saved.fontSize));
-          if (["#facc15", "#fff", "#38bdf8"].includes(saved.color)) state.color = saved.color;
-          if (typeof saved.solid === "boolean") state.solid = saved.solid;
-          if (typeof saved.mirror === "boolean") state.mirror = saved.mirror;
-          if (["scroll", "card"].includes(saved.mode)) state.mode = saved.mode;
-        } catch (error) {
-          console.error("Preferências salvas inválidas.", error);
+      /* ================= TAP-TO-SYNC ================= */
+      function onVerseTap(idx) {
+        snapToVerse(idx, true);
+        state.cardElapsed = 0;
+        if (state.syncActive && state.timestamps[idx] != null) {
+          const targetAudio = Math.max(0, state.timestamps[idx] - state.syncOffset);
+          setAudioClock(targetAudio);
         }
       }
 
-      function render() {
-        verses = state.text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-        if (!verses.length) verses = ["Adicione seu texto em Editar."];
-        track.replaceChildren(...verses.map((text, index) => {
-          const paragraph = document.createElement("p");
-          paragraph.className = "verse";
-          paragraph.textContent = text;
-          paragraph.addEventListener("click", () => jumpTo(index));
-          return paragraph;
-        }));
-        active = Math.min(active, verses.length - 1);
-        drawSettings();
-        drawActive();
-      }
-
-      function drawSettings() {
-        document.documentElement.style.setProperty("--accent", state.color);
-        const rgb = state.color === "#facc15" ? "250 204 21" : state.color === "#38bdf8" ? "56 189 248" : "255 255 255";
-        document.documentElement.style.setProperty("--accent-rgb", rgb);
-        document.documentElement.style.setProperty("--focus", String(state.focus / 100));
-        track.style.setProperty("--verse-size", `${state.fontSize}px`);
-        document.querySelectorAll(".verse").forEach(el => { el.style.fontSize = `${state.fontSize}px`; });
-        $("speed").value = state.speed;
-        $("speedValue").textContent = `${state.speed.toFixed(1)}x`;
-        $("focus").value = state.focus;
-        $("focusValue").textContent = `${state.focus}%`;
-        $("fontSize").value = state.fontSize;
-        $("fontValue").textContent = `${state.fontSize}px`;
-        $("solid").classList.toggle("active", state.solid);
-        guide.classList.toggle("solid", state.solid);
-        $("mirror").classList.toggle("active", state.mirror);
-        reader.classList.toggle("mirrored", state.mirror);
-        reader.classList.toggle("card-mode", state.mode === "card");
-        guide.hidden = state.mode === "card";
-        card.hidden = state.mode !== "card";
-        document.querySelectorAll("[data-mode]").forEach(button => button.classList.toggle("selected", button.dataset.mode === state.mode));
-        document.querySelectorAll("[data-color]").forEach(button => button.classList.toggle("selected", button.dataset.color === state.color));
-      }
-
-      function drawActive() {
-        [...track.children].forEach((el, index) => el.classList.toggle("current", index === active));
-        card.textContent = verses[active] || "";
-        card.classList.toggle("solid", state.solid);
-      }
-
-      function jumpTo(index) {
-        active = Math.max(0, Math.min(verses.length - 1, index));
-        drawActive();
-        if (state.mode === "scroll") {
-          const element = track.children[active];
-          if (element) reader.scrollTo({ top: element.offsetTop - reader.clientHeight * .38, behavior: "smooth" });
-        }
-      }
-
-      function stop() {
-        running = false;
-        $("play").textContent = "▶ Iniciar";
-        $("play").classList.remove("active");
-        if (raf) cancelAnimationFrame(raf);
-        raf = 0;
-      }
-
-      function tick(time) {
-        const elapsed = Math.min(.1, (time - lastTime) / 1000);
-        lastTime = time;
-        if (state.mode === "scroll") {
-          reader.scrollTop += state.speed * 38 * elapsed;
-          const middle = reader.scrollTop + reader.clientHeight * .38;
-          let closest = 0, distance = Infinity;
-          [...track.children].forEach((el, index) => {
-            const d = Math.abs(el.offsetTop + el.offsetHeight / 2 - middle);
-            if (d < distance) { distance = d; closest = index; }
-          });
-          if (closest !== active) { active = closest; drawActive(); }
-          if (reader.scrollTop + reader.clientHeight >= reader.scrollHeight - 2) {
-            stop();
-            notify("Fim do roteiro.");
-            return;
+      /* ================= PLAY / PAUSE / RESET ================= */
+      function setPlaying(play) {
+        if (state.isPlaying === play) return;
+        if (play) {
+          state.extStartPerf = performance.now();
+          state.scrollFloat = scroller.scrollTop;
+          if (state.syncActive && state.audioSource === "youtube" && state.ytPlayer && state.ytReady) {
+            state.ytPlayer.playVideo();
           }
         } else {
-          cardElapsed += elapsed;
-          if (cardElapsed > Math.max(1.2, (verses[active].length / 18 + .6) / state.speed)) {
-            cardElapsed = 0;
-            if (active >= verses.length - 1) { stop(); notify("Fim do roteiro."); return; }
-            active++;
-            drawActive();
+          state.extBaseTime = getAudioClock();
+          if (state.syncActive && state.audioSource === "youtube" && state.ytPlayer && state.ytReady) {
+            state.ytPlayer.pauseVideo();
           }
         }
-        raf = requestAnimationFrame(tick);
-      }
-      let cardElapsed = 0;
-      function play() {
-        if (running) { stop(); return; }
-        running = true;
-        $("play").textContent = "Ⅱ Pausar";
-        $("play").classList.add("active");
-        lastTime = performance.now();
-        raf = requestAnimationFrame(tick);
+        state.isPlaying = play;
+        playIcon.textContent = play ? "⏸" : "▶";
+        playLabel.textContent = play ? "Pausar" : "Iniciar";
+        if (play) startLoop();
       }
 
-      $("play").addEventListener("click", play);
-      $("reset").addEventListener("click", () => { stop(); active = 0; cardElapsed = 0; reader.scrollTo({ top: 0, behavior: "instant" }); drawActive(); });
-      $("solid").addEventListener("click", () => { state.solid = !state.solid; drawSettings(); persist(); });
-      $("mirror").addEventListener("click", () => { state.mirror = !state.mirror; drawSettings(); persist(); });
-      $("speed").addEventListener("input", event => { state.speed = Number(event.target.value); drawSettings(); persist(); });
-      $("focus").addEventListener("input", event => { state.focus = Number(event.target.value); drawSettings(); persist(); });
-      $("fontSize").addEventListener("input", event => { state.fontSize = Number(event.target.value); drawSettings(); persist(); });
-      document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => { state.mode = button.dataset.mode; drawSettings(); persist(); }));
-      document.querySelectorAll("[data-color]").forEach(button => button.addEventListener("click", () => { state.color = button.dataset.color; drawSettings(); persist(); }));
-      $("edit").addEventListener("click", () => { stop(); $("script").value = state.text; $("editor").hidden = false; $("script").focus(); });
-      $("close").addEventListener("click", () => { $("editor").hidden = true; });
-      $("editor").addEventListener("click", event => { if (event.target === $("editor")) $("editor").hidden = true; });
-      $("apply").addEventListener("click", () => {
-        const text = $("script").value.trim();
-        if (!text) { notify("Digite ou cole algum texto antes de salvar."); return; }
-        state.text = text; active = 0; render(); persist(); $("editor").hidden = true; notify("Roteiro salvo.");
-      });
-      window.addEventListener("keydown", event => {
-        if (!$("editor").hidden) { if (event.key === "Escape") $("editor").hidden = true; return; }
-        if (event.code === "Space") { event.preventDefault(); play(); }
-        if (event.key.toLowerCase() === "r") $("reset").click();
-      });
-      window.addEventListener("resize", () => drawActive());
-
-      restore();
-      render();
-      if ("serviceWorker" in navigator && location.protocol !== "file:") {
-        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.error("Falha ao registrar o service worker.", error)));
+      function resetAll() {
+        setPlaying(false);
+        state.cardElapsed = 0;
+        setAudioClock(0);
+        snapToVerse(0, false);
+        cardProgressFill.style.width = "0%";
+        updateAuditDisplay(0);
       }
+
+      /* ================= MAIN ANIMATION LOOP ================= */
+      let rafId = null;
+      let lastFrameTime = 0;
+
+      function startLoop() {
+        if (rafId != null) return;
+        lastFrameTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function updateAuditDisplay(audioSec) {
+        const eff = audioSec + state.syncOffset;
+        syncClock.textContent = formatTime(audioSec);
+        if (state.auditMode) {
+          auditOrigin.textContent = state.syncOrigin;
+          auditVerse.textContent = `${state.activeIndex + 1}/${state.verses.length}`;
+          auditAudio.textContent = formatTime(audioSec);
+          auditEff.textContent = formatTime(eff);
+          const tgt = state.timestamps[state.activeIndex];
+          auditTarget.textContent = tgt != null ? formatTime(tgt) : "--:--.-";
+        }
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        const audioSec = getAudioClock();
+        updateAuditDisplay(audioSec);
+
+        if (state.tapRecording) {
+          tapRecStatus.textContent = `Verso ${state.tapIndex + 1} / ${state.verses.length} • ${formatTime(audioSec)}`;
+        }
+
+        if (state.isPlaying) {
+          if (state.syncActive && state.timestamps.length === state.verses.length) {
+            // MUSIC SYNC ENGINE
+            const effTime = audioSec + state.syncOffset;
+            let idx = 0;
+            for (let i = 0; i < state.timestamps.length; i++) {
+              if (effTime >= state.timestamps[i]) idx = i;
+              else break;
+            }
+
+            if (state.animMode === "card") {
+              if (idx !== state.activeIndex) {
+                state.activeIndex = idx;
+                updateCardView();
+              }
+              const t0 = state.timestamps[idx];
+              const t1 = state.timestamps[idx + 1] != null ? state.timestamps[idx + 1] : t0 + 4.0;
+              const pct = Math.max(0, Math.min(100, ((effTime - t0) / Math.max(0.2, t1 - t0)) * 100));
+              cardProgressFill.style.width = pct + "%";
+            } else {
+              // Scroll mode follows timestamp smoothly unless user is dragging
+              if (!state.isTouching && now > state.touchReleaseUntil) {
+                const targetTop = Math.max(0, getVerseCenterScrollTop(idx));
+                state.scrollFloat += (targetTop - state.scrollFloat) * Math.min(1, dt * 8);
+                scroller.scrollTop = state.scrollFloat;
+              }
+            }
+          } else {
+            // MANUAL SPEED ENGINE
+            if (state.animMode === "scroll") {
+              if (!state.isTouching && now > state.touchReleaseUntil) {
+                const pxPerSec = 42 * state.speed;
+                const maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+                state.scrollFloat = Math.min(maxScroll, state.scrollFloat + pxPerSec * dt);
+                scroller.scrollTop = state.scrollFloat;
+                if (state.scrollFloat >= maxScroll - 1) {
+                  setPlaying(false);
+                }
+              }
+            } else {
+              // Card mode manual timer
+              const dur = getCardDuration(state.activeIndex);
+              state.cardElapsed += dt;
+              const pct = Math.min(100, (state.cardElapsed / dur) * 100);
+              cardProgressFill.style.width = pct + "%";
+              if (state.cardElapsed >= dur) {
+                state.cardElapsed = 0;
+                if (state.activeIndex < state.verses.length - 1) {
+                  state.activeIndex++;
+                  updateCardView();
+                } else {
+                  setPlaying(false);
+                }
+              }
+            }
+          }
+        }
+
+        syncMirrorAndClip();
+
+        if (state.isPlaying || state.tapRecording || state.isTouching || now < state.touchReleaseUntil) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      /* ================= NATIVE TOUCH & SCROLL HANDLING (iOS SAFE) ================= */
+      scroller.addEventListener("touchstart", () => {
+        state.isTouching = true;
+        startLoop();
+      }, { passive: true });
+
+      scroller.addEventListener("touchmove", () => {
+        state.isTouching = true;
+        state.scrollFloat = scroller.scrollTop;
+        syncMirrorAndClip();
+      }, { passive: true });
+
+      scroller.addEventListener("touchend", () => {
+        state.isTouching = false;
+        state.touchReleaseUntil = performance.now() + 450;
+        state.scrollFloat = scroller.scrollTop;
+        startLoop();
+      }, { passive: true });
+
+      scroller.addEventListener("scroll", () => {
+        if (state.isTouching || performance.now() < state.touchReleaseUntil || !state.isPlaying) {
+          state.scrollFloat = scroller.scrollTop;
+          if (!state.isTouching && state.isPlaying) {
+            // Extend inertia grace window while scroll is still moving
+            state.touchReleaseUntil = performance.now() + 220;
+          }
+        }
+        syncMirrorAndClip();
+      }, { passive: true });
+
+      scroller.addEventListener("wheel", () => {
+        state.touchReleaseUntil = performance.now() + 400;
+        state.scrollFloat = scroller.scrollTop;
+        startLoop();
+      }, { passive: true });
+
+      /* ================= CONTROL EVENTS ================= */
+      btnPlay.addEventListener("click", () => setPlaying(!state.isPlaying));
+      btnReset.addEventListener("click", resetAll);
+
+      btnSolidGuide.addEventListener("click", () => {
+        state.solidGuide = !state.solidGuide;
+        applyVisualSettings();
+        saveState();
+      });
+
+      btnMirror.addEventListener("click", () => {
+        state.mirrored = !state.mirrored;
+        applyVisualSettings();
+        saveState();
+      });
+
+      speedRange.addEventListener("input", () => {
+        state.speed = parseFloat(speedRange.value);
+        speedVal.textContent = state.speed.toFixed(1) + "x";
+        saveState();
+      });
+
+      btnFocusToggle.addEventListener("click", () => {
+        state.focusEnabled = !state.focusEnabled;
+        applyVisualSettings();
+        saveState();
+      });
+
+      focusRange.addEventListener("input", () => {
+        state.focusLevel = parseInt(focusRange.value, 10);
+        if (!state.focusEnabled) state.focusEnabled = true;
+        applyVisualSettings();
+        saveState();
+      });
+
+      lineModeGroup.addEventListener("click", e => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.lineMode = btn.dataset.lines;
+        applyVisualSettings();
+        buildTracks();
+        saveState();
+      });
+
+      animModeGroup.addEventListener("click", e => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.animMode = btn.dataset.mode;
+        state.cardElapsed = 0;
+        applyVisualSettings();
+        if (state.animMode === "scroll") snapToVerse(state.activeIndex, false);
+        saveState();
+      });
+
+      document.querySelectorAll(".color-dot").forEach(dot => {
+        dot.addEventListener("click", () => {
+          state.accentColor = dot.dataset.color;
+          state.accentRgb = dot.dataset.rgb;
+          applyVisualSettings();
+          saveState();
+        });
+      });
+
+      cardPrev.addEventListener("click", () => {
+        if (state.activeIndex > 0) onVerseTap(state.activeIndex - 1);
+      });
+      cardNext.addEventListener("click", () => {
+        if (state.activeIndex < state.verses.length - 1) onVerseTap(state.activeIndex + 1);
+      });
+
+      /* ================= SYNC BAR EVENTS ================= */
+      btnOffsetMinus.addEventListener("click", () => {
+        state.syncOffset = Math.round((state.syncOffset - 0.5) * 10) / 10;
+        applyVisualSettings();
+      });
+      btnOffsetPlus.addEventListener("click", () => {
+        state.syncOffset = Math.round((state.syncOffset + 0.5) * 10) / 10;
+        applyVisualSettings();
+      });
+      syncOffsetVal.addEventListener("click", () => {
+        state.syncOffset = 0.0;
+        applyVisualSettings();
+        showToast("Offset zerado (0.0s)");
+      });
+      btnResync.addEventListener("click", () => {
+        const target = state.timestamps[state.activeIndex];
+        if (target == null) {
+          showToast("Nenhum timestamp no verso atual.");
+          return;
+        }
+        const audioSec = getAudioClock();
+        state.syncOffset = Math.round((target - audioSec) * 10) / 10;
+        applyVisualSettings();
+        showToast(`Re-sincronizado! Offset: ${state.syncOffset >= 0 ? "+" : ""}${state.syncOffset.toFixed(1)}s`);
+      });
+      btnAudit.addEventListener("click", () => {
+        state.auditMode = !state.auditMode;
+        applyVisualSettings();
+        buildTracks();
+      });
+      btnExitSync.addEventListener("click", () => {
+        state.syncActive = false;
+        state.auditMode = false;
+        applyVisualSettings();
+        showToast("Modo manual ativado.");
+      });
+
+      /* ================= TEXT EDITOR MODAL ================= */
+      function updateTextStats() {
+        const val = scriptInput.value.trim();
+        const lines = val ? val.split(/\r?\n/).filter(l => l.trim()).length : 0;
+        const words = val ? val.split(/\s+/).filter(Boolean).length : 0;
+        textStats.textContent = `${lines} versos • ${words} palavras`;
+      }
+
+      btnEdit.addEventListener("click", () => {
+        setPlaying(false);
+        scriptInput.value = state.rawText;
+        updateTextStats();
+        editModal.classList.add("open");
+      });
+
+      $("btnCloseEdit").addEventListener("click", () => editModal.classList.remove("open"));
+      scriptInput.addEventListener("input", updateTextStats);
+
+      $("btnClearText").addEventListener("click", () => {
+        scriptInput.value = "";
+        updateTextStats();
+        scriptInput.focus();
+      });
+
+      $("btnPaste").addEventListener("click", async () => {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          try {
+            const clip = await navigator.clipboard.readText();
+            if (clip && clip.trim()) {
+              scriptInput.value = clip;
+              updateTextStats();
+              showToast("Texto colado com sucesso!");
+              return;
+            }
+          } catch (e) {}
+        }
+        // Fallback for iOS / WebView restrictions
+        scriptInput.value = "";
+        scriptInput.focus();
+        showToast("Toque dentro da caixa e selecione 'Colar' no menu do iPhone.", 3500);
+      });
+
+      scriptInput.addEventListener("paste", () => {
+        setTimeout(() => {
+          updateTextStats();
+          showToast("Texto colado!");
+        }, 60);
+      });
+
+      $("btnSaveScript").addEventListener("click", () => {
+        const text = scriptInput.value.trim();
+        if (!text) {
+          showToast("Digite ou cole algum texto antes de salvar.");
+          return;
+        }
+        state.rawText = text;
+        const parsed = parseScript(text, false);
+        state.verses = parsed.verses;
+        state.timestamps = parsed.timestamps;
+        state.syncOrigin = parsed.hasLrc ? "LRC Manual" : "Manual";
+        state.syncActive = parsed.hasLrc;
+        state.syncOffset = 0;
+        state.activeIndex = 0;
+        setAudioClock(0);
+        buildTracks();
+        applyVisualSettings();
+        saveState();
+        editModal.classList.remove("open");
+        showToast(parsed.hasLrc ? `LRC carregado (${state.verses.length} versos sincronizados)!` : `Roteiro salvo (${state.verses.length} versos)!`);
+      });
+
+      /* ================= MUSIC SYNC MODAL ================= */
+      btnMusic.addEventListener("click", () => {
+        musicModal.classList.add("open");
+      });
+      $("btnCloseMusic").addEventListener("click", () => musicModal.classList.remove("open"));
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          $(btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      /* LRCLIB Search */
+      async function searchLrclib() {
+        const q = lrcQuery.value.trim();
+        if (!q) {
+          showToast("Digite o nome da música ou artista.");
+          return;
+        }
+        lrcStatus.textContent = "Buscando tempos na LRCLIB...";
+        lrcResults.innerHTML = "";
+        try {
+          const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(q)}`);
+          if (!res.ok) throw new Error("Falha na busca");
+          const data = await res.json();
+          const synced = data.filter(item => item.syncedLyrics);
+          if (!synced.length) {
+            lrcStatus.textContent = "Nenhuma letra sincronizada encontrada para essa busca. Tente outro termo ou use o Gravador Tap-Sync.";
+            return;
+          }
+          lrcStatus.textContent = `Encontrados ${synced.length} resultado(s) com tempos exatos:`;
+          synced.slice(0, 8).forEach(item => {
+            const card = document.createElement("div");
+            card.className = "lrc-result";
+            card.innerHTML = `
+              <div class="lrc-meta">
+                <div>
+                  <div style="font-weight:700;font-size:13.5px;">${escapeHtml(item.trackName || "Sem título")}</div>
+                  <div style="font-size:12px;color:#9ca3af;">${escapeHtml(item.artistName || "")} ${item.albumName ? "• " + escapeHtml(item.albumName) : ""}</div>
+                </div>
+                <span style="font-family:monospace;font-size:12px;color:var(--accent);">${formatTime(item.duration || 0)}</span>
+              </div>
+              <div class="lrc-actions">
+                <button class="btn-primary btn-use-full" style="height:32px;font-size:12px;flex:1;">Usar Letra + Tempos</button>
+                <button class="btn-action btn-use-times" style="height:32px;font-size:12px;flex:1;">Só Tempos na Minha Letra</button>
+              </div>
+            `;
+
+            card.querySelector(".btn-use-full").addEventListener("click", () => {
+              const parsed = parseScript(item.syncedLyrics, false);
+              if (!parsed.verses.length) {
+                showToast("Erro ao ler tempos dessa música.");
+                return;
+              }
+              setPlaying(false);
+              state.rawText = item.syncedLyrics;
+              state.verses = parsed.verses;
+              state.timestamps = parsed.timestamps;
+              state.syncOrigin = "LRCLIB (Letra + Tempos)";
+              state.syncActive = true;
+              state.syncOffset = 0;
+              state.activeIndex = 0;
+              setAudioClock(0);
+              buildTracks();
+              applyVisualSettings();
+              saveState();
+              musicModal.classList.remove("open");
+              showToast(`Letra substituída! ${state.verses.length} versos sincronizados.`);
+            });
+
+            card.querySelector(".btn-use-times").addEventListener("click", () => {
+              const parsed = parseScript(item.syncedLyrics, false);
+              if (!parsed.timestamps.length) {
+                showToast("Sem tempos válidos.");
+                return;
+              }
+              setPlaying(false);
+              const myCount = state.verses.length;
+              const srcTimes = parsed.timestamps;
+              const mapped = [];
+              for (let i = 0; i < myCount; i++) {
+                const ratio = myCount > 1 ? i / (myCount - 1) : 0;
+                const srcIdx = Math.round(ratio * (srcTimes.length - 1));
+                mapped.push(srcTimes[srcIdx]);
+              }
+              state.timestamps = mapped;
+              state.syncOrigin = "LRCLIB (Só Tempos)";
+              state.syncActive = true;
+              state.syncOffset = 0;
+              state.activeIndex = 0;
+              setAudioClock(0);
+              buildTracks();
+              applyVisualSettings();
+              saveState();
+              musicModal.classList.remove("open");
+              showToast(`Tempos aplicados na sua letra (${myCount} versos)!`);
+            });
+
+            lrcResults.appendChild(card);
+          });
+        } catch (err) {
+          lrcStatus.textContent = "Não foi possível conectar à LRCLIB. Verifique sua conexão.";
+        }
+      }
+
+      $("btnLrcSearch").addEventListener("click", searchLrclib);
+      lrcQuery.addEventListener("keydown", e => { if (e.key === "Enter") searchLrclib(); });
+
+      /* ================= YOUTUBE IFRAME API ================= */
+      function extractYouTubeId(url) {
+        const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|music\.youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/);
+        return m ? m[1] : null;
+      }
+
+      function ensureYtApi(callback) {
+        if (window.YT && window.YT.Player) {
+          callback();
+          return;
+        }
+        window.onYouTubeIframeAPIReady = callback;
+        if (!document.getElementById("ytApiScript")) {
+          const s = document.createElement("script");
+          s.id = "ytApiScript";
+          s.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(s);
+        }
+      }
+
+      $("btnLoadYt").addEventListener("click", () => {
+        const vid = extractYouTubeId(ytUrlInput.value.trim());
+        if (!vid) {
+          showToast("Cole um link válido do YouTube.");
+          return;
+        }
+        state.ytVideoId = vid;
+        state.audioSource = "youtube";
+        ytDock.classList.add("visible");
+        ytDock.classList.remove("minimized");
+
+        ensureYtApi(() => {
+          if (state.ytPlayer && typeof state.ytPlayer.loadVideoById === "function") {
+            state.ytPlayer.loadVideoById(vid);
+            state.ytReady = true;
+          } else {
+            state.ytPlayer = new YT.Player("ytPlayerContainer", {
+              height: "124",
+              width: "220",
+              videoId: vid,
+              playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+              events: {
+                onReady: () => {
+                  state.ytReady = true;
+                  showToast("YouTube pronto e sincronizado!");
+                },
+                onStateChange: e => {
+                  if (e.data === YT.PlayerState.PLAYING && !state.isPlaying) {
+                    state.isPlaying = true;
+                    playIcon.textContent = "⏸";
+                    playLabel.textContent = "Pausar";
+                    startLoop();
+                  } else if (e.data === YT.PlayerState.PAUSED && state.isPlaying) {
+                    state.isPlaying = false;
+                    playIcon.textContent = "▶";
+                    playLabel.textContent = "Iniciar";
+                  }
+                }
+              }
+            });
+          }
+        });
+
+        musicModal.classList.remove("open");
+        showToast("Carregando YouTube...");
+      });
+
+      $("btnYtMin").addEventListener("click", () => ytDock.classList.toggle("minimized"));
+      $("btnYtClose").addEventListener("click", () => {
+        if (state.ytPlayer && state.ytReady) state.ytPlayer.pauseVideo();
+        ytDock.classList.remove("visible");
+        state.audioSource = "external";
+      });
+
+      $("btnUseExternal").addEventListener("click", () => {
+        state.audioSource = "external";
+        ytDock.classList.remove("visible");
+        if (state.timestamps.length === state.verses.length && state.timestamps.length > 0) {
+          state.syncActive = true;
+        }
+        applyVisualSettings();
+        musicModal.classList.remove("open");
+        showToast("Modo Externo ativado!");
+      });
+
+      /* ================= TAP-SYNC RECORDER ================= */
+      $("btnStartTapSync").addEventListener("click", () => {
+        musicModal.classList.remove("open");
+        setPlaying(false);
+        state.tapRecording = true;
+        state.tapRecordedTimes = [0.0];
+        state.tapIndex = 0;
+        setAudioClock(0);
+        state.extStartPerf = performance.now();
+        if (state.audioSource === "youtube" && state.ytPlayer && state.ytReady) {
+          state.ytPlayer.seekTo(0, true);
+          state.ytPlayer.playVideo();
+        }
+        snapToVerse(0, false);
+        tapRecBar.classList.add("visible");
+        startLoop();
+        showToast("Gravando! Toque no botão vermelho a cada novo verso.");
+      });
+
+      function markNextTap() {
+        if (!state.tapRecording) return;
+        const t = Math.round(getAudioClock() * 100) / 100;
+        if (state.tapIndex < state.verses.length - 1) {
+          state.tapIndex++;
+          state.tapRecordedTimes[state.tapIndex] = t;
+          snapToVerse(state.tapIndex, true);
+        } else {
+          finishTapRecording(true);
+        }
+      }
+
+      function finishTapRecording(save) {
+        state.tapRecording = false;
+        tapRecBar.classList.remove("visible");
+        if (state.audioSource === "youtube" && state.ytPlayer && state.ytReady) {
+          state.ytPlayer.pauseVideo();
+        }
+        if (save && state.tapRecordedTimes.length > 0) {
+          // Fill any remaining verses
+          while (state.tapRecordedTimes.length < state.verses.length) {
+            const last = state.tapRecordedTimes[state.tapRecordedTimes.length - 1] || 0;
+            state.tapRecordedTimes.push(last + 3.0);
+          }
+          state.timestamps = state.tapRecordedTimes;
+          state.syncOrigin = "Tap-Sync";
+          state.syncActive = true;
+          state.syncOffset = 0;
+          setAudioClock(0);
+          buildTracks();
+          applyVisualSettings();
+          saveState();
+          showToast(`Tap-Sync salvo (${state.verses.length} versos)!`);
+        } else {
+          showToast("Gravação cancelada.");
+        }
+      }
+
+      btnTapMark.addEventListener("click", markNextTap);
+      $("btnTapSave").addEventListener("click", () => finishTapRecording(true));
+      $("btnTapCancel").addEventListener("click", () => finishTapRecording(false));
+
+      /* Keyboard shortcuts (Desktop / Bluetooth pedal) */
+      window.addEventListener("keydown", e => {
+        if (editModal.classList.contains("open") || musicModal.classList.contains("open")) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (state.tapRecording) markNextTap();
+          else setPlaying(!state.isPlaying);
+        }
+      });
+
+      /* ResizeObserver with debounce */
+      let resizeTimer = null;
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            buildTracks();
+            syncMirrorAndClip();
+          }, 120);
+        }).observe(stage);
+      } else {
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            buildTracks();
+            syncMirrorAndClip();
+          }, 120);
+        });
+      }
+
+      /* ================= INIT ================= */
+      loadSaved();
+      const initParsed = parseScript(state.rawText, true);
+      state.verses = initParsed.verses;
+      if (initParsed.hasLrc) {
+        state.timestamps = initParsed.timestamps;
+        state.syncActive = true;
+      }
+      buildTracks();
+      applyVisualSettings();
     })();
   </script>
 </body>
