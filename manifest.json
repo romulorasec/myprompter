@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "MyPrompter",
-  "short_name": "Prompter",
-  "description": "Teleprompter simples, rápido e pronto para usar offline.",
+  "name": "Teleprompter Pro",
+  "short_name": "Teleprompter",
+  "description": "Teleprompter com leitura automática e sincronização musical.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
