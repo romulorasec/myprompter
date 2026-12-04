@@ -401,6 +401,8 @@
 
     body:has(#tapRecBar.visible) .float-dock { display: none; }
     .float-dock:has(.offset-dock[data-expanded="true"]) .sp-fab { display: none; }
+    /* Settings opens upward over the stack, so the buttons above it step aside. */
+    .float-dock:has(.control-deck[open]) :is(.sp-fab, .offset-dock) { display: none; }
 
     .sr-only {
       position: absolute;
@@ -515,7 +517,7 @@
     .offset-dock[data-expanded="false"] .offset-panel,
     .offset-dock[data-expanded="true"] .offset-pill { display: none; }
 
-    .offset-pill, .offset-panel, .sp-fab, .sp-fab-menu {
+    .offset-pill, .offset-panel, .sp-fab, .sp-fab-menu, .settings-pill, .control-panel {
       background: rgba(32, 34, 36, 0.5);
       box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
@@ -523,10 +525,10 @@
     }
 
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .offset-pill, .offset-panel, .sp-fab, .sp-fab-menu { background: rgba(32, 34, 36, 0.94); }
+      .offset-pill, .offset-panel, .sp-fab, .sp-fab-menu, .settings-pill, .control-panel { background: rgba(32, 34, 36, 0.94); }
     }
 
-    .offset-pill {
+    .offset-pill, .settings-pill {
       position: relative;
       width: 40px;
       height: 40px;
@@ -537,12 +539,12 @@
       transition: opacity 0.2s ease, color 0.2s ease, background 0.15s ease;
     }
 
-    .offset-pill svg { display: block; margin: 0 auto; }
+    .offset-pill svg, .settings-pill svg { display: block; margin: 0 auto; }
     .offset-pill.is-set { color: var(--accent); opacity: 0.9; }
 
-    .offset-pill::after { content: ""; position: absolute; inset: -2px; }
-    .offset-pill:hover, .offset-pill:focus-visible { opacity: 1; }
-    .offset-pill:active { transform: none; background: rgba(60, 62, 64, 0.6); }
+    .offset-pill::after, .settings-pill::after { content: ""; position: absolute; inset: -2px; }
+    .offset-pill:hover, .offset-pill:focus-visible, .settings-pill:hover, .settings-pill:focus-visible { opacity: 1; }
+    .offset-pill:active, .settings-pill:active { transform: none; background: rgba(60, 62, 64, 0.6); }
 
     .offset-value {
       font-variant-numeric: tabular-nums;
@@ -1390,7 +1392,7 @@
     .app-brand {
       display: flex;
       align-items: center;
-      flex: 1;
+      flex: none;
       gap: 8px;
       min-width: 0;
       color: var(--text);
@@ -1419,17 +1421,10 @@
       display: none;
     }
 
-    .control-deck > summary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding-inline: 10px;
-      gap: 6px;
-      border-radius: 10px;
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 650;
+    .control-deck { position: relative; }
+    .control-deck > summary.settings-pill {
+      display: grid;
+      place-items: center;
       cursor: pointer;
       list-style: none;
     }
@@ -1478,29 +1473,29 @@
     .repertoire-result { color: var(--text-secondary); }
     .repertoire-result[data-status="synced"] { color: #8ae0aa; }
     .control-deck > summary::-webkit-details-marker { display: none; }
-    .control-deck[open] > summary { background: var(--surface-2); color: var(--text); }
+    .control-deck[open] > summary.settings-pill { opacity: 1; color: var(--text); }
 
     /* ================= AJUSTES PANEL (iOS grouped list) ================= */
     .control-panel {
       position: absolute;
-      top: calc(100% + 6px);
-      right: max(12px, calc((100% - 860px) / 2 + 12px));
+      right: 0;
+      bottom: calc(100% + 8px);
       width: min(calc(100vw - 24px), 380px);
-      max-height: min(calc(100dvh - var(--safe-top) - var(--safe-bottom) - 110px), 680px);
+      max-height: min(calc(100dvh - var(--safe-top) - var(--safe-bottom) - var(--media-dock-clearance, 0px) - 140px), 680px);
       overflow-y: auto;
       overscroll-behavior: contain;
       padding: 14px;
       display: grid;
       gap: 18px;
       border-radius: 22px;
-      background: #161718;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      backdrop-filter: blur(28px) saturate(160%);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
       animation: offset-panel-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-      transform-origin: top right;
+      transform-origin: bottom right;
     }
 
-    .control-deck > summary svg { flex: none; opacity: 0.9; }
 
     .quick-actions { display: flex; gap: 8px; }
 
@@ -1707,9 +1702,10 @@
       min-width: 0;
     }
 
-    .now-playing { justify-content: space-between; }
+    .masthead .now-playing { flex: 1; justify-content: flex-end; min-width: 0; }
+    .masthead .now-playing:not(:has(.visible)) { visibility: hidden; }
     .sync-live-pill {
-      max-width: none;
+      max-width: 100%;
       border: none;
       padding: 0;
       border-radius: 0;
@@ -1722,6 +1718,22 @@
     #syncLiveTrack { overflow: hidden; text-overflow: ellipsis; }
     .sync-live-pill svg { color: #63da91; flex: none; }
     .sync-clock { padding: 0; background: transparent; border: none; color: var(--text-secondary); }
+    /* Song time: quiet, top-right of the lyrics, inside the faded edge. */
+    .stage-clock {
+      position: absolute;
+      top: 8px;
+      right: calc(14px + var(--safe-right));
+      z-index: 5;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(235, 235, 245, 0.45);
+      pointer-events: none;
+    }
+    .stage-clock[hidden] { display: none; }
+    /* Only the Spotify lyric notice is left in the bar under the header. */
+    .sync-bar.visible:has(#spotifyLyricsNotice[hidden]) { display: none; }
     .sync-status-pill { border: 0; background: transparent; color: var(--text-secondary); padding: 0; }
 
     .spotify-lyrics-notice {
@@ -1736,7 +1748,7 @@
     #btnEstimatedScroll[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
     .timing-controls { display: none; }
     .spotify-live .timing-controls, .timed-reading .timing-controls,
-    .app-header:has(.sync-bar.visible) .timing-controls { display: grid; }
+    body:has(.sync-bar.visible) .timing-controls { display: grid; }
 
     .audit-strip { margin: 0; max-width: none; }
 
@@ -1869,125 +1881,19 @@
           </svg>
           <span>LyricSync</span>
         </div>
-        <button id="btnPlay" class="btn-primary">
-          <span id="playIcon" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span id="playLabel">Start</span>
-        </button>
-        <details id="controlDeck" class="control-deck">
-          <summary aria-controls="controlPanel">
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-            <span data-i18n="settings">Settings</span>
-          </summary>
-          <div id="controlPanel" class="control-panel">
-            <div class="quick-actions">
-              <button id="btnMusic" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-i18n="qa.music">Music</span></button>
-              <button id="btnEdit" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span id="editLyricsLabel">Add Lyrics</span></button>
-              <button id="btnReset" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="qa.restart">Restart</span></button>
-              <button id="btnNewSession" class="quick-action is-danger" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span data-i18n="qa.new">New</span></button>
-            </div>
-
-            <section class="set-section" aria-labelledby="setDisplayTitle">
-              <h3 id="setDisplayTitle" class="set-title" data-i18n="sec.display">Display</h3>
-              <div class="set-group">
-                <div class="set-row set-row-stack">
-                  <span id="modeLabel" class="set-caption" data-i18n="view">View</span>
-                  <div class="seg-group" id="animModeGroup" role="group" aria-labelledby="modeLabel">
-                  <button class="seg-btn active" data-mode="scroll" data-i18n="view.scroll">Scroll</button>
-                  <button class="seg-btn" data-mode="card">Card</button>
-                </div>
-                </div>
-                <div class="set-row set-row-stack">
-                  <span id="lineLabel" class="set-caption" data-i18n="lines">Lines per verse</span>
-                  <div class="seg-group" id="lineModeGroup" role="group" aria-labelledby="lineLabel">
-                  <button class="seg-btn active" data-lines="auto">Auto</button>
-                  <button class="seg-btn" data-lines="1">1</button>
-                  <button class="seg-btn" data-lines="2">2</button>
-                  <button class="seg-btn" data-lines="3">3</button>
-                </div>
-                </div>
-                <div id="manualSpeed" class="set-row set-row-stack">
-                  <div class="set-row-head">
-                    <label for="speedRange" class="set-caption" data-i18n="speed">Speed</label>
-                    <span id="speedVal" class="slider-val">1.0x</span>
-                  </div>
-                  <input id="speedRange" type="range" min="0.2" max="10.0" step="0.1" value="1.0" aria-label="Speed" data-i18n-aria="speed">
-                </div>
-                <div id="cardAnticipationSetting" class="set-row" hidden>
-                  <label for="cardAnticipation" class="set-label" data-i18n="anticipation">Card lead time</label>
-                  <select id="cardAnticipation" class="set-select">
-                  <option value="0" data-i18n="anticipation.off">Off</option>
-                  <option value="0.1">0,1 s</option>
-                  <option value="0.2">0,2 s</option>
-                  <option value="0.3" selected>0,3 s</option>
-                  <option value="0.4">0,4 s</option>
-                  <option value="0.5">0,5 s</option>
-                </select>
-                </div>
-              </div>
-            </section>
-
-            <section class="set-section" aria-labelledby="setHighlightTitle">
-              <h3 id="setHighlightTitle" class="set-title" data-i18n="sec.highlight">Highlight</h3>
-              <div class="set-group">
-                <div class="set-row set-row-stack focus-setting">
-                  <button id="btnFocusToggle" class="set-toggle set-toggle-inline" type="button" aria-pressed="true"><span class="set-label" data-i18n="focus">Focus</span><span class="switch" aria-hidden="true"></span></button>
-                  <div class="range-field">
-                    <input id="focusRange" type="range" min="5" max="50" step="1" value="28" aria-label="Opacity of lines out of focus" data-i18n-aria="focus.aria">
-                    <span id="focusVal" class="slider-val">28%</span>
-                  </div>
-                </div>
-                <button id="btnSolidGuide" class="set-row set-toggle" type="button" aria-pressed="false"><span class="set-label" data-i18n="solid">Solid highlight</span><span class="switch" aria-hidden="true"></span></button>
-                <button id="btnProgressToggle" class="set-row set-toggle active" type="button" aria-pressed="true"><span class="set-label" data-i18n="progress">Progress bar</span><span class="switch" aria-hidden="true"></span></button>
-                <div class="set-row">
-                  <span class="set-label" data-i18n="color">Color</span>
-                  <div class="color-dots">
-                    <button class="color-dot active" data-color="#facc15" data-rgb="250, 204, 21" style="--swatch:#facc15" aria-label="Yellow" data-i18n-aria="color.yellow"></button>
-                    <button class="color-dot" data-color="#ffffff" data-rgb="255, 255, 255" style="--swatch:#ffffff" aria-label="White" data-i18n-aria="color.white"></button>
-                    <button class="color-dot" data-color="#38bdf8" data-rgb="56, 189, 248" style="--swatch:#38bdf8" aria-label="Cyan" data-i18n-aria="color.cyan"></button>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section class="set-section" aria-labelledby="setLangTitle">
-              <h3 id="setLangTitle" class="set-title" data-i18n="sec.language">Language</h3>
-              <div class="set-group">
-                <div class="set-row set-row-stack">
-                  <div class="seg-group" id="langGroup" role="group" aria-labelledby="setLangTitle">
-                    <button class="seg-btn" type="button" data-lang="en" lang="en">English</button>
-                    <button class="seg-btn" type="button" data-lang="pt" lang="pt-BR">Português (BR)</button>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section class="set-section timing-controls" aria-labelledby="setSyncTitle">
-              <h3 id="setSyncTitle" class="set-title" data-i18n="sec.sync">Sync</h3>
-              <div class="set-group">
-                <button id="btnResync" class="set-row set-action" type="button" data-i18n="resync">Align current verse</button>
-                <button id="btnAudit" class="set-row set-toggle" type="button" aria-pressed="false"><span class="set-label" data-i18n="audit">Audit timing</span><span class="switch" aria-hidden="true"></span></button>
-                <button id="btnExitSync" class="set-row set-action is-danger" type="button" data-i18n="exitSync">End sync</button>
-              </div>
-              <div id="auditStrip" class="audit-strip">
-              <span><span data-i18n="audit.origin">Source:</span> <b id="auditOrigin">Empty</b></span>
-              <span><span data-i18n="audit.verse">Verse:</span> <b id="auditVerse">0/0</b></span>
-              <span><span data-i18n="audit.audio">Audio:</span> <b id="auditAudio">00:00.0</b></span>
-              <span><span data-i18n="audit.eff">Effective:</span> <b id="auditEff">00:00.0</b></span>
-              <span><span data-i18n="audit.target">Target:</span> <b id="auditTarget">--:--.-</b></span>
-            </div>
-            </section>
-          </div>
-        </details>
-      </div>
-      <div id="syncBar" class="sync-bar">
         <div class="now-playing">
           <span id="syncLivePill" class="sync-live-pill">
             <svg aria-hidden="true" width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>
             <span id="syncLiveTrack">Spotify Live</span>
           </span>
           <span id="syncStatusPill" class="sync-status-pill" data-i18n="noLrc">No LRC timing</span>
-          <span id="syncClock" class="sync-clock">00:00.0</span>
         </div>
+        <button id="btnPlay" class="btn-primary">
+          <span id="playIcon" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+          <span id="playLabel">Start</span>
+        </button>
+      </div>
+      <div id="syncBar" class="sync-bar">
         <div id="spotifyLyricsNotice" class="spotify-lyrics-notice" hidden>
           <span id="spotifyLyricsStatus" role="status"></span>
           <div class="spotify-lyrics-actions">
@@ -2001,6 +1907,7 @@
 
   <!-- MAIN STAGE -->
   <main id="stage" class="stage">
+    <span id="syncClock" class="sync-clock stage-clock" aria-hidden="true" hidden>00:00.0</span>
     <div class="stage-flip">
       <!-- Clean Empty State (Zero Default Text) -->
       <div id="emptyStage" class="empty-stage visible">
@@ -2099,6 +2006,108 @@
       </div>
     </div>
   </div>
+    <details id="controlDeck" class="control-deck">
+      <summary class="settings-pill" aria-controls="controlPanel" aria-label="Settings" data-i18n-aria="settings"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></summary>
+      <div id="controlPanel" class="control-panel">
+        <div class="quick-actions">
+          <button id="btnMusic" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-i18n="qa.music">Music</span></button>
+          <button id="btnEdit" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span id="editLyricsLabel">Add Lyrics</span></button>
+          <button id="btnReset" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="qa.restart">Restart</span></button>
+          <button id="btnNewSession" class="quick-action is-danger" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span data-i18n="qa.new">New</span></button>
+        </div>
+
+        <section class="set-section" aria-labelledby="setDisplayTitle">
+          <h3 id="setDisplayTitle" class="set-title" data-i18n="sec.display">Display</h3>
+          <div class="set-group">
+            <div class="set-row set-row-stack">
+              <span id="modeLabel" class="set-caption" data-i18n="view">View</span>
+              <div class="seg-group" id="animModeGroup" role="group" aria-labelledby="modeLabel">
+              <button class="seg-btn active" data-mode="scroll" data-i18n="view.scroll">Scroll</button>
+              <button class="seg-btn" data-mode="card">Card</button>
+            </div>
+            </div>
+            <div class="set-row set-row-stack">
+              <span id="lineLabel" class="set-caption" data-i18n="lines">Lines per verse</span>
+              <div class="seg-group" id="lineModeGroup" role="group" aria-labelledby="lineLabel">
+              <button class="seg-btn active" data-lines="auto">Auto</button>
+              <button class="seg-btn" data-lines="1">1</button>
+              <button class="seg-btn" data-lines="2">2</button>
+              <button class="seg-btn" data-lines="3">3</button>
+            </div>
+            </div>
+            <div id="manualSpeed" class="set-row set-row-stack">
+              <div class="set-row-head">
+                <label for="speedRange" class="set-caption" data-i18n="speed">Speed</label>
+                <span id="speedVal" class="slider-val">1.0x</span>
+              </div>
+              <input id="speedRange" type="range" min="0.2" max="10.0" step="0.1" value="1.0" aria-label="Speed" data-i18n-aria="speed">
+            </div>
+            <div id="cardAnticipationSetting" class="set-row" hidden>
+              <label for="cardAnticipation" class="set-label" data-i18n="anticipation">Card lead time</label>
+              <select id="cardAnticipation" class="set-select">
+              <option value="0" data-i18n="anticipation.off">Off</option>
+              <option value="0.1">0,1 s</option>
+              <option value="0.2">0,2 s</option>
+              <option value="0.3" selected>0,3 s</option>
+              <option value="0.4">0,4 s</option>
+              <option value="0.5">0,5 s</option>
+            </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="set-section" aria-labelledby="setHighlightTitle">
+          <h3 id="setHighlightTitle" class="set-title" data-i18n="sec.highlight">Highlight</h3>
+          <div class="set-group">
+            <div class="set-row set-row-stack focus-setting">
+              <button id="btnFocusToggle" class="set-toggle set-toggle-inline" type="button" aria-pressed="true"><span class="set-label" data-i18n="focus">Focus</span><span class="switch" aria-hidden="true"></span></button>
+              <div class="range-field">
+                <input id="focusRange" type="range" min="5" max="50" step="1" value="28" aria-label="Opacity of lines out of focus" data-i18n-aria="focus.aria">
+                <span id="focusVal" class="slider-val">28%</span>
+              </div>
+            </div>
+            <button id="btnSolidGuide" class="set-row set-toggle" type="button" aria-pressed="false"><span class="set-label" data-i18n="solid">Solid highlight</span><span class="switch" aria-hidden="true"></span></button>
+            <button id="btnProgressToggle" class="set-row set-toggle active" type="button" aria-pressed="true"><span class="set-label" data-i18n="progress">Progress bar</span><span class="switch" aria-hidden="true"></span></button>
+            <div class="set-row">
+              <span class="set-label" data-i18n="color">Color</span>
+              <div class="color-dots">
+                <button class="color-dot active" data-color="#facc15" data-rgb="250, 204, 21" style="--swatch:#facc15" aria-label="Yellow" data-i18n-aria="color.yellow"></button>
+                <button class="color-dot" data-color="#ffffff" data-rgb="255, 255, 255" style="--swatch:#ffffff" aria-label="White" data-i18n-aria="color.white"></button>
+                <button class="color-dot" data-color="#38bdf8" data-rgb="56, 189, 248" style="--swatch:#38bdf8" aria-label="Cyan" data-i18n-aria="color.cyan"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="set-section" aria-labelledby="setLangTitle">
+          <h3 id="setLangTitle" class="set-title" data-i18n="sec.language">Language</h3>
+          <div class="set-group">
+            <div class="set-row set-row-stack">
+              <div class="seg-group" id="langGroup" role="group" aria-labelledby="setLangTitle">
+                <button class="seg-btn" type="button" data-lang="en" lang="en">English</button>
+                <button class="seg-btn" type="button" data-lang="pt" lang="pt-BR">Português (BR)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="set-section timing-controls" aria-labelledby="setSyncTitle">
+          <h3 id="setSyncTitle" class="set-title" data-i18n="sec.sync">Sync</h3>
+          <div class="set-group">
+            <button id="btnResync" class="set-row set-action" type="button" data-i18n="resync">Align current verse</button>
+            <button id="btnAudit" class="set-row set-toggle" type="button" aria-pressed="false"><span class="set-label" data-i18n="audit">Audit timing</span><span class="switch" aria-hidden="true"></span></button>
+            <button id="btnExitSync" class="set-row set-action is-danger" type="button" data-i18n="exitSync">End sync</button>
+          </div>
+          <div id="auditStrip" class="audit-strip">
+          <span><span data-i18n="audit.origin">Source:</span> <b id="auditOrigin">Empty</b></span>
+          <span><span data-i18n="audit.verse">Verse:</span> <b id="auditVerse">0/0</b></span>
+          <span><span data-i18n="audit.audio">Audio:</span> <b id="auditAudio">00:00.0</b></span>
+          <span><span data-i18n="audit.eff">Effective:</span> <b id="auditEff">00:00.0</b></span>
+          <span><span data-i18n="audit.target">Target:</span> <b id="auditTarget">--:--.-</b></span>
+        </div>
+        </section>
+      </div>
+    </details>
   </div>
 
   <!-- TAP-SYNC RECORDING BAR -->
@@ -2865,6 +2874,8 @@
       function openSpotifyFabMenu() {
         setOffsetExpanded(false);
         toastEl.classList.remove("show");
+        const deck = document.getElementById("controlDeck");
+        if (deck) deck.open = false;
         spFabMenu.hidden = false;
         spFab.setAttribute("aria-expanded", "true");
       }
@@ -3746,6 +3757,8 @@
         if (open) {
           closeSpotifyFabMenu();
           toastEl.classList.remove("show");
+          const deck = document.getElementById("controlDeck");
+          if (deck) deck.open = false;
         }
         if ((offsetDock.dataset.expanded === "true") === open) {
           if (open) armOffsetIdle();
@@ -3904,6 +3917,7 @@
           || state.spLiveActive;
         const showSyncBar = state.syncActive || mediaLoaded || state.auditMode;
         syncBar.classList.toggle("visible", showSyncBar);
+        syncClock.hidden = !showSyncBar || isEmpty;
         syncLivePill.classList.toggle("visible", state.spLiveActive);
         syncStatusPill.classList.toggle("visible", mediaLoaded && !validTs && !state.spLiveActive);
         btnMusic.classList.toggle("active", state.syncActive || mediaLoaded);
@@ -4466,7 +4480,21 @@
         setOffsetExpanded(false);
         offsetToggle.focus({ preventScroll: true });
       });
+      const controlDeck = $("controlDeck");
+      // One floating panel at a time.
+      controlDeck.addEventListener("toggle", () => {
+        if (!controlDeck.open) return;
+        setOffsetExpanded(false);
+        closeSpotifyFabMenu();
+        toastEl.classList.remove("show");
+      });
+      // Opening a sheet from Settings hands the screen over to that sheet.
+      controlDeck.querySelector(".quick-actions").addEventListener("click", e => {
+        const action = e.target.closest("#btnMusic, #btnEdit");
+        if (action && action.getAttribute("aria-disabled") !== "true") controlDeck.open = false;
+      });
       document.addEventListener("pointerdown", e => {
+        if (controlDeck.open && !controlDeck.contains(e.target) && !e.target.closest(".modal-backdrop, .toast")) controlDeck.open = false;
         if (offsetDock.dataset.expanded === "true" && !offsetDock.contains(e.target)) setOffsetExpanded(false);
         if (!spFabMenu.hidden && !spFabMenu.contains(e.target) && !spFab.contains(e.target)) closeSpotifyFabMenu();
       });
