@@ -1,8 +1,8 @@
-const CACHE_NAME = "teleprompter-pro-v3";
+const CACHE_NAME = "teleprompter-pro-v6";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL.map(url => new Request(url, { cache: "reload" })))));
   self.skipWaiting();
 });
 

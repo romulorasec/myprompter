@@ -18,6 +18,7 @@
   <link id="appIconSvg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='48' y='184' width='416' height='144' rx='32' fill='%23facc15'/%3E%3Crect x='96' y='234' width='320' height='44' rx='22' fill='%2309090b'/%3E%3Crect x='96' y='108' width='220' height='28' rx='14' fill='%23ffffff' fill-opacity='0.25'/%3E%3Crect x='96' y='376' width='260' height='28' rx='14' fill='%23ffffff' fill-opacity='0.25'/%3E%3C/svg%3E">
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='48' y='184' width='416' height='144' rx='32' fill='%23facc15'/%3E%3Crect x='96' y='234' width='320' height='44' rx='22' fill='%2309090b'/%3E%3Crect x='96' y='108' width='220' height='28' rx='14' fill='%23ffffff' fill-opacity='0.25'/%3E%3Crect x='96' y='376' width='260' height='28' rx='14' fill='%23ffffff' fill-opacity='0.25'/%3E%3C/svg%3E">
 
+  <!-- Inline Web App Manifest -->
   <link rel="manifest" href="./manifest.json">
 
   <style>
@@ -36,6 +37,7 @@
       --accent-rgb: 250, 204, 21;
       --accent-text: #09090b;
       --danger: #ef4444;
+      --spotify: #1db954;
       --focus-opacity: 0.10;
       --radius-panel: 18px;
       --radius-ctrl: 11px;
@@ -157,6 +159,19 @@
 
     .btn-primary:hover {
       filter: brightness(1.06);
+    }
+
+    .btn-spotify {
+      background: var(--spotify);
+      color: #04130a;
+      padding: 0 14px;
+      height: 42px;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(29, 185, 84, 0.28);
+    }
+
+    .btn-spotify:hover {
+      filter: brightness(1.07);
     }
 
     .btn-icon {
@@ -410,6 +425,27 @@
       padding: 3px 8px;
       border-radius: 7px;
       font-size: 12px;
+    }
+
+    .sync-live-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(29, 185, 84, 0.14);
+      border: 1px solid rgba(29, 185, 84, 0.35);
+      padding: 3px 8px;
+      border-radius: 7px;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sync-live-pill.visible {
+      display: inline-flex;
     }
 
     .sync-status-pill {
@@ -840,12 +876,12 @@
       letter-spacing: 0.01em;
     }
 
-    /* ================= YOUTUBE MINI PLAYER ================= */
-    .yt-dock {
+    /* ================= MEDIA MINI-PLAYER DOCK (YOUTUBE / SPOTIFY EMBED) ================= */
+    .media-dock {
       position: fixed;
       right: 12px;
       bottom: calc(12px + var(--safe-bottom));
-      width: 224px;
+      width: 248px;
       background: #11131b;
       border: 1px solid var(--border-strong);
       border-radius: 13px;
@@ -855,16 +891,16 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
     }
 
-    .yt-dock.visible {
+    .media-dock.visible {
       display: block;
     }
 
-    .yt-dock.minimized .yt-frame-wrap {
-      height: 0;
+    .media-dock.minimized .media-frame-wrap {
+      height: 0 !important;
       overflow: hidden;
     }
 
-    .yt-dock-header {
+    .media-dock-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -875,10 +911,15 @@
       color: #e4e4e7;
     }
 
-    .yt-frame-wrap {
-      width: 224px;
-      height: 126px;
+    .media-frame-wrap {
+      width: 248px;
+      height: 140px;
       background: #000;
+    }
+
+    .media-frame-wrap.spotify-mode {
+      height: 80px;
+      background: #121212;
     }
 
     /* ================= MODALS ================= */
@@ -1023,10 +1064,43 @@
       gap: 8px;
     }
 
+    .lrc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .lrc-badge.synced {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .lrc-badge.plain {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
     .lrc-actions {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .spotify-card {
+      background: linear-gradient(180deg, rgba(29, 185, 84, 0.12) 0%, rgba(10, 12, 16, 0.95) 100%);
+      border: 1px solid rgba(29, 185, 84, 0.32);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .hint-box {
@@ -1037,6 +1111,12 @@
       border-radius: 11px;
       padding: 10px 12px;
       line-height: 1.48;
+    }
+
+    .hint-box.warn {
+      border-color: rgba(250, 204, 21, 0.32);
+      background: rgba(250, 204, 21, 0.06);
+      color: #e4e4e7;
     }
 
     /* Toast */
@@ -1195,6 +1275,10 @@
     <!-- Sync Control Bar -->
     <div id="syncBar" class="sync-bar">
       <span id="syncClock" class="sync-clock">00:00.0</span>
+      <span id="syncLivePill" class="sync-live-pill">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="9"/></svg>
+        <span id="syncLiveTrack">Spotify Live</span>
+      </span>
       <span id="syncStatusPill" class="sync-status-pill">Sem tempos LRC</span>
       <button id="btnOffsetMinus" class="sync-btn">-0.5s</button>
       <span id="syncOffsetVal" class="sync-offset" title="Toque para zerar o offset">0.0s</span>
@@ -1225,7 +1309,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           </div>
           <h2 class="empty-title">Nenhuma letra carregada</h2>
-          <p class="empty-desc">Adicione sua letra manualmente em <b>Editar</b> ou busque tempos exatos e carregue o áudio em <b>Música</b>.</p>
+          <p class="empty-desc">Conecte o <b>Spotify Live</b>, cole um link do <b>YouTube</b> em <b>Música</b> ou adicione sua letra manualmente em <b>Editar Texto</b>.</p>
           <div class="empty-actions">
             <button id="btnEmptyMusic" class="btn-primary">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -1287,16 +1371,16 @@
     </div>
   </div>
 
-  <!-- YOUTUBE MINI-PLAYER DOCK -->
-  <div id="ytDock" class="yt-dock">
-    <div class="yt-dock-header">
-      <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>YouTube Sync</span>
+  <!-- UNIFIED MEDIA MINI-PLAYER DOCK (YOUTUBE / SPOTIFY EMBED) -->
+  <div id="mediaDock" class="media-dock">
+    <div class="media-dock-header">
+      <span id="mediaDockTitle" style="display:inline-flex;align-items:center;gap:5px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>Player Sync</span>
       <div style="display:flex;gap:4px;">
-        <button id="btnYtMin" class="sync-btn" style="height:22px;padding:0 6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-        <button id="btnYtClose" class="sync-btn" style="height:22px;padding:0 6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <button id="btnMediaMin" class="sync-btn" style="height:22px;padding:0 6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <button id="btnMediaClose" class="sync-btn" style="height:22px;padding:0 6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
-    <div class="yt-frame-wrap">
+    <div id="mediaFrameWrap" class="media-frame-wrap">
       <div id="ytPlayerContainer"></div>
     </div>
   </div>
@@ -1340,44 +1424,75 @@
       </div>
       <div class="modal-body">
         <div class="tabs">
-          <button class="tab-btn active" data-tab="tabSearch">1. Buscar Tempos</button>
-          <button class="tab-btn" data-tab="tabAudio">2. Áudio</button>
-          <button class="tab-btn" data-tab="tabTap">3. Tap-Sync</button>
+          <button class="tab-btn active" data-tab="tabLink">1. YouTube / Link</button>
+          <button class="tab-btn" data-tab="tabSpotify">2. Spotify Live</button>
+          <button class="tab-btn" data-tab="tabTools">3. Buscar / Tap</button>
         </div>
 
-        <!-- TAB 1: LRCLIB SEARCH -->
-        <div id="tabSearch" class="tab-panel active">
+        <!-- TAB 1: UNIVERSAL LINK (YOUTUBE / SPOTIFY EMBED) -->
+        <div id="tabLink" class="tab-panel active">
+          <div class="hint-box">
+            Cole um link do <b>YouTube</b>, <b>YouTube Music</b> ou <b>Spotify</b>. O app abre o mini-player, identifica a música automaticamente e busca letra + tempos nas bases gratuitas (<b>LRCLIB</b> e <b>Lyrics.ovh</b>).
+          </div>
           <div style="display:flex;gap:6px;">
-            <input id="lrcQuery" type="text" placeholder="Ex: Legião Urbana Tempo Perdido">
+            <input id="mediaUrlInput" type="text" placeholder="https://youtu.be/... ou https://open.spotify.com/track/...">
+            <button id="btnLoadLink" class="btn-primary" style="min-width:96px;height:44px;">Carregar</button>
+          </div>
+          <div id="linkStatus" class="hint-box" style="display:none;"></div>
+          <div id="linkResults" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <!-- TAB 2: SPOTIFY LIVE SYNC (WEB API PKCE) -->
+        <div id="tabSpotify" class="tab-panel">
+          <div class="spotify-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#1db954" stroke="none"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.58 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.56-1.15a.75.75 0 1 1-.33-1.46c4.58-1.05 8.51-.6 11.67 1.33a.75.75 0 0 1 .25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 0 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6a.94.94 0 0 1 .31 1.29zm.13-3.4c-3.87-2.3-10.26-2.51-13.96-1.39a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.31-1.04 15.77 1.61a1.12 1.12 0 0 1-1.16 1.93z"/></svg>
+                <span>Spotify Live Sync</span>
+              </div>
+              <span id="spAuthBadge" class="lrc-badge plain" style="margin:0;">Desconectado</span>
+            </div>
+
+            <div id="spLiveDesc" style="font-size:12.5px;color:#d4d4d8;line-height:1.48;">
+              Conecte sua conta do Spotify (seguro via OAuth PKCE). Depois basta dar play no app do Spotify no iPhone ou PC: o Teleprompter detecta a música, puxa a letra sincronizada e acompanha o milissegundo exato automaticamente.
+            </div>
+
+            <div id="spDisconnectedActions" style="display:flex;gap:8px;">
+              <button id="btnSpotifyConnect" class="btn-spotify" style="width:100%;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.58 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.56-1.15a.75.75 0 1 1-.33-1.46c4.58-1.05 8.51-.6 11.67 1.33a.75.75 0 0 1 .25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 0 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6a.94.94 0 0 1 .31 1.29zm.13-3.4c-3.87-2.3-10.26-2.51-13.96-1.39a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.31-1.04 15.77 1.61a1.12 1.12 0 0 1-1.16 1.93z"/></svg>
+                <span>Conectar Spotify</span>
+              </button>
+            </div>
+
+            <div id="spConnectedActions" style="display:none;flex-direction:column;gap:8px;">
+              <button id="btnSpotifySyncStart" class="btn-spotify" style="width:100%;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+                <span id="spSyncBtnLabel">Ativar Sincronia ao Vivo</span>
+              </button>
+              <button id="btnSpotifyLogout" class="btn-action" style="width:100%;height:34px;color:#fca5a5;">Desconectar conta Spotify</button>
+            </div>
+          </div>
+
+          <div id="spNowPlayingBox" class="hint-box" style="display:none;"></div>
+        </div>
+
+        <!-- TAB 3: MANUAL SEARCH, EXTERNAL & TAP-SYNC -->
+        <div id="tabTools" class="tab-panel">
+          <div style="display:flex;gap:6px;">
+            <input id="lrcQuery" type="text" placeholder="Buscar letra: Ex. Legião Urbana Tempo Perdido">
             <button id="btnLrcSearch" class="btn-primary" style="min-width:86px;height:44px;">Buscar</button>
           </div>
           <div id="lrcStatus" class="hint-box">
-            Busca gratuita e aberta na base <b>LRCLIB</b> (sem login). Importe a letra com os tempos exatos antes ou depois de carregar o link do YouTube.
+            Busca gratuita na <b>LRCLIB</b> (letras sincronizadas e simples) com fallback na <b>Lyrics.ovh</b>.
           </div>
           <div id="lrcResults" style="display:flex;flex-direction:column;gap:8px;"></div>
-        </div>
 
-        <!-- TAB 2: AUDIO SOURCE -->
-        <div id="tabAudio" class="tab-panel">
-          <div class="hint-box">
-            <b>Modo YouTube:</b> Cole um link do YouTube / YouTube Music para abrir o mini-player. Para sincronizar verso por verso, carregue os tempos na aba <b>1. Buscar Tempos</b> ou grave na aba <b>3. Tap-Sync</b>.
-          </div>
-          <div style="display:flex;gap:6px;">
-            <input id="ytUrlInput" type="text" placeholder="https://www.youtube.com/watch?v=...">
-            <button id="btnLoadYt" class="btn-primary" style="min-width:96px;height:44px;">Carregar</button>
-          </div>
-          <div class="hint-box">
-            <b>Modo Externo (Spotify / Apple Music / Caixa de som):</b> Remove o YouTube e usa o cronômetro interno com ajuste fino <b>-0.5s / +0.5s</b> e <b>Re-sync</b>.
-          </div>
-          <button id="btnUseExternal" class="btn-action" style="height:40px;width:100%;">Usar Modo Externo (Cronômetro Sincronizado)</button>
-        </div>
+          <div style="height:1px;background:var(--border-subtle);margin:4px 0;"></div>
 
-        <!-- TAB 3: TAP-SYNC -->
-        <div id="tabTap" class="tab-panel">
-          <div class="hint-box">
-            Ideal para músicas autorais, acústicas ou ao vivo. Dê play na música (no YouTube carregado ou externamente) e toque no botão vermelho cada vez que o próximo verso começar.
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnUseExternal" class="btn-action" style="flex:1;height:40px;">Modo Externo (Cronômetro)</button>
+            <button id="btnStartTapSync" class="btn-primary" style="flex:1;height:40px;">Gravar Tap-Sync</button>
           </div>
-          <button id="btnStartTapSync" class="btn-primary" style="width:100%;height:44px;">Iniciar Gravação de Tempos</button>
         </div>
       </div>
     </div>
@@ -1411,16 +1526,20 @@
         }
       } catch (e) {}
 
-      /* ================= STORAGE KEYS (PREFS SEPARATED FROM SESSION) ================= */
-      const PREFS_KEY = "teleprompter_pro_prefs_v4";
-      const LEGACY_KEYS = ["teleprompter_pro_pwa_v1", "teleprompter_pro_pwa_v3"];
+      /* ================= SPOTIFY OAUTH PKCE CONFIG ================= */
+      const SPOTIFY_CLIENT_ID = "f50ee68589b04a54b7efde6cacb7cde5";
+      const SPOTIFY_REDIRECT_URI = "https://romulorasec.github.io/myprompter/";
+      const SPOTIFY_SCOPES = "user-read-currently-playing user-read-playback-state";
+      const SPOTIFY_AUTH_KEY = "teleprompter_spotify_auth_v1";
+      const SPOTIFY_VERIFIER_KEY = "teleprompter_spotify_pkce_verifier";
 
-      // Clean up legacy combined keys immediately so old default scripts never leak back
+      /* ================= STORAGE KEYS (PREFS ONLY, ZERO SONG PERSISTENCE) ================= */
+      const PREFS_KEY = "teleprompter_pro_prefs_v5";
       try {
-        LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+        ["teleprompter_pro_pwa_v1", "teleprompter_pro_pwa_v3"].forEach(k => localStorage.removeItem(k));
       } catch (e) {}
 
-      /* ================= STATE (STARTS 100% CLEAN, ZERO DEFAULT TEXT) ================= */
+      /* ================= STATE (100% CLEAN START) ================= */
       const state = {
         rawText: "",
         verses: [],
@@ -1447,7 +1566,7 @@
         cardElapsed: 0,
         // Music Sync engine
         syncActive: false,
-        audioSource: "external", // external | youtube
+        audioSource: "external", // external | youtube | spotify-embed | spotify-live
         syncOffset: 0.0,
         extStartPerf: 0,
         extBaseTime: 0,
@@ -1456,15 +1575,27 @@
         tapRecording: false,
         tapRecordedTimes: [],
         tapIndex: 0,
-        // YouTube
+        // YouTube & Spotify Embed
         ytPlayer: null,
         ytReady: false,
-        ytVideoId: null
+        ytVideoId: null,
+        spotifyTrackId: null,
+        // Spotify Live Web API
+        spAuth: null, // { access_token, refresh_token, expires_at }
+        spLiveActive: false,
+        spPollTimer: null,
+        spLiveTrackId: null,
+        spLiveTrackName: "",
+        spLiveIsPlaying: false,
+        spBaseProgressSec: 0,
+        spBasePerf: 0,
+        spFetchingLyricsForId: null
       };
 
       const ICON_PLAY_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
       const ICON_PAUSE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
-      const DEFAULT_LRC_HINT = 'Busca gratuita e aberta na base <b>LRCLIB</b> (sem login). Importe a letra com os tempos exatos antes ou depois de carregar o link do YouTube.';
+      const ICON_MINI_PLAY_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      const DEFAULT_LRC_HINT = 'Busca gratuita na <b>LRCLIB</b> (letras sincronizadas e simples) com fallback na <b>Lyrics.ovh</b>.';
 
       /* ================= DOM REFS ================= */
       const $ = id => document.getElementById(id);
@@ -1482,21 +1613,25 @@
       const cardStage = $("cardStage"), cardPrev = $("cardPrev"), cardCurrentBox = $("cardCurrentBox");
       const cardCurrentText = $("cardCurrentText"), cardNext = $("cardNext");
       const cardProgressBar = $("cardProgressBar"), cardProgressFill = $("cardProgressFill");
-      const syncBar = $("syncBar"), syncClock = $("syncClock"), syncStatusPill = $("syncStatusPill"), syncOffsetVal = $("syncOffsetVal");
+      const syncBar = $("syncBar"), syncClock = $("syncClock"), syncLivePill = $("syncLivePill"), syncLiveTrack = $("syncLiveTrack");
+      const syncStatusPill = $("syncStatusPill"), syncOffsetVal = $("syncOffsetVal");
       const btnOffsetMinus = $("btnOffsetMinus"), btnOffsetPlus = $("btnOffsetPlus"), btnResync = $("btnResync");
       const btnAudit = $("btnAudit"), btnExitSync = $("btnExitSync");
       const auditStrip = $("auditStrip"), auditOrigin = $("auditOrigin"), auditVerse = $("auditVerse");
       const auditAudio = $("auditAudio"), auditEff = $("auditEff"), auditTarget = $("auditTarget");
       const editModal = $("editModal"), scriptInput = $("scriptInput"), textStats = $("textStats");
-      const musicModal = $("musicModal"), lrcQuery = $("lrcQuery"), lrcStatus = $("lrcStatus"), lrcResults = $("lrcResults");
-      const ytUrlInput = $("ytUrlInput"), ytDock = $("ytDock");
+      const musicModal = $("musicModal"), mediaUrlInput = $("mediaUrlInput"), linkStatus = $("linkStatus"), linkResults = $("linkResults");
+      const lrcQuery = $("lrcQuery"), lrcStatus = $("lrcStatus"), lrcResults = $("lrcResults");
+      const spAuthBadge = $("spAuthBadge"), spDisconnectedActions = $("spDisconnectedActions"), spConnectedActions = $("spConnectedActions");
+      const spSyncBtnLabel = $("spSyncBtnLabel"), spNowPlayingBox = $("spNowPlayingBox");
+      const mediaDock = $("mediaDock"), mediaDockTitle = $("mediaDockTitle"), mediaFrameWrap = $("mediaFrameWrap");
       const tapRecBar = $("tapRecBar"), tapRecStatus = $("tapRecStatus"), btnTapMark = $("btnTapMark");
       const toastEl = $("toast"), measureNode = $("measureNode");
 
-      /* ================= PREFERENCES ONLY PERSISTENCE (NO STALE SONG DATA) ================= */
+      /* ================= PREFERENCES PERSISTENCE (NO SONG DATA) ================= */
       function loadPrefs() {
         try {
-          const raw = localStorage.getItem(PREFS_KEY);
+          const raw = localStorage.getItem(PREFS_KEY) || localStorage.getItem("teleprompter_pro_prefs_v4");
           if (!raw) return;
           const saved = JSON.parse(raw);
           if (typeof saved.speed === "number") state.speed = saved.speed;
@@ -1531,7 +1666,7 @@
 
       /* ================= HELPERS ================= */
       let toastTimer = null;
-      function showToast(msg, duration = 2600) {
+      function showToast(msg, duration = 2800) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
@@ -1566,8 +1701,356 @@
         return state.verses.length > 0 && state.timestamps.length === state.verses.length;
       }
 
-      /* ================= YOUTUBE CLEAN TEARDOWN ================= */
-      function destroyYouTube() {
+      function escapeHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      /* ================= URL PARSERS & TITLE CLEANER ================= */
+      function extractYouTubeId(url) {
+        const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/|music\.youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/);
+        return m ? m[1] : null;
+      }
+
+      function extractSpotifyTrackId(url) {
+        const m = url.match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?track\/([a-zA-Z0-9]{22})/);
+        return m ? m[1] : null;
+      }
+
+      function cleanTrackMeta(rawTitle, rawAuthor) {
+        let title = (rawTitle || "").trim();
+        let author = (rawAuthor || "").replace(/\s*-\s*Topic$/i, "").replace(/VEVO$/i, "").trim();
+
+        const noiseRegex = /[\(\[](?:official\s*(?:music\s*)?video|v[ií]deo\s*oficial|official\s*audio|[aá]udio\s*oficial|lyric\s*video|lyrics?|letra|ao\s*vivo|live|hd|4k|visualizer|clipe\s*oficial|videoclipe|remastered\s*\d*)[^\)\]]*[\)\]]/gi;
+        title = title.replace(noiseRegex, "").replace(/\s*\|\s*.*$/, "").replace(/\s+/g, " ").trim();
+
+        let artist = author;
+        let track = title;
+        const dashSplit = title.split(/\s+[-–—]\s+/);
+        if (dashSplit.length >= 2) {
+          artist = dashSplit[0].trim();
+          track = dashSplit.slice(1).join(" - ").trim();
+        }
+
+        const cleanTrack = track.replace(/\s*(?:ft\.?|feat\.?|part\.?)\s+.*$/i, "").trim();
+        const combinedQuery = (artist && !track.toLowerCase().includes(artist.toLowerCase()))
+          ? `${artist} ${cleanTrack}`
+          : cleanTrack;
+
+        return {
+          artist: artist,
+          track: cleanTrack || title,
+          query: combinedQuery.trim()
+        };
+      }
+
+      /* ================= SPOTIFY OAUTH PKCE ENGINE ================= */
+      function loadSpotifyAuth() {
+        try {
+          const raw = localStorage.getItem(SPOTIFY_AUTH_KEY);
+          if (raw) state.spAuth = JSON.parse(raw);
+        } catch (e) { state.spAuth = null; }
+        updateSpotifyAuthUI();
+      }
+
+      function saveSpotifyAuth(authObj) {
+        state.spAuth = authObj;
+        try {
+          if (authObj) localStorage.setItem(SPOTIFY_AUTH_KEY, JSON.stringify(authObj));
+          else localStorage.removeItem(SPOTIFY_AUTH_KEY);
+        } catch (e) {}
+        updateSpotifyAuthUI();
+      }
+
+      function updateSpotifyAuthUI() {
+        const connected = !!(state.spAuth && state.spAuth.access_token);
+        spAuthBadge.textContent = connected ? "Conectado" : "Desconectado";
+        spAuthBadge.className = "lrc-badge " + (connected ? "synced" : "plain");
+        spDisconnectedActions.style.display = connected ? "none" : "flex";
+        spConnectedActions.style.display = connected ? "flex" : "none";
+        spSyncBtnLabel.textContent = state.spLiveActive ? "Parar Sincronia ao Vivo" : "Ativar Sincronia ao Vivo";
+      }
+
+      function generateRandomString(len) {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        const arr = new Uint8Array(len);
+        crypto.getRandomValues(arr);
+        return Array.from(arr, x => chars[x % chars.length]).join("");
+      }
+
+      async function generateCodeChallenge(verifier) {
+        const data = new TextEncoder().encode(verifier);
+        const digest = await crypto.subtle.digest("SHA-256", data);
+        return btoa(String.fromCharCode(...new Uint8Array(digest)))
+          .replace(/\+/g, "-")
+          .replace(/\//g, "_")
+          .replace(/=+$/, "");
+      }
+
+      async function startSpotifyLogin() {
+        if (!window.crypto || !window.crypto.subtle) {
+          showToast("OAuth PKCE exige acesso via HTTPS (GitHub Pages).");
+          return;
+        }
+        const verifier = generateRandomString(64);
+        localStorage.setItem(SPOTIFY_VERIFIER_KEY, verifier);
+        const challenge = await generateCodeChallenge(verifier);
+
+        const params = new URLSearchParams({
+          client_id: SPOTIFY_CLIENT_ID,
+          response_type: "code",
+          redirect_uri: SPOTIFY_REDIRECT_URI,
+          scope: SPOTIFY_SCOPES,
+          code_challenge_method: "S256",
+          code_challenge: challenge
+        });
+        window.location.href = `https://accounts.spotify.com/authorize?${params.toString()}`;
+      }
+
+      async function handleSpotifyCallbackIfPresent() {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("code");
+        const err = params.get("error");
+        if (err) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+          showToast("Autorização do Spotify cancelada.");
+          return;
+        }
+        if (!code) return;
+
+        const verifier = localStorage.getItem(SPOTIFY_VERIFIER_KEY);
+        window.history.replaceState({}, document.title, window.location.pathname);
+        if (!verifier) {
+          showToast("Sessão de login expirada. Tente conectar o Spotify novamente.");
+          return;
+        }
+
+        try {
+          const body = new URLSearchParams({
+            client_id: SPOTIFY_CLIENT_ID,
+            grant_type: "authorization_code",
+            code: code,
+            redirect_uri: SPOTIFY_REDIRECT_URI,
+            code_verifier: verifier
+          });
+          const res = await fetch("https://accounts.spotify.com/api/token", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: body.toString()
+          });
+          const data = await res.json();
+          if (!res.ok || !data.access_token) {
+            throw new Error(data.error_description || "Erro ao autenticar");
+          }
+          localStorage.removeItem(SPOTIFY_VERIFIER_KEY);
+          saveSpotifyAuth({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || "",
+            expires_at: Date.now() + (data.expires_in || 3600) * 1000
+          });
+          showToast("Spotify conectado! Ativando sincronia ao vivo...", 3000);
+          startSpotifyLiveSync();
+        } catch (e) {
+          showToast("Falha ao conectar Spotify. Verifique o Redirect URI no painel.");
+        }
+      }
+
+      async function getValidSpotifyToken() {
+        if (!state.spAuth || !state.spAuth.access_token) return null;
+        if (Date.now() < (state.spAuth.expires_at || 0) - 60000) {
+          return state.spAuth.access_token;
+        }
+        if (!state.spAuth.refresh_token) {
+          saveSpotifyAuth(null);
+          return null;
+        }
+        try {
+          const body = new URLSearchParams({
+            client_id: SPOTIFY_CLIENT_ID,
+            grant_type: "refresh_token",
+            refresh_token: state.spAuth.refresh_token
+          });
+          const res = await fetch("https://accounts.spotify.com/api/token", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: body.toString()
+          });
+          const data = await res.json();
+          if (!res.ok || !data.access_token) throw new Error("Refresh failed");
+          saveSpotifyAuth({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || state.spAuth.refresh_token,
+            expires_at: Date.now() + (data.expires_in || 3600) * 1000
+          });
+          return data.access_token;
+        } catch (e) {
+          saveSpotifyAuth(null);
+          stopSpotifyLiveSync();
+          showToast("Sessão do Spotify expirou. Conecte novamente.");
+          return null;
+        }
+      }
+
+      function stopSpotifyLiveSync() {
+        state.spLiveActive = false;
+        if (state.spPollTimer) {
+          clearInterval(state.spPollTimer);
+          state.spPollTimer = null;
+        }
+        state.spLiveTrackId = null;
+        state.spLiveTrackName = "";
+        state.spLiveIsPlaying = false;
+        state.spFetchingLyricsForId = null;
+        if (state.audioSource === "spotify-live") {
+          state.audioSource = "external";
+        }
+        spNowPlayingBox.style.display = "none";
+        updateSpotifyAuthUI();
+        applyVisualSettings();
+      }
+
+      function startSpotifyLiveSync() {
+        if (!state.spAuth || !state.spAuth.access_token) {
+          startSpotifyLogin();
+          return;
+        }
+        destroyMediaPlayers();
+        state.audioSource = "spotify-live";
+        state.spLiveActive = true;
+        state.spLiveTrackId = null;
+        state.spFetchingLyricsForId = null;
+        state.syncOffset = 0;
+        updateSpotifyAuthUI();
+        applyVisualSettings();
+        musicModal.classList.remove("open");
+
+        pollSpotifyNowPlaying();
+        if (state.spPollTimer) clearInterval(state.spPollTimer);
+        state.spPollTimer = setInterval(pollSpotifyNowPlaying, 1200);
+        startLoop();
+        showToast("Spotify Live ativo! Dê play no app do Spotify.");
+      }
+
+      async function pollSpotifyNowPlaying() {
+        if (!state.spLiveActive) return;
+        const token = await getValidSpotifyToken();
+        if (!token) return;
+
+        try {
+          const reqStart = performance.now();
+          const res = await fetch("https://api.spotify.com/v1/me/player/currently-playing", {
+            headers: { "Authorization": `Bearer ${token}` }
+          });
+
+          if (res.status === 204) {
+            state.spLiveIsPlaying = false;
+            syncLiveTrack.textContent = "Aguardando play no Spotify...";
+            spNowPlayingBox.style.display = "block";
+            spNowPlayingBox.textContent = "Nenhuma música tocando no Spotify agora. Dê play no app do Spotify.";
+            if (state.isPlaying) setPlaying(false, true);
+            return;
+          }
+
+          if (res.status === 401) {
+            state.spAuth.expires_at = 0;
+            return;
+          }
+
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || !data.item) return;
+
+          const item = data.item;
+          const latencySec = Math.min(0.6, (performance.now() - reqStart) / 2000);
+          const progressSec = ((data.progress_ms || 0) / 1000) + (data.is_playing ? latencySec : 0);
+
+          state.spBaseProgressSec = progressSec;
+          state.spBasePerf = performance.now();
+          state.spLiveIsPlaying = !!data.is_playing;
+
+          const artistName = (item.artists && item.artists[0] && item.artists[0].name) ? item.artists[0].name : "";
+          const trackName = item.name || "";
+          const durationSec = Math.round((item.duration_ms || 0) / 1000);
+          const label = artistName ? `${trackName} - ${artistName}` : trackName;
+
+          state.spLiveTrackName = label;
+          syncLiveTrack.textContent = label;
+          spNowPlayingBox.style.display = "block";
+          spNowPlayingBox.innerHTML = `Tocando no Spotify: <b>${escapeHtml(label)}</b> (${formatTime(progressSec)})`;
+
+          // Track changed -> auto-clear previous lyrics & fetch exact LRC
+          if (item.id && item.id !== state.spLiveTrackId && state.spFetchingLyricsForId !== item.id) {
+            state.spLiveTrackId = item.id;
+            state.spFetchingLyricsForId = item.id;
+            await autoLoadLyricsForSpotifyTrack(artistName, trackName, durationSec, item.id);
+          }
+
+          // Sync play/pause state with Spotify
+          if (state.syncActive && hasValidTimestamps()) {
+            if (state.spLiveIsPlaying && !state.isPlaying) {
+              setPlaying(true, true);
+            } else if (!state.spLiveIsPlaying && state.isPlaying) {
+              setPlaying(false, true);
+            }
+          }
+        } catch (e) {}
+      }
+
+      async function autoLoadLyricsForSpotifyTrack(artist, track, durationSec, trackId) {
+        // Clear previous track's lyrics & timestamps cleanly so nothing mixes
+        state.rawText = "";
+        state.verses = [];
+        state.timestamps = [];
+        state.syncOrigin = "Spotify Live (buscando...)";
+        state.syncActive = false;
+        state.syncOffset = 0;
+        state.activeIndex = 0;
+        buildTracks();
+        applyVisualSettings();
+
+        const cleaned = cleanTrackMeta(track, artist);
+        let chosen = null;
+
+        // 1. Try exact LRCLIB /api/get first (most accurate duration match)
+        try {
+          const url = `https://lrclib.net/api/get?artist_name=${encodeURIComponent(cleaned.artist || artist)}&track_name=${encodeURIComponent(cleaned.track || track)}&duration=${durationSec}`;
+          const res = await fetch(url);
+          if (res.ok) {
+            const exact = await res.json();
+            if (exact && (exact.syncedLyrics || exact.plainLyrics)) {
+              chosen = {
+                source: "LRCLIB Exato",
+                syncedLyrics: exact.syncedLyrics || "",
+                plainLyrics: exact.plainLyrics || ""
+              };
+            }
+          }
+        } catch (e) {}
+
+        // 2. Fallback to general multi-source search
+        if (!chosen) {
+          const items = await searchAllFreeSources(cleaned.query, cleaned.artist || artist, cleaned.track || track);
+          if (items.length > 0) chosen = items[0];
+        }
+
+        // Guard against race condition if user already skipped to another track
+        if (state.spLiveTrackId !== trackId || !state.spLiveActive) return;
+
+        if (chosen && chosen.syncedLyrics) {
+          applyLyricsPayload(chosen.syncedLyrics, `Spotify Live + ${chosen.source}`, true, false);
+          if (state.spLiveIsPlaying) setPlaying(true, true);
+        } else if (chosen && chosen.plainLyrics) {
+          applyLyricsPayload(chosen.plainLyrics, `Spotify Live + ${chosen.source} (Só Letra)`, false, false);
+        } else {
+          state.syncOrigin = "Spotify Live (sem letra)";
+          applyVisualSettings();
+          showToast(`"${track}" não encontrada na LRCLIB. Cole em Editar ou use Tap-Sync.`, 3800);
+        }
+      }
+
+      /* ================= MEDIA PLAYER CLEAN TEARDOWN ================= */
+      function destroyMediaPlayers() {
         try {
           if (state.ytPlayer) {
             if (typeof state.ytPlayer.stopVideo === "function") state.ytPlayer.stopVideo();
@@ -1577,21 +2060,24 @@
         state.ytPlayer = null;
         state.ytReady = false;
         state.ytVideoId = null;
-        state.audioSource = "external";
-        ytDock.classList.remove("visible", "minimized");
-        const container = $("ytPlayerContainer");
-        if (container) container.innerHTML = "";
-        ytUrlInput.value = "";
+        state.spotifyTrackId = null;
+        if (state.audioSource === "youtube" || state.audioSource === "spotify-embed") {
+          state.audioSource = "external";
+        }
+        mediaDock.classList.remove("visible", "minimized");
+        mediaFrameWrap.classList.remove("spotify-mode");
+        mediaFrameWrap.innerHTML = '<div id="ytPlayerContainer"></div>';
       }
 
-      /* ================= HARD RESET ("NOVO") — ZERO RESIDUAL DATA ================= */
+      /* ================= HARD RESET ("NOVO") — ZERO RESIDUAL SONG DATA ================= */
       function resetSession(notify = true) {
         setPlaying(false);
         if (state.tapRecording) {
           state.tapRecording = false;
           tapRecBar.classList.remove("visible");
         }
-        destroyYouTube();
+        stopSpotifyLiveSync();
+        destroyMediaPlayers();
 
         state.rawText = "";
         state.verses = [];
@@ -1608,17 +2094,15 @@
         state.tapRecordedTimes = [];
         state.tapIndex = 0;
 
-        // Clear modal inputs & search results
         scriptInput.value = "";
+        mediaUrlInput.value = "";
+        linkStatus.style.display = "none";
+        linkStatus.innerHTML = "";
+        linkResults.innerHTML = "";
         lrcQuery.value = "";
         lrcResults.innerHTML = "";
         lrcStatus.innerHTML = DEFAULT_LRC_HINT;
         updateTextStats();
-
-        // Purge any legacy keys to guarantee zero persistence of old songs
-        try {
-          LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
-        } catch (e) {}
 
         setProgressBars(0);
         buildTracks();
@@ -1627,7 +2111,7 @@
         if (notify) showToast("Sessão zerada! Pronto para nova letra ou música.");
       }
 
-      /* Parse text with optional LRC timestamps (supports multiple tags per line) */
+      /* Parse text with optional LRC timestamps */
       function parseScript(text) {
         const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         if (!lines.length) {
@@ -1743,12 +2227,6 @@
         syncMirrorAndClip();
       }
 
-      function escapeHtml(str) {
-        return str.replace(/[&<>"']/g, m => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-        }[m]));
-      }
-
       /* ================= VISUAL SETTINGS ================= */
       function applyVisualSettings() {
         document.documentElement.style.setProperty("--accent", state.accentColor);
@@ -1756,34 +2234,28 @@
         const effFocus = state.focusEnabled ? (state.focusLevel / 100) : 1.0;
         document.documentElement.style.setProperty("--focus-opacity", effFocus.toFixed(2));
 
-        // Solid guide button & styles (unified for Scroll & Card)
         btnSolidGuide.classList.toggle("active", state.solidGuide);
         solidGuideIcon.setAttribute("fill", state.solidGuide ? "currentColor" : "none");
         readingGuide.classList.toggle("solid", state.solidGuide);
         highlightViewport.classList.toggle("solid-text", state.solidGuide);
         cardCurrentBox.classList.toggle("solid", state.solidGuide);
 
-        // Progress bar toggle (unified for Scroll & Card)
         btnProgressToggle.classList.toggle("active", state.showProgressBar);
         scrollProgressBar.classList.toggle("hidden", !state.showProgressBar);
         cardProgressBar.classList.toggle("hidden", !state.showProgressBar);
 
-        // Mirror
         btnMirror.classList.toggle("active", state.mirrored);
         stage.classList.toggle("mirrored", state.mirrored);
 
-        // Focus pill & slider fill
         btnFocusToggle.classList.toggle("off", !state.focusEnabled);
         focusRange.value = state.focusLevel;
         focusVal.textContent = state.focusLevel + "%";
         updateSliderFill(focusRange);
 
-        // Speed slider fill
         speedRange.value = state.speed.toFixed(1);
         speedVal.textContent = state.speed.toFixed(1) + "x";
         updateSliderFill(speedRange);
 
-        // Mode toggles
         lineModeGroup.querySelectorAll(".seg-btn").forEach(b => {
           b.classList.toggle("active", b.dataset.lines === state.lineMode);
         });
@@ -1794,7 +2266,6 @@
           d.classList.toggle("active", d.dataset.color === state.accentColor);
         });
 
-        // Empty state vs Active stage
         const isEmpty = state.verses.length === 0;
         const isCard = state.animMode === "card";
         emptyStage.classList.toggle("visible", isEmpty);
@@ -1803,16 +2274,17 @@
         scroller.style.display = (!isEmpty && !isCard) ? "block" : "none";
         highlightViewport.style.display = (!isEmpty && !isCard) ? "block" : "none";
 
-        // Sync bar visibility: show if timestamps active, YouTube loaded, or Audit on
         const validTs = hasValidTimestamps();
         if (!validTs) state.syncActive = false;
-        const ytLoaded = state.audioSource === "youtube" && !!state.ytVideoId;
-        const showSyncBar = state.syncActive || ytLoaded || state.auditMode;
+        const mediaLoaded = (state.audioSource === "youtube" && !!state.ytVideoId)
+          || (state.audioSource === "spotify-embed" && !!state.spotifyTrackId)
+          || state.spLiveActive;
+        const showSyncBar = state.syncActive || mediaLoaded || state.auditMode;
         syncBar.classList.toggle("visible", showSyncBar);
-        syncStatusPill.classList.toggle("visible", ytLoaded && !validTs);
-        btnMusic.classList.toggle("active", state.syncActive || ytLoaded);
+        syncLivePill.classList.toggle("visible", state.spLiveActive);
+        syncStatusPill.classList.toggle("visible", mediaLoaded && !validTs && !state.spLiveActive);
+        btnMusic.classList.toggle("active", state.syncActive || mediaLoaded);
 
-        // Audit strip
         document.body.classList.toggle("audit-on", state.auditMode);
         btnAudit.classList.toggle("active", state.auditMode);
         auditStrip.classList.toggle("visible", state.auditMode);
@@ -1870,7 +2342,6 @@
         const st = scroller.scrollTop;
         mirrorTrack.style.transform = `translate3d(0, ${-st}px, 0)`;
 
-        // Only update activeIndex from scroll position when NOT being driven by music timestamps
         const drivenBySync = state.isPlaying && state.syncActive && hasValidTimestamps() && !state.isTouching;
         if (!drivenBySync) {
           state.activeIndex = findNearestVerseIndex();
@@ -1929,8 +2400,14 @@
         cardNext.style.fontSize = Math.max(16, Math.round(fs * 0.72)) + "px";
       }
 
-      /* ================= AUDIO CLOCK (YOUTUBE / EXTERNAL) ================= */
+      /* ================= AUDIO CLOCK (SPOTIFY LIVE / YOUTUBE / EXTERNAL) ================= */
       function getAudioClock() {
+        if (state.audioSource === "spotify-live" && state.spLiveActive) {
+          if (state.spLiveIsPlaying) {
+            return state.spBaseProgressSec + (performance.now() - state.spBasePerf) / 1000;
+          }
+          return state.spBaseProgressSec;
+        }
         if (state.audioSource === "youtube" && state.ytPlayer && state.ytReady && typeof state.ytPlayer.getCurrentTime === "function") {
           return state.ytPlayer.getCurrentTime() || 0;
         }
@@ -1955,28 +2432,28 @@
         snapToVerse(idx, true);
         state.cardElapsed = 0;
         setProgressBars(0);
-        if (state.syncActive && state.timestamps[idx] != null) {
+        if (state.syncActive && state.timestamps[idx] != null && state.audioSource !== "spotify-live") {
           const targetAudio = Math.max(0, state.timestamps[idx] - state.syncOffset);
           setAudioClock(targetAudio);
         }
       }
 
       /* ================= PLAY / PAUSE / RESET ================= */
-      function setPlaying(play, fromYouTubeEvent = false) {
-        if (play && state.verses.length === 0 && !fromYouTubeEvent) {
-          showToast("Adicione uma letra em Editar ou busque uma música primeiro.");
+      function setPlaying(play, fromExternalPlayer = false) {
+        if (play && state.verses.length === 0 && !fromExternalPlayer) {
+          showToast("Adicione uma letra em Editar ou conecte uma música primeiro.");
           return;
         }
         if (state.isPlaying === play) return;
         if (play) {
           state.extStartPerf = performance.now();
           state.scrollFloat = scroller.scrollTop;
-          if (!fromYouTubeEvent && state.audioSource === "youtube" && state.ytPlayer && state.ytReady) {
+          if (!fromExternalPlayer && state.audioSource === "youtube" && state.ytPlayer && state.ytReady) {
             state.ytPlayer.playVideo();
           }
         } else {
           state.extBaseTime = getAudioClock();
-          if (!fromYouTubeEvent && state.audioSource === "youtube" && state.ytPlayer && state.ytReady) {
+          if (!fromExternalPlayer && state.audioSource === "youtube" && state.ytPlayer && state.ytReady) {
             state.ytPlayer.pauseVideo();
           }
         }
@@ -2031,7 +2508,6 @@
 
         if (state.isPlaying && state.verses.length > 0) {
           if (state.syncActive && hasValidTimestamps()) {
-            // MUSIC SYNC ENGINE
             const effTime = audioSec + state.syncOffset;
             let idx = 0;
             for (let i = 0; i < state.timestamps.length; i++) {
@@ -2041,7 +2517,6 @@
 
             const t0 = state.timestamps[idx];
             const t1 = state.timestamps[idx + 1] != null ? state.timestamps[idx + 1] : t0 + 4.0;
-            // During intro before first timestamp, keep progress bar cleanly at 0%
             const pct = effTime < state.timestamps[0]
               ? 0
               : Math.max(0, Math.min(100, ((effTime - t0) / Math.max(0.2, t1 - t0)) * 100));
@@ -2060,7 +2535,6 @@
               }
             }
           } else {
-            // MANUAL SPEED ENGINE
             if (state.animMode === "scroll") {
               if (!state.isTouching && now > state.touchReleaseUntil) {
                 const pxPerSec = 42 * state.speed;
@@ -2099,7 +2573,7 @@
         syncMirrorAndClip();
 
         const ytPlayingClock = state.audioSource === "youtube" && state.ytPlayer && state.ytReady && typeof state.ytPlayer.getPlayerState === "function" && state.ytPlayer.getPlayerState() === 1;
-        if (state.isPlaying || state.tapRecording || state.isTouching || now < state.touchReleaseUntil || ytPlayingClock) {
+        if (state.isPlaying || state.tapRecording || state.isTouching || now < state.touchReleaseUntil || ytPlayingClock || state.spLiveActive) {
           rafId = requestAnimationFrame(tick);
         } else {
           rafId = null;
@@ -2244,7 +2718,7 @@
       btnResync.addEventListener("click", () => {
         const target = state.timestamps[state.activeIndex];
         if (target == null) {
-          showToast("Nenhum timestamp no verso atual. Busque na LRCLIB ou grave no Tap-Sync.");
+          showToast("Nenhum timestamp no verso atual. Busque a letra ou grave no Tap-Sync.");
           return;
         }
         const audioSec = getAudioClock();
@@ -2259,12 +2733,29 @@
       });
       btnExitSync.addEventListener("click", () => {
         setPlaying(false);
-        destroyYouTube();
+        stopSpotifyLiveSync();
+        destroyMediaPlayers();
         state.syncActive = false;
         state.auditMode = false;
         state.syncOffset = 0;
         applyVisualSettings();
         showToast("Modo manual ativado.");
+      });
+
+      /* ================= SPOTIFY TAB BUTTONS ================= */
+      $("btnSpotifyConnect").addEventListener("click", startSpotifyLogin);
+      $("btnSpotifySyncStart").addEventListener("click", () => {
+        if (state.spLiveActive) {
+          stopSpotifyLiveSync();
+          showToast("Spotify Live pausado.");
+        } else {
+          startSpotifyLiveSync();
+        }
+      });
+      $("btnSpotifyLogout").addEventListener("click", () => {
+        stopSpotifyLiveSync();
+        saveSpotifyAuth(null);
+        showToast("Conta Spotify desconectada.");
       });
 
       /* ================= TEXT EDITOR MODAL ================= */
@@ -2327,7 +2818,6 @@
         state.rawText = text;
         const parsed = parseScript(text);
         state.verses = parsed.verses;
-        // Always replace timestamps cleanly — never carry over old song's timestamps
         state.timestamps = parsed.timestamps;
         state.syncOrigin = parsed.hasLrc ? "LRC Manual" : "Manual";
         state.syncActive = parsed.hasLrc;
@@ -2342,78 +2832,144 @@
         showToast(parsed.hasLrc ? `LRC carregado (${state.verses.length} versos sincronizados)!` : `Roteiro salvo (${state.verses.length} versos)!`);
       });
 
-      /* ================= MUSIC SYNC MODAL ================= */
-      btnMusic.addEventListener("click", () => {
-        musicModal.classList.add("open");
-      });
-      $("btnCloseMusic").addEventListener("click", () => musicModal.classList.remove("open"));
-
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-          btn.classList.add("active");
-          $(btn.dataset.tab).classList.add("active");
-        });
-      });
-
-      /* LRCLIB Search */
-      async function searchLrclib() {
-        const q = lrcQuery.value.trim();
-        if (!q) {
-          showToast("Digite o nome da música ou artista.");
+      /* ================= MULTI-SOURCE FREE LYRICS ENGINE ================= */
+      function applyLyricsPayload(rawText, originLabel, synced, resetClock = true) {
+        const parsed = parseScript(rawText);
+        if (!parsed.verses.length) {
+          showToast("Erro ao processar a letra.");
           return;
         }
-        lrcStatus.textContent = "Buscando tempos na LRCLIB...";
-        lrcResults.innerHTML = "";
-        try {
-          const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(q)}`);
-          if (!res.ok) throw new Error("Falha na busca");
-          const data = await res.json();
-          const synced = data.filter(item => item.syncedLyrics);
-          if (!synced.length) {
-            lrcStatus.textContent = "Nenhuma letra sincronizada encontrada para essa busca. Tente outro termo ou use o Gravador Tap-Sync.";
-            return;
-          }
-          lrcStatus.textContent = `Encontrados ${synced.length} resultado(s) com tempos exatos:`;
-          synced.slice(0, 8).forEach(item => {
-            const card = document.createElement("div");
-            card.className = "lrc-result";
-            card.innerHTML = `
-              <div class="lrc-meta">
-                <div>
-                  <div style="font-weight:700;font-size:13.5px;">${escapeHtml(item.trackName || "Sem título")}</div>
-                  <div style="font-size:12px;color:#9ca3af;">${escapeHtml(item.artistName || "")} ${item.albumName ? "| " + escapeHtml(item.albumName) : ""}</div>
-                </div>
-                <span style="font-family:monospace;font-size:12px;color:var(--accent);">${formatTime(item.duration || 0)}</span>
-              </div>
-              <div class="lrc-actions">
-                <button class="btn-primary btn-use-full" style="height:32px;font-size:12px;flex:1;">Usar Letra + Tempos</button>
-                <button class="btn-action btn-use-times" style="height:32px;font-size:12px;flex:1;">Só Tempos na Minha Letra</button>
-              </div>
-            `;
+        if (resetClock) setPlaying(false);
+        state.rawText = rawText;
+        state.verses = parsed.verses;
+        state.timestamps = synced ? parsed.timestamps : [];
+        state.syncOrigin = originLabel;
+        state.syncActive = synced && parsed.timestamps.length === parsed.verses.length;
+        state.syncOffset = 0;
+        state.activeIndex = 0;
+        state.cardElapsed = 0;
+        if (resetClock) setAudioClock(0);
+        setProgressBars(0);
+        buildTracks();
+        applyVisualSettings();
+        musicModal.classList.remove("open");
+        showToast(state.syncActive
+          ? `Sincronizado! ${state.verses.length} versos prontos.`
+          : `Letra carregada (${state.verses.length} versos). Use Tap-Sync para gravar os tempos!`, 3400);
+      }
 
-            card.querySelector(".btn-use-full").addEventListener("click", () => {
-              const parsed = parseScript(item.syncedLyrics);
-              if (!parsed.verses.length) {
-                showToast("Erro ao ler tempos dessa música.");
-                return;
+      async function fetchOEmbedMeta(url) {
+        const endpoints = [
+          `https://noembed.com/embed?url=${encodeURIComponent(url)}`
+        ];
+        if (url.includes("spotify.com")) {
+          endpoints.push(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`);
+        } else if (url.includes("youtu")) {
+          endpoints.push(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`);
+        }
+        for (const ep of endpoints) {
+          try {
+            const res = await fetch(ep);
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (data && data.title && !data.error) {
+              return { title: data.title, author: data.author_name || "" };
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      async function searchAllFreeSources(query, artistHint = "", trackHint = "") {
+        const results = [];
+        const seenIds = new Set();
+
+        const lrcQueries = [query];
+        if (trackHint && trackHint.toLowerCase() !== query.toLowerCase()) {
+          lrcQueries.push(trackHint);
+        }
+
+        for (const q of lrcQueries) {
+          if (!q) continue;
+          try {
+            const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(q)}`);
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data)) {
+                for (const item of data) {
+                  if (!item.syncedLyrics && !item.plainLyrics) continue;
+                  const key = `lrc_${item.id || (item.trackName + item.artistName)}`;
+                  if (seenIds.has(key)) continue;
+                  seenIds.add(key);
+                  results.push({
+                    source: "LRCLIB",
+                    trackName: item.trackName || "Sem título",
+                    artistName: item.artistName || "",
+                    albumName: item.albumName || "",
+                    duration: item.duration || 0,
+                    syncedLyrics: item.syncedLyrics || "",
+                    plainLyrics: item.plainLyrics || ""
+                  });
+                }
               }
-              setPlaying(false);
-              state.rawText = item.syncedLyrics;
-              state.verses = parsed.verses;
-              state.timestamps = parsed.timestamps;
-              state.syncOrigin = "LRCLIB (Letra + Tempos)";
-              state.syncActive = true;
-              state.syncOffset = 0;
-              state.activeIndex = 0;
-              state.cardElapsed = 0;
-              setAudioClock(0);
-              setProgressBars(0);
-              buildTracks();
-              applyVisualSettings();
-              musicModal.classList.remove("open");
-              showToast(`Letra carregada! ${state.verses.length} versos sincronizados.`);
+            }
+          } catch (e) {}
+          if (results.some(r => r.syncedLyrics)) break;
+        }
+
+        if (!results.some(r => r.syncedLyrics) && artistHint && trackHint) {
+          try {
+            const res = await fetch(`https://api.lyrics.ovh/v1/${encodeURIComponent(artistHint)}/${encodeURIComponent(trackHint)}`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.lyrics && data.lyrics.trim()) {
+                results.push({
+                  source: "Lyrics.ovh",
+                  trackName: trackHint,
+                  artistName: artistHint,
+                  albumName: "",
+                  duration: 0,
+                  syncedLyrics: "",
+                  plainLyrics: data.lyrics.trim()
+                });
+              }
+            }
+          } catch (e) {}
+        }
+
+        results.sort((a, b) => (b.syncedLyrics ? 1 : 0) - (a.syncedLyrics ? 1 : 0));
+        return results;
+      }
+
+      function renderSearchResults(containerEl, items) {
+        containerEl.innerHTML = "";
+        items.slice(0, 8).forEach(item => {
+          const isSynced = !!item.syncedLyrics;
+          const card = document.createElement("div");
+          card.className = "lrc-result";
+          card.innerHTML = `
+            <div class="lrc-meta">
+              <div>
+                <div style="font-weight:700;font-size:13.5px;">
+                  ${escapeHtml(item.trackName)}
+                  <span class="lrc-badge ${isSynced ? "synced" : "plain"}">${isSynced ? "Sincronizada" : "Só Letra"}</span>
+                </div>
+                <div style="font-size:12px;color:#9ca3af;">${escapeHtml(item.artistName)} ${item.albumName ? "| " + escapeHtml(item.albumName) : ""} | ${escapeHtml(item.source)}</div>
+              </div>
+              <span style="font-family:monospace;font-size:12px;color:var(--accent);">${item.duration ? formatTime(item.duration) : ""}</span>
+            </div>
+            <div class="lrc-actions">
+              ${isSynced
+                ? `<button class="btn-primary btn-use-full" style="height:32px;font-size:12px;flex:1;">Usar Letra + Tempos</button>
+                   <button class="btn-action btn-use-times" style="height:32px;font-size:12px;flex:1;">Só Tempos na Minha Letra</button>`
+                : `<button class="btn-primary btn-use-plain" style="height:32px;font-size:12px;flex:1;">Carregar Letra (sem tempos)</button>`
+              }
+            </div>
+          `;
+
+          if (isSynced) {
+            card.querySelector(".btn-use-full").addEventListener("click", () => {
+              applyLyricsPayload(item.syncedLyrics, `${item.source} (Letra + Tempos)`, true);
             });
 
             card.querySelector(".btn-use-times").addEventListener("click", () => {
@@ -2436,7 +2992,7 @@
                 mapped.push(srcTimes[srcIdx]);
               }
               state.timestamps = mapped;
-              state.syncOrigin = "LRCLIB (Só Tempos)";
+              state.syncOrigin = `${item.source} (Só Tempos)`;
               state.syncActive = true;
               state.syncOffset = 0;
               state.activeIndex = 0;
@@ -2448,23 +3004,57 @@
               musicModal.classList.remove("open");
               showToast(`Tempos aplicados na sua letra (${myCount} versos)!`);
             });
+          } else {
+            card.querySelector(".btn-use-plain").addEventListener("click", () => {
+              applyLyricsPayload(item.plainLyrics, `${item.source} (Só Letra)`, false);
+            });
+          }
 
-            lrcResults.appendChild(card);
-          });
-        } catch (err) {
-          lrcStatus.textContent = "Não foi possível conectar à LRCLIB. Verifique sua conexão.";
+          containerEl.appendChild(card);
+        });
+      }
+
+      /* ================= MUSIC SYNC MODAL ================= */
+      btnMusic.addEventListener("click", () => {
+        updateSpotifyAuthUI();
+        musicModal.classList.add("open");
+      });
+      $("btnCloseMusic").addEventListener("click", () => musicModal.classList.remove("open"));
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          $(btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      /* Tab 3: Manual Search */
+      async function runManualSearch() {
+        const q = lrcQuery.value.trim();
+        if (!q) {
+          showToast("Digite o nome da música ou artista.");
+          return;
         }
+        lrcStatus.classList.remove("warn");
+        lrcStatus.textContent = "Buscando nas bases gratuitas (LRCLIB e Lyrics.ovh)...";
+        lrcResults.innerHTML = "";
+        const cleaned = cleanTrackMeta(q, "");
+        const items = await searchAllFreeSources(q, cleaned.artist, cleaned.track);
+        if (!items.length) {
+          lrcStatus.classList.add("warn");
+          lrcStatus.innerHTML = `Nenhuma letra encontrada para <b>${escapeHtml(q)}</b> nas bases gratuitas. Cole a letra em <b>Editar</b> e use o <b>Tap-Sync</b>.`;
+          return;
+        }
+        lrcStatus.textContent = `Encontrados ${items.length} resultado(s):`;
+        renderSearchResults(lrcResults, items);
       }
 
-      $("btnLrcSearch").addEventListener("click", searchLrclib);
-      lrcQuery.addEventListener("keydown", e => { if (e.key === "Enter") searchLrclib(); });
+      $("btnLrcSearch").addEventListener("click", runManualSearch);
+      lrcQuery.addEventListener("keydown", e => { if (e.key === "Enter") runManualSearch(); });
 
-      /* ================= YOUTUBE IFRAME API ================= */
-      function extractYouTubeId(url) {
-        const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/|music\.youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/);
-        return m ? m[1] : null;
-      }
-
+      /* ================= YOUTUBE & SPOTIFY LINK LOADER + AUTO LYRICS ================= */
       function ensureYtApi(callback) {
         if (window.YT && window.YT.Player) {
           callback();
@@ -2479,89 +3069,146 @@
         }
       }
 
-      $("btnLoadYt").addEventListener("click", () => {
-        const rawUrl = ytUrlInput.value.trim();
-        const vid = extractYouTubeId(rawUrl);
-        if (!vid) {
-          showToast("Cole um link válido do YouTube.");
+      function mountYouTubePlayer(vid) {
+        stopSpotifyLiveSync();
+        destroyMediaPlayers();
+        state.ytVideoId = vid;
+        state.audioSource = "youtube";
+        mediaDockTitle.innerHTML = `${ICON_MINI_PLAY_SVG}<span>YouTube Sync</span>`;
+        mediaFrameWrap.classList.remove("spotify-mode");
+        mediaDock.classList.add("visible");
+        mediaDock.classList.remove("minimized");
+        applyVisualSettings();
+
+        ensureYtApi(() => {
+          mediaFrameWrap.innerHTML = '<div id="ytPlayerContainer"></div>';
+          state.ytPlayer = new YT.Player("ytPlayerContainer", {
+            height: "140",
+            width: "248",
+            videoId: vid,
+            playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+            events: {
+              onReady: () => { state.ytReady = true; },
+              onStateChange: e => {
+                if (e.data === YT.PlayerState.PLAYING) {
+                  startLoop();
+                  if (state.syncActive && hasValidTimestamps()) setPlaying(true, true);
+                } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+                  if (state.isPlaying) setPlaying(false, true);
+                }
+              }
+            }
+          });
+        });
+      }
+
+      function mountSpotifyEmbed(trackId) {
+        stopSpotifyLiveSync();
+        destroyMediaPlayers();
+        state.spotifyTrackId = trackId;
+        state.audioSource = "spotify-embed";
+        mediaDockTitle.innerHTML = `${ICON_MINI_PLAY_SVG}<span>Spotify Player</span>`;
+        mediaFrameWrap.classList.add("spotify-mode");
+        mediaFrameWrap.innerHTML = `<iframe style="border:0;width:248px;height:80px;" src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+        mediaDock.classList.add("visible");
+        mediaDock.classList.remove("minimized");
+        applyVisualSettings();
+      }
+
+      $("btnLoadLink").addEventListener("click", async () => {
+        const rawUrl = mediaUrlInput.value.trim();
+        if (!rawUrl) {
+          showToast("Cole um link do YouTube ou Spotify.");
           return;
         }
+
+        const ytId = extractYouTubeId(rawUrl);
+        const spId = extractSpotifyTrackId(rawUrl);
+        if (!ytId && !spId) {
+          showToast("Link não reconhecido. Use um link do YouTube ou Spotify.");
+          return;
+        }
+
         setPlaying(false);
         state.syncOffset = 0;
         state.extBaseTime = 0;
         state.cardElapsed = 0;
         setProgressBars(0);
-        if (state.verses.length > 0) snapToVerse(0, false);
 
-        state.ytVideoId = vid;
-        state.audioSource = "youtube";
-        if (hasValidTimestamps()) {
-          state.syncActive = true;
+        if (ytId) mountYouTubePlayer(ytId);
+        else if (spId) mountSpotifyEmbed(spId);
+
+        linkStatus.style.display = "block";
+        linkStatus.classList.remove("warn");
+        linkStatus.textContent = "Player carregado! Identificando música pelo link...";
+        linkResults.innerHTML = "";
+
+        const meta = await fetchOEmbedMeta(rawUrl);
+        if (!meta) {
+          linkStatus.classList.add("warn");
+          linkStatus.innerHTML = "Player pronto, mas não foi possível ler o título automático deste link. Busque na aba <b>3. Buscar / Tap</b> ou cole em <b>Editar</b>.";
+          return;
         }
-        ytDock.classList.add("visible");
-        ytDock.classList.remove("minimized");
-        applyVisualSettings();
 
-        ensureYtApi(() => {
-          if (state.ytPlayer && typeof state.ytPlayer.loadVideoById === "function") {
-            state.ytPlayer.cueVideoById(vid);
-            state.ytReady = true;
-            showToast(hasValidTimestamps()
-              ? "YouTube sincronizado com os tempos da letra!"
-              : "YouTube carregado! Agora busque os tempos em '1. Buscar Tempos' ou grave no 'Tap-Sync'.", 3600);
-          } else {
-            state.ytPlayer = new YT.Player("ytPlayerContainer", {
-              height: "126",
-              width: "224",
-              videoId: vid,
-              playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
-              events: {
-                onReady: () => {
-                  state.ytReady = true;
-                  showToast(hasValidTimestamps()
-                    ? "YouTube pronto e sincronizado!"
-                    : "YouTube pronto! Para sincronizar a letra, busque os tempos em '1. Buscar Tempos' ou use 'Tap-Sync'.", 3600);
-                },
-                onStateChange: e => {
-                  if (e.data === YT.PlayerState.PLAYING) {
-                    startLoop();
-                    if (state.syncActive && hasValidTimestamps()) {
-                      setPlaying(true, true);
-                    }
-                  } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
-                    if (state.isPlaying) {
-                      setPlaying(false, true);
-                    }
-                  }
-                }
-              }
-            });
-          }
-        });
+        const cleaned = cleanTrackMeta(meta.title, meta.author);
+        lrcQuery.value = cleaned.query;
+        linkStatus.innerHTML = `Música detectada: <b>${escapeHtml(cleaned.query)}</b>. Buscando letra e tempos...`;
 
-        musicModal.classList.remove("open");
+        const items = await searchAllFreeSources(cleaned.query, cleaned.artist, cleaned.track);
+        if (!items.length) {
+          linkStatus.classList.add("warn");
+          linkStatus.innerHTML = `
+            <div><b>${escapeHtml(cleaned.query)}</b> não está cadastrada nas bases gratuitas (<b>LRCLIB</b> / <b>Lyrics.ovh</b>).</div>
+            <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btnFallbackEdit" class="btn-primary" style="height:32px;font-size:12px;flex:1;">Colar Letra em Editar</button>
+              <button id="btnFallbackTap" class="btn-action" style="height:32px;font-size:12px;flex:1;">Gravar no Tap-Sync</button>
+            </div>
+          `;
+          $("btnFallbackEdit").addEventListener("click", () => {
+            musicModal.classList.remove("open");
+            scriptInput.value = state.rawText;
+            updateTextStats();
+            editModal.classList.add("open");
+          });
+          $("btnFallbackTap").addEventListener("click", () => {
+            if (state.verses.length === 0) {
+              showToast("Cole a letra em Editar primeiro para poder marcar os tempos!");
+              musicModal.classList.remove("open");
+              editModal.classList.add("open");
+            } else {
+              $("btnStartTapSync").click();
+            }
+          });
+          return;
+        }
+
+        linkStatus.innerHTML = `Música detectada: <b>${escapeHtml(cleaned.query)}</b>. Escolha abaixo para aplicar:`;
+        renderSearchResults(linkResults, items);
       });
 
-      $("btnYtMin").addEventListener("click", () => ytDock.classList.toggle("minimized"));
-      $("btnYtClose").addEventListener("click", () => {
+      mediaUrlInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") $("btnLoadLink").click();
+      });
+
+      $("btnMediaMin").addEventListener("click", () => mediaDock.classList.toggle("minimized"));
+      $("btnMediaClose").addEventListener("click", () => {
         setPlaying(false);
-        destroyYouTube();
+        destroyMediaPlayers();
         applyVisualSettings();
       });
 
       $("btnUseExternal").addEventListener("click", () => {
         setPlaying(false);
-        destroyYouTube();
+        stopSpotifyLiveSync();
+        destroyMediaPlayers();
         state.syncOffset = 0;
         state.extBaseTime = 0;
         state.cardElapsed = 0;
         setProgressBars(0);
-        if (hasValidTimestamps()) {
-          state.syncActive = true;
-        }
+        if (hasValidTimestamps()) state.syncActive = true;
         applyVisualSettings();
         musicModal.classList.remove("open");
-        showToast("Modo Externo ativado! YouTube removido.");
+        showToast("Modo Externo ativado! Use Iniciar junto com sua música.");
       });
 
       /* ================= TAP-SYNC RECORDER ================= */
@@ -2662,10 +3309,12 @@
         });
       }
 
-      /* ================= INIT (CLEAN START, PREFS ONLY) ================= */
+      /* ================= INIT ================= */
       loadPrefs();
+      loadSpotifyAuth();
       buildTracks();
       applyVisualSettings();
+      handleSpotifyCallbackIfPresent();
     })();
   </script>
   <script>
