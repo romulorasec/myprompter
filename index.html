@@ -1142,6 +1142,48 @@
     }
 
     .control-deck > summary::marker { content: ""; }
+
+    .repertoire-panel {
+      padding-inline: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-ctrl);
+      background: var(--surface-1);
+    }
+
+    .repertoire-panel > summary {
+      min-height: 44px;
+      padding-block: 12px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .repertoire-panel p {
+      margin: 0 0 10px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .repertoire-status:not(:empty) { margin-top: 10px; }
+    .repertoire-results { display: grid; gap: 6px; list-style: none; margin: 10px 0; padding: 0; }
+    .repertoire-results:empty { margin: 0; }
+    .repertoire-results li {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      column-gap: 12px;
+      row-gap: 4px;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+    }
+    .repertoire-track { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+    .repertoire-track a { color: inherit; }
+    .repertoire-result { color: var(--text-secondary); }
+    .repertoire-result[data-status="synced"] { color: #8ae0aa; }
     .control-deck > summary::-webkit-details-marker { display: none; }
     .control-deck[open] > summary { background: var(--surface-2); color: var(--text); }
     .control-deck[open] > summary svg { transform: rotate(180deg); }
@@ -1739,6 +1781,13 @@
           </div>
 
           <div id="spNowPlayingBox" class="hint-box" style="display:none;"></div>
+          <details id="spotifyRepertoire" class="repertoire-panel" hidden>
+            <summary>Conferir repertório</summary>
+            <p>Monte a fila no Spotify. Confira quais faixas já têm letra e tempos para acompanhar.</p>
+            <button id="btnCheckRepertoire" class="btn-action" type="button">Verificar fila do Spotify</button>
+            <p id="repertoireStatus" class="repertoire-status" role="status"></p>
+            <ul id="repertoireResults" class="repertoire-results" aria-label="Disponibilidade das letras"></ul>
+          </details>
         </div>
 
         <!-- TAB 3: MANUAL SEARCH, EXTERNAL & TAP-SYNC -->
@@ -1903,6 +1952,9 @@
       const lrcQuery = $("lrcQuery"), lrcStatus = $("lrcStatus"), lrcResults = $("lrcResults");
       const spAuthBadge = $("spAuthBadge"), spDisconnectedActions = $("spDisconnectedActions"), spConnectedActions = $("spConnectedActions");
       const spSyncBtnLabel = $("spSyncBtnLabel"), spNowPlayingBox = $("spNowPlayingBox");
+      const repertoirePanel = $("spotifyRepertoire"), repertoireButton = $("btnCheckRepertoire");
+      const repertoireStatus = $("repertoireStatus"), repertoireResults = $("repertoireResults");
+      let repertoireRequest = null;
       const mediaDock = $("mediaDock"), mediaDockTitle = $("mediaDockTitle"), mediaFrameWrap = $("mediaFrameWrap");
       const tapRecBar = $("tapRecBar"), tapRecStatus = $("tapRecStatus"), btnTapMark = $("btnTapMark");
       const toastEl = $("toast"), measureNode = $("measureNode");
@@ -2049,6 +2101,13 @@
         spDisconnectedActions.style.display = connected ? "none" : "flex";
         spConnectedActions.style.display = connected ? "flex" : "none";
         spSyncBtnLabel.textContent = state.spLiveActive ? "Parar Sincronia ao Vivo" : "Ativar Sincronia ao Vivo";
+        repertoirePanel.hidden = !connected;
+        if (!connected) {
+          cancelRepertoireCheck();
+          repertoirePanel.open = false;
+          repertoireStatus.textContent = "";
+          repertoireResults.replaceChildren();
+        }
       }
 
       function generateRandomString(len) {
@@ -2139,6 +2198,7 @@
       const SPOTIFY_FETCH_TIMEOUT = 8000;
       const SPOTIFY_LYRIC_RETRY_DELAY = 1200;
       const SPOTIFY_DURATION_TOLERANCE = 2;
+      let spotifyTokenRefresh = null;
 
       // Keep a timeout through the response body, and abort with the owning session.
       async function fetchSpotifyResource(url, options, signal) {
@@ -2159,9 +2219,21 @@
 
       async function getValidSpotifyToken(signal) {
         const auth = state.spAuth;
-        if (!auth?.access_token) return null;
+        if (signal.aborted || !auth?.access_token) return null;
         if (Date.now() < auth.expires_at - 60000) return auth.access_token;
 
+        if (spotifyTokenRefresh?.auth !== auth) {
+          const refresh = { auth };
+          refresh.promise = refreshSpotifyToken(auth).finally(() => {
+            if (spotifyTokenRefresh === refresh) spotifyTokenRefresh = null;
+          });
+          spotifyTokenRefresh = refresh;
+        }
+        const token = await spotifyTokenRefresh.promise;
+        return signal.aborted ? null : token;
+      }
+
+      async function refreshSpotifyToken(auth) {
         if (auth.refresh_token) {
           const body = new URLSearchParams({
             client_id: SPOTIFY_CLIENT_ID,
@@ -2172,8 +2244,8 @@
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body
-          }, signal);
-          if (signal.aborted) return null;
+          }, new AbortController().signal);
+          if (state.spAuth !== auth) return null;
           if (data?.access_token) {
             saveSpotifyAuth({
               access_token: data.access_token,
@@ -2301,7 +2373,7 @@
           spNowPlayingBox.textContent = `${label} · ${formatTime(progressSec)}`;
 
           if (item.id !== state.spLiveTrackId) {
-            loadSpotifyTrack(item, trackName, artistName);
+            loadSpotifyTrack(item);
           }
           // Also align while paused, so scrubbing to a different position works.
           if (!state.tapRecording && state.syncActive && hasValidTimestamps()) {
@@ -2323,21 +2395,26 @@
         pollSpotifyNowPlaying(state.spPollSession.signal);
       });
 
-      function loadSpotifyTrack(item, trackName, artistName) {
+      function loadSpotifyTrack(item) {
         cancelSpotifyLyricsSearch();
         cancelSpotifyTapRecording();
         setPlaying(false, true);
         state.spLiveTrackId = item.id;
-        state.spLiveTrack = {
-          title: trackName,
-          artist: artistName,
-          creditedArtists: item.artists.map(artist => artist.name).filter(Boolean).join(", "),
-          album: item.album?.name || "",
-          duration: state.spLiveDuration
-        };
+        state.spLiveTrack = spotifyTrackMetadata(item);
         clearSpotifyLyricStage();
         if (restoreSpotifyPreparation(item.id)) return;
         startSpotifyLyricsSearch();
+      }
+
+      function spotifyTrackMetadata(item) {
+        const artists = item.artists.map(artist => artist.name).filter(Boolean);
+        return {
+          title: item.name || "",
+          artist: artists[0] || "",
+          creditedArtists: artists.join(", "),
+          album: item.album?.name || "",
+          duration: Number.isFinite(item.duration_ms) ? Math.max(0, item.duration_ms / 1000) : 0
+        };
       }
 
       function clearSpotifyLyricStage() {
@@ -2398,6 +2475,28 @@
       }
 
       async function autoLoadLyricsForSpotifyTrack(track, signal, attempt) {
+        const result = await findSpotifyTrackLyrics(track, signal, (text, source) => {
+          if (state.verses.length || signal.aborted) return;
+          state.spLyricsStatus = "searching-times";
+          applyLyricsPayload(text, `Spotify Live + ${source} (Só Letra)`, false, false, { notify: false });
+        }, state.verses.length > 0);
+        if (signal.aborted) return;
+        if (result.syncedLyrics) {
+          state.spLyricsStatus = "synced";
+          applyLyricsPayload(result.syncedLyrics, "Spotify Live + LRCLIB", true, false, { notify: false });
+          alignSpotifyLyrics();
+          setPlaying(state.spLiveIsPlaying, true);
+          return;
+        }
+        if (result.retryDelay && attempt === 0 && ["error", "times-error"].includes(result.status)) {
+          state.spLyricsRetryTimer = setTimeout(() => startSpotifyLyricsSearch(1), result.retryDelay);
+          return;
+        }
+        state.spLyricsStatus = result.status;
+        applyVisualSettings();
+      }
+
+      async function findSpotifyTrackLyrics(track, signal, onPlain, hasPlain = false) {
         let lyricsFailed = false;
         let timesFailed = false;
         let retryDelay = 0;
@@ -2422,19 +2521,10 @@
           return null;
         }
 
-        function showPlain(text, source) {
-          if (!text || state.verses.length || signal.aborted) return;
-          state.spLyricsStatus = "searching-times";
-          applyLyricsPayload(text, `Spotify Live + ${source} (Só Letra)`, false, false, { notify: false });
-        }
-
-        function showSynced(text, source) {
-          if (!text || signal.aborted) return false;
-          state.spLyricsStatus = "synced";
-          applyLyricsPayload(text, `Spotify Live + ${source}`, true, false, { notify: false });
-          alignSpotifyLyrics();
-          setPlaying(state.spLiveIsPlaying, true);
-          return true;
+        function publishPlain(text, source) {
+          if (!text || hasPlain || signal.aborted || !parseScript(text).verses.length) return;
+          hasPlain = true;
+          onPlain?.(text, source);
         }
 
         const query = new URLSearchParams({
@@ -2448,8 +2538,9 @@
         if (exact && (!exact.trackName || !exact.artistName || matchesSpotifyMetadata(exact, track))
           && (!exact.duration || matchesSpotifyDuration(exact, track))) {
           // The exact endpoint matches title, artist, and duration from the request.
-          if (showSynced(parseSpotifySyncedLyrics(exact, track), "LRCLIB")) return;
-          showPlain(getPlainLyrics(exact), "LRCLIB");
+          const syncedLyrics = parseSpotifySyncedLyrics(exact, track);
+          if (syncedLyrics) return { status: "synced", syncedLyrics };
+          publishPlain(getPlainLyrics(exact), "LRCLIB");
         }
 
         const matches = new Map();
@@ -2468,29 +2559,130 @@
           const album = normalizeTrackMetadata(track.album);
           const onAlbum = album && timed.filter(({ item }) => normalizeTrackMetadata(item.albumName) === album);
           const candidates = new Set((onAlbum?.length ? onAlbum : timed).map(result => result.text));
-          if (candidates.size === 1 && showSynced(candidates.values().next().value, "LRCLIB")) return;
+          if (candidates.size === 1) return { status: "synced", syncedLyrics: candidates.values().next().value };
           const plain = [...matches.values()].find(item => getPlainLyrics(item));
-          showPlain(getPlainLyrics(plain), "LRCLIB");
+          publishPlain(getPlainLyrics(plain), "LRCLIB");
         }
 
-        if (!state.verses.length && track.artist && track.title) {
+        if (!hasPlain && track.artist && track.title) {
           const plain = await requestLyrics(
             `https://api.lyrics.ovh/v1/${encodeURIComponent(track.artist)}/${encodeURIComponent(track.title)}`,
             "plain"
           );
           if (signal.aborted) return;
-          showPlain(typeof plain?.lyrics === "string" ? plain.lyrics.trim() : "", "Lyrics.ovh");
+          publishPlain(typeof plain?.lyrics === "string" ? plain.lyrics.trim() : "", "Lyrics.ovh");
         }
 
-        if (retryDelay && attempt === 0 && (!state.verses.length || timesFailed)) {
-          state.spLyricsRetryTimer = setTimeout(() => startSpotifyLyricsSearch(1), retryDelay);
-          return;
-        }
-        state.spLyricsStatus = state.verses.length
-          ? (timesFailed ? "times-error" : "plain")
-          : (lyricsFailed ? "error" : "missing");
-        applyVisualSettings();
+        const status = hasPlain ? (timesFailed ? "times-error" : "plain") : (lyricsFailed ? "error" : "missing");
+        return { status, retryDelay };
       }
+
+      function cancelRepertoireCheck() {
+        if (!repertoireRequest) return;
+        repertoireRequest.abort();
+        repertoireRequest = null;
+        repertoireButton.disabled = false;
+        repertoireStatus.textContent = "Conferência interrompida. Você pode verificar a fila novamente.";
+      }
+
+      async function fetchSpotifyQueue(signal) {
+        const url = "https://api.spotify.com/v1/me/player/queue";
+        let token = await getValidSpotifyToken(signal);
+        if (!token) return null;
+        let result = await fetchSpotifyResource(url, { headers: { Authorization: `Bearer ${token}` } }, signal);
+        if (result.response.status === 401 && state.spAuth && !signal.aborted) {
+          if (state.spAuth.access_token === token) state.spAuth.expires_at = 0;
+          token = await getValidSpotifyToken(signal);
+          if (!token) return null;
+          result = await fetchSpotifyResource(url, { headers: { Authorization: `Bearer ${token}` } }, signal);
+        }
+        return result;
+      }
+
+      async function checkSpotifyRepertoire() {
+        if (repertoireRequest || !state.spAuth) return;
+        const request = new AbortController();
+        const { signal } = request;
+        repertoireRequest = request;
+        repertoireButton.disabled = true;
+        repertoireResults.replaceChildren();
+        repertoireStatus.textContent = "Carregando fila do Spotify…";
+
+        try {
+          const result = await fetchSpotifyQueue(signal);
+          if (signal.aborted) return;
+          if (!result?.response.ok) {
+            const queueErrors = {
+              401: "Conecte sua conta do Spotify novamente para conferir a fila.",
+              403: "O Spotify não liberou o acesso à fila para esta conta.",
+              429: "O Spotify pediu uma pausa. Tente de novo daqui a pouco."
+            };
+            repertoireStatus.textContent = queueErrors[result?.response.status] || "Falha ao carregar a fila. Tente novamente.";
+            return;
+          }
+          const { data } = result;
+          const tracks = new Map();
+          for (const item of [data?.currently_playing, ...(Array.isArray(data?.queue) ? data.queue : [])]) {
+            if (item?.type === "track" && item.id && item.name && item.artists?.[0]?.name && !tracks.has(item.id)) {
+              tracks.set(item.id, spotifyTrackMetadata(item));
+            }
+          }
+          if (!tracks.size) {
+            repertoireStatus.textContent = "A fila está sem faixas. Abra uma música no Spotify ou adicione faixas à fila.";
+            return;
+          }
+
+          const labels = {
+            synced: "Sincronizada",
+            plain: "Só letra",
+            "times-error": "Só letra · tempos a verificar",
+            missing: "Sem letra encontrada",
+            error: "Falha na busca"
+          };
+          let completed = 0;
+          for (const [trackId, track] of tracks) {
+            repertoireStatus.textContent = `Verificando faixa ${completed + 1} de ${tracks.size}…`;
+            const preparation = readSpotifyPreparation(trackId);
+            const status = preparation
+              ? (preparation.hasLrc ? "synced" : "plain")
+              : (await findSpotifyTrackLyrics(track, signal))?.status;
+            if (signal.aborted) return;
+            const row = document.createElement("li");
+            const name = document.createElement("span");
+            name.className = "repertoire-track";
+            if (/^[a-zA-Z0-9]{22}$/.test(trackId)) {
+              const source = document.createElement("a");
+              source.href = `https://open.spotify.com/track/${trackId}`;
+              source.target = "_blank";
+              source.rel = "noopener noreferrer";
+              source.textContent = track.title;
+              name.append(source, ` — ${track.artist}`);
+            } else {
+              name.textContent = `${track.title} — ${track.artist}`;
+            }
+            const coverage = document.createElement("span");
+            coverage.className = "repertoire-result";
+            coverage.dataset.status = status;
+            coverage.textContent = labels[status] + (preparation ? " · salva neste aparelho" : "");
+            row.append(name, coverage);
+            repertoireResults.append(row);
+            completed++;
+          }
+          repertoireStatus.textContent = completed === 1 ? "1 faixa verificada." : `${completed} faixas verificadas.`;
+        } catch {
+          if (!signal.aborted) repertoireStatus.textContent = "Não foi possível concluir a conferência. Tente novamente.";
+        } finally {
+          if (repertoireRequest === request) {
+            repertoireRequest = null;
+            repertoireButton.disabled = false;
+          }
+        }
+      }
+
+      repertoireButton.addEventListener("click", checkSpotifyRepertoire);
+      repertoirePanel.addEventListener("toggle", () => {
+        if (!repertoirePanel.open) cancelRepertoireCheck();
+      });
 
       /* ================= MEDIA PLAYER CLEAN TEARDOWN ================= */
       function destroyMediaPlayers() {
@@ -3335,18 +3527,23 @@
         }
       }
 
-      function restoreSpotifyPreparation(trackId) {
+      function readSpotifyPreparation(trackId) {
         let rawText;
         try {
           rawText = localStorage.getItem(SPOTIFY_PREPARATION_PREFIX + trackId);
         } catch {
-          return false;
+          return null;
         }
-        if (!rawText) return false;
+        if (!rawText) return null;
         const lyrics = parseScript(rawText);
-        if (!lyrics.verses.length) return false;
-        state.spLyricsStatus = lyrics.hasLrc ? "synced" : "plain";
-        applyLyricsPayload(rawText, "Letra salva neste aparelho", lyrics.hasLrc, false, { notify: false });
+        return lyrics.verses.length ? { rawText, hasLrc: lyrics.hasLrc } : null;
+      }
+
+      function restoreSpotifyPreparation(trackId) {
+        const preparation = readSpotifyPreparation(trackId);
+        if (!preparation) return false;
+        state.spLyricsStatus = preparation.hasLrc ? "synced" : "plain";
+        applyLyricsPayload(preparation.rawText, "Letra salva neste aparelho", preparation.hasLrc, false, { notify: false });
         alignSpotifyLyrics();
         return true;
       }
@@ -3983,6 +4180,7 @@
       const modalObserver = new MutationObserver(() => {
         const next = [editModal, musicModal].find(modal => modal.classList.contains("open")) || null;
         if (next === openModal) return;
+        if (openModal === musicModal) cancelRepertoireCheck();
         if (!openModal) focusBeforeModal = document.activeElement;
         openModal = next;
         if (openModal) {
