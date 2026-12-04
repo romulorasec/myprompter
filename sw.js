@@ -1,4 +1,4 @@
-const CACHE_NAME = "teleprompter-pro-v2";
+const CACHE_NAME = "teleprompter-pro-v3";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {

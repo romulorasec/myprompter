@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Teleprompter Pro",
   "short_name": "Teleprompter",
-  "description": "Teleprompter com leitura automática e sincronização musical.",
+  "description": "Teleprompter com leitura e sincronização musical.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
