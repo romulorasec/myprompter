@@ -5476,8 +5476,7 @@
         if (!carCtx) return;
         const idx = getCarVerseIndex();
         const timed = state.syncActive && hasValidTimestamps();
-        let current = idx >= 0 ? state.verses[idx] : t("car.waiting");
-        let next = idx >= 0 ? (state.verses[idx + 1] || "") : "";
+        const current = idx >= 0 ? state.verses[idx] : t("car.waiting");
         let pct = 0;
         if (timed && idx >= 0) {
           const eff = getReadingTime(getAudioClock());
@@ -5485,8 +5484,7 @@
           const t1 = state.timestamps[idx + 1] ?? t0 + 4;
           pct = eff < state.timestamps[0] ? 0 : Math.max(0, Math.min(1, (eff - t0) / Math.max(0.2, t1 - t0)));
         }
-        if (idx >= 0 && !timed && !state.spEstimatedScroll && state.spLiveActive) next = t("car.noTiming");
-        const frameKey = `${current}|${next}|${Math.round(pct * 40)}|${state.accentColor}`;
+        const frameKey = `${current}|${Math.round(pct * 40)}|${state.accentColor}`;
         if (!force && frameKey === carLastFrame) return;
         carLastFrame = frameKey;
 
@@ -5495,19 +5493,19 @@
         ctx.fillRect(0, 0, CAR_W, CAR_H);
         const padX = 56, maxW = CAR_W - padX * 2;
 
-        // Current verse: as large as fits in three lines.
-        let size = 84, lines;
+        // Only the current verse, as large as fits in three lines, plus its progress bar.
+        let size = 100, lines;
         do {
           ctx.font = `700 ${size}px ${CAR_FONT}`;
           lines = wrapCarText(ctx, current, maxW);
           if (lines.length <= 3) break;
           size -= 6;
-        } while (size > 40);
+        } while (size > 44);
         lines = lines.slice(0, 3);
         const lineH = size * 1.14;
-        const nextSize = 40;
-        const blockH = lines.length * lineH + (next ? 28 + nextSize * 1.2 : 0) + 22;
-        let y = Math.max(40, (CAR_H - blockH) / 2) + size * 0.82;
+        const barGap = 30, barH = 8;
+        const blockH = lines.length * lineH + barGap + barH;
+        let y = (CAR_H - blockH) / 2 + size * 0.86;
         ctx.fillStyle = "#ffffff";
         ctx.textBaseline = "alphabetic";
         for (const line of lines) {
@@ -5515,21 +5513,12 @@
           y += lineH;
         }
 
-        // Progress through the verse, in the accent colour.
-        const barY = y - lineH + size * 0.32 + 16;
+        const barY = y - lineH + size * 0.28 + barGap;
         ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
-        ctx.fillRect(padX, barY, maxW, 6);
+        ctx.fillRect(padX, barY, maxW, barH);
         if (pct > 0) {
           ctx.fillStyle = state.accentColor;
-          ctx.fillRect(padX, barY, maxW * pct, 6);
-        }
-
-        if (next) {
-          ctx.font = `600 ${nextSize}px ${CAR_FONT}`;
-          ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
-          const nextLine = wrapCarText(ctx, next, maxW)[0] || "";
-          const clipped = wrapCarText(ctx, next, maxW).length > 1 ? nextLine + "…" : nextLine;
-          ctx.fillText(clipped, padX, barY + 28 + nextSize);
+          ctx.fillRect(padX, barY, maxW * pct, barH);
         }
       }
 
