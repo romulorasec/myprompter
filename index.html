@@ -384,17 +384,22 @@
     /* ================= SINCRONIA FINA (floating, low emphasis) =================
        The lyrics are the hero. At rest this is a quiet pill (icon + value); tapping it
        discloses the steppers, which fold back after a few idle seconds. */
-    .offset-dock {
+    /* Bottom-right stack shared by the Spotify button and Sincronia fina. */
+    .float-dock {
       position: fixed;
       right: calc(12px + var(--safe-right));
       bottom: calc(14px + var(--safe-bottom) + var(--media-dock-clearance, 0px));
       z-index: 35;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
       touch-action: manipulation;
       transition: bottom 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    body:has(#tapRecBar.visible) .offset-dock { display: none; }
+    body:has(#tapRecBar.visible) .float-dock { display: none; }
+    .float-dock:has(.offset-dock[data-expanded="true"]) .sp-fab { display: none; }
 
     .sr-only {
       position: absolute;
@@ -404,10 +409,112 @@
       clip: rect(0 0 0 0);
       white-space: nowrap;
     }
+    /* Spotify quick button: gray = not connected, green = connected, green + dot = live. */
+    .sp-fab {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 20px;
+      color: rgba(235, 235, 245, 0.62);
+      opacity: 0.72;
+      transition: opacity 0.2s ease, color 0.2s ease, background 0.15s ease;
+    }
+
+    .sp-fab::after { content: ""; position: absolute; inset: -2px; }
+    .sp-fab:hover, .sp-fab:focus-visible { opacity: 1; }
+    .sp-fab:active { transform: none; background: rgba(60, 62, 64, 0.6); }
+    .sp-fab svg { display: block; margin: 0 auto; }
+    .sp-fab[data-state="connected"] { color: var(--spotify); opacity: 0.85; }
+    .sp-fab[data-state="live"] {
+      color: var(--spotify);
+      opacity: 1;
+      box-shadow: inset 0 0 0 0.5px rgba(29, 185, 84, 0.6);
+    }
+
+    .sp-fab-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--spotify);
+      box-shadow: 0 0 0 2px rgba(16, 17, 18, 0.95);
+      display: none;
+    }
+
+    .sp-fab[data-state="live"] .sp-fab-dot {
+      display: block;
+      animation: sp-live-pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes sp-live-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .sp-fab-menu {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 8px);
+      width: min(240px, calc(100vw - 24px));
+      padding: 6px;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+      transform-origin: bottom right;
+      animation: offset-panel-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sp-fab-now {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 10px;
+      border-bottom: 0.5px solid rgba(235, 235, 245, 0.14);
+      margin-bottom: 4px;
+      font-size: 13px;
+      color: rgba(235, 235, 245, 0.62);
+    }
+
+    .sp-fab-now-dot {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--spotify);
+    }
+
+    .sp-fab-now span:last-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sp-fab-item {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 12px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      justify-content: flex-start;
+    }
+
+    .sp-fab-item:hover { background: rgba(255, 255, 255, 0.06); }
+    .sp-fab-item:active { background: rgba(255, 255, 255, 0.14); transform: none; }
+
     .offset-dock[data-expanded="false"] .offset-panel,
     .offset-dock[data-expanded="true"] .offset-pill { display: none; }
 
-    .offset-pill, .offset-panel {
+    .offset-pill, .offset-panel, .sp-fab, .sp-fab-menu {
       background: rgba(32, 34, 36, 0.5);
       box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
@@ -415,7 +522,7 @@
     }
 
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .offset-pill, .offset-panel { background: rgba(32, 34, 36, 0.94); }
+      .offset-pill, .offset-panel, .sp-fab, .sp-fab-menu { background: rgba(32, 34, 36, 0.94); }
     }
 
     .offset-pill {
@@ -1221,7 +1328,7 @@
     }
 
     /* Keep messages from covering the floating offset dock the user is tapping. */
-    body:has(.offset-dock:not([hidden])) .toast { bottom: calc(122px + var(--safe-bottom)); }
+    body:has(#floatDock) .toast { bottom: calc(70px + var(--safe-bottom)); }
 
     /* Offscreen measurement node */
     #measureNode {
@@ -1859,6 +1966,16 @@
   </main>
 
   <!-- FLOATING SYNC OFFSET DOCK -->
+  <div id="floatDock" class="float-dock">
+  <div id="spFabMenu" class="sp-fab-menu" role="menu" aria-label="Spotify ao vivo" hidden>
+    <div class="sp-fab-now"><span class="sp-fab-now-dot" aria-hidden="true"></span><span id="spFabTrack">Aguardando uma faixa</span></div>
+    <a id="spFabOpen" class="sp-fab-item" role="menuitem" href="https://open.spotify.com/" target="_blank" rel="noopener">Abrir o Spotify</a>
+    <button id="spFabStop" class="sp-fab-item" type="button" role="menuitem">Parar sincronia</button>
+  </div>
+  <button id="spFab" class="sp-fab" type="button" data-state="off" aria-label="Conectar Spotify">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+    <span class="sp-fab-dot" aria-hidden="true"></span>
+  </button>
   <div id="offsetDock" class="offset-dock" data-expanded="false" hidden>
     <button id="offsetToggle" class="offset-pill" type="button" aria-expanded="false" aria-controls="offsetPanel">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
@@ -1889,6 +2006,7 @@
         </div>
       </div>
     </div>
+  </div>
   </div>
 
   <!-- TAP-SYNC RECORDING BAR -->
@@ -2173,6 +2291,7 @@
       const syncStatusPill = $("syncStatusPill"), syncOffsetVal = $("syncOffsetVal");
       const btnOffsetMinus = $("btnOffsetMinus"), btnOffsetPlus = $("btnOffsetPlus"), btnResync = $("btnResync");
       const btnOffsetFineMinus = $("btnOffsetFineMinus"), btnOffsetFinePlus = $("btnOffsetFinePlus"), btnOffsetOff = $("btnOffsetOff");
+      const spFab = $("spFab"), spFabMenu = $("spFabMenu"), spFabTrack = $("spFabTrack"), floatDock = $("floatDock");
       const offsetToggle = $("offsetToggle"), offsetCollapse = $("offsetCollapse"), offsetPillVal = $("offsetPillVal");
       const offsetDock = $("offsetDock"), offsetFineCaption = $("offsetFineCaption"), offsetCoarseCaption = $("offsetCoarseCaption");
       const btnAudit = $("btnAudit"), btnExitSync = $("btnExitSync");
@@ -2335,12 +2454,59 @@
         spConnectedActions.style.display = connected ? "flex" : "none";
         spSyncBtnLabel.textContent = state.spLiveActive ? "Parar Sincronia ao Vivo" : "Ativar Sincronia ao Vivo";
         repertoirePanel.hidden = !connected;
+        updateSpotifyFab();
         if (!connected) {
           cancelRepertoireCheck();
           repertoirePanel.open = false;
           repertoireStatus.textContent = "";
           repertoireResults.replaceChildren();
         }
+      }
+
+      /* ================= SPOTIFY QUICK BUTTON =================
+         Off: one tap goes straight to the Spotify login (live starts on return).
+         Connected: one tap starts live sync. Live: one tap opens a small menu, so a stray
+         tap mid-song never stops the sync. Live mode is remembered and resumes on launch. */
+      const SPOTIFY_LIVE_PREF_KEY = "teleprompter_spotify_live_v1";
+
+      function setSpotifyLivePref(on) {
+        try {
+          if (on) localStorage.setItem(SPOTIFY_LIVE_PREF_KEY, "1");
+          else localStorage.removeItem(SPOTIFY_LIVE_PREF_KEY);
+        } catch {}
+      }
+
+      function readSpotifyLivePref() {
+        try { return localStorage.getItem(SPOTIFY_LIVE_PREF_KEY) === "1"; } catch { return false; }
+      }
+
+      function updateSpotifyFab() {
+        const connected = !!(state.spAuth && state.spAuth.access_token);
+        const mode = state.spLiveActive ? "live" : connected ? "connected" : "off";
+        spFab.dataset.state = mode;
+        spFab.setAttribute("aria-label", mode === "live" ? "Spotify ao vivo: opções"
+          : mode === "connected" ? "Ativar sincronia ao vivo do Spotify" : "Conectar Spotify");
+        if (mode === "live") {
+          spFab.setAttribute("aria-haspopup", "menu");
+          spFab.setAttribute("aria-expanded", String(!spFabMenu.hidden));
+        } else {
+          closeSpotifyFabMenu();
+          spFab.removeAttribute("aria-haspopup");
+          spFab.removeAttribute("aria-expanded");
+        }
+      }
+
+      function openSpotifyFabMenu() {
+        setOffsetExpanded(false);
+        toastEl.classList.remove("show");
+        spFabMenu.hidden = false;
+        spFab.setAttribute("aria-expanded", "true");
+      }
+
+      function closeSpotifyFabMenu() {
+        if (spFabMenu.hidden) return;
+        spFabMenu.hidden = true;
+        if (spFab.hasAttribute("aria-expanded")) spFab.setAttribute("aria-expanded", "false");
       }
 
       function generateRandomString(len) {
@@ -2505,6 +2671,7 @@
 
       function stopSpotifyLiveSync() {
         if (!state.spLiveActive) return;
+        setSpotifyLivePref(false);
         cancelSpotifyTapRecording();
         setPlaying(false, true);
         state.spLiveActive = false;
@@ -2534,8 +2701,10 @@
           return;
         }
         stopSpotifyLiveSync();
+        setSpotifyLivePref(true);
         setPlaying(false, true);
         destroyMediaPlayers();
+        spFabTrack.textContent = "Aguardando uma faixa";
         state.audioSource = "spotify-live";
         state.spLiveActive = true;
         state.spPollSession = new AbortController();
@@ -2583,6 +2752,7 @@
             state.spBaseProgressSec = getAudioClock();
             state.spLiveIsPlaying = false;
             syncLiveTrack.textContent = "Aguardando o Spotify";
+            spFabTrack.textContent = "Aguardando uma faixa";
             spNowPlayingBox.style.display = "block";
             spNowPlayingBox.textContent = "Aguardando uma faixa no Spotify.";
             setPlaying(false, true);
@@ -2602,6 +2772,7 @@
           const label = artistName ? `${trackName} — ${artistName}` : trackName;
           state.spLiveTrackName = label;
           syncLiveTrack.textContent = label;
+          spFabTrack.textContent = label;
           spNowPlayingBox.style.display = "block";
           spNowPlayingBox.textContent = `${label} · ${formatTime(progressSec)}`;
 
@@ -3162,6 +3333,10 @@
 
       function setOffsetExpanded(open) {
         clearTimeout(offsetIdleTimer);
+        if (open) {
+          closeSpotifyFabMenu();
+          toastEl.classList.remove("show");
+        }
         if ((offsetDock.dataset.expanded === "true") === open) {
           if (open) armOffsetIdle();
           return;
@@ -3805,6 +3980,7 @@
       });
       document.addEventListener("pointerdown", e => {
         if (offsetDock.dataset.expanded === "true" && !offsetDock.contains(e.target)) setOffsetExpanded(false);
+        if (!spFabMenu.hidden && !spFabMenu.contains(e.target) && !spFab.contains(e.target)) closeSpotifyFabMenu();
       });
       offsetDock.addEventListener("keydown", e => {
         if (e.key === "Escape" && offsetDock.dataset.expanded === "true") {
@@ -3852,6 +4028,31 @@
           showToast("Spotify Live pausado.");
         } else {
           startSpotifyLiveSync();
+        }
+      });
+      spFab.addEventListener("click", () => {
+        const mode = spFab.dataset.state;
+        if (mode === "off") {
+          startSpotifyLogin();
+        } else if (mode === "connected") {
+          startSpotifyLiveSync();
+          showToast("Sincronia ao vivo ativada. Dê play no Spotify.");
+        } else if (spFabMenu.hidden) {
+          openSpotifyFabMenu();
+        } else {
+          closeSpotifyFabMenu();
+        }
+      });
+      $("spFabStop").addEventListener("click", () => {
+        closeSpotifyFabMenu();
+        stopSpotifyLiveSync();
+        showToast("Sincronia ao vivo parada.");
+      });
+      $("spFabOpen").addEventListener("click", closeSpotifyFabMenu);
+      floatDock.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !spFabMenu.hidden) {
+          closeSpotifyFabMenu();
+          spFab.focus({ preventScroll: true });
         }
       });
       $("btnSpotifyLogout").addEventListener("click", () => {
@@ -4609,7 +4810,10 @@
       loadSpotifyAuth();
       buildTracks();
       applyVisualSettings();
+      const returningFromSpotifyLogin = new URLSearchParams(window.location.search).has("code");
       handleSpotifyCallbackIfPresent();
+      // Resume live mode if the app was closed while it was on.
+      if (!returningFromSpotifyLogin && state.spAuth?.access_token && readSpotifyLivePref()) startSpotifyLiveSync();
     })();
   </script>
   <script>
