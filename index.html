@@ -400,9 +400,9 @@
     }
 
     body:has(#tapRecBar.visible) .float-dock { display: none; }
-    .float-dock:has(.offset-dock[data-expanded="true"]) .sp-fab { display: none; }
+    .float-dock:has(.offset-dock[data-expanded="true"]) :is(.sp-fab, .car-fab) { display: none; }
     /* Settings opens upward over the stack, so the buttons above it step aside. */
-    .float-dock:has(.control-deck[open]) :is(.sp-fab, .offset-dock) { display: none; }
+    .float-dock:has(.control-deck[open]) :is(.sp-fab, .offset-dock, .car-fab) { display: none; }
 
     .sr-only {
       position: absolute;
@@ -517,7 +517,7 @@
     .offset-dock[data-expanded="false"] .offset-panel,
     .offset-dock[data-expanded="true"] .offset-pill { display: none; }
 
-    .offset-pill, .offset-panel, .sp-fab, .sp-fab-menu, .settings-pill, .control-panel {
+    .offset-pill, .offset-panel, .sp-fab, .sp-fab-menu, .settings-pill, .control-panel, .car-fab {
       background: rgba(32, 34, 36, 0.5);
       box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
@@ -525,10 +525,10 @@
     }
 
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .offset-pill, .offset-panel, .sp-fab, .sp-fab-menu, .settings-pill, .control-panel { background: rgba(32, 34, 36, 0.94); }
+      .offset-pill, .offset-panel, .sp-fab, .sp-fab-menu, .settings-pill, .control-panel, .car-fab { background: rgba(32, 34, 36, 0.94); }
     }
 
-    .offset-pill, .settings-pill {
+    .offset-pill, .settings-pill, .car-fab {
       position: relative;
       width: 40px;
       height: 40px;
@@ -539,12 +539,34 @@
       transition: opacity 0.2s ease, color 0.2s ease, background 0.15s ease;
     }
 
-    .offset-pill svg, .settings-pill svg { display: block; margin: 0 auto; }
+    .offset-pill svg, .settings-pill svg, .car-fab svg { display: block; margin: 0 auto; }
+    .car-fab[hidden] { display: none; }
+    /* On: tinted with the accent, like the live Spotify button. */
+    .car-fab[aria-pressed="true"] {
+      color: var(--accent);
+      opacity: 1;
+      box-shadow: inset 0 0 0 0.5px rgba(var(--accent-rgb), 0.6);
+    }
     .offset-pill.is-set { color: var(--accent); opacity: 0.9; }
 
-    .offset-pill::after, .settings-pill::after { content: ""; position: absolute; inset: -2px; }
-    .offset-pill:hover, .offset-pill:focus-visible, .settings-pill:hover, .settings-pill:focus-visible { opacity: 1; }
-    .offset-pill:active, .settings-pill:active { transform: none; background: rgba(60, 62, 64, 0.6); }
+    .offset-pill::after, .settings-pill::after, .car-fab::after { content: ""; position: absolute; inset: -2px; }
+    .offset-pill:hover, .offset-pill:focus-visible, .settings-pill:hover, .settings-pill:focus-visible,
+    .car-fab:hover, .car-fab:focus-visible { opacity: 1; }
+    .offset-pill:active, .settings-pill:active, .car-fab:active { transform: none; background: rgba(60, 62, 64, 0.6); }
+
+    /* The video only feeds the floating window; it never shows in the page. */
+    .car-video {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 2px;
+      height: 2px;
+      opacity: 0.01;
+      pointer-events: none;
+    }
+
+    .set-label-stack { display: grid; gap: 2px; min-width: 0; }
+    .set-hint { font-size: 12px; color: rgba(235, 235, 245, 0.5); }
 
     .offset-value {
       font-variant-numeric: tabular-nums;
@@ -1977,6 +1999,7 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
     <span class="sp-fab-dot" aria-hidden="true"></span>
   </button>
+  <button id="carFab" class="car-fab" type="button" aria-pressed="false" aria-label="Car mode" data-i18n-aria="car.mode" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></button>
   <div id="offsetDock" class="offset-dock" data-expanded="false" hidden>
     <button id="offsetToggle" class="offset-pill" type="button" aria-expanded="false" aria-controls="offsetPanel" aria-label="Fine sync: off">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
@@ -2076,6 +2099,16 @@
                 <button class="color-dot" data-color="#38bdf8" data-rgb="56, 189, 248" style="--swatch:#38bdf8" aria-label="Cyan" data-i18n-aria="color.cyan"></button>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section class="set-section" aria-labelledby="setCarTitle">
+          <h3 id="setCarTitle" class="set-title" data-i18n="car.section">Driving</h3>
+          <div class="set-group">
+            <button id="btnCarMode" class="set-row set-toggle" type="button" aria-pressed="false">
+              <span class="set-label-stack"><span class="set-label" data-i18n="car.mode">Car mode</span><span class="set-hint" data-i18n="car.desc">Lyrics float over Waze and other apps.</span></span>
+              <span class="switch" aria-hidden="true"></span>
+            </button>
           </div>
         </section>
 
@@ -2251,6 +2284,7 @@
     </div>
   </div>
 
+  <video id="carVideo" class="car-video" muted playsinline autopictureinpicture aria-hidden="true"></video>
   <div id="toast" class="toast" role="status"></div>
   <div id="measureNode"></div>
 
@@ -2403,7 +2437,15 @@
           "toast.timesSaved": "Timing saved on this device.",
           "toast.timesSaveFail": "Timing applied. Couldn't save on this device.",
           "toast.tapSaved": "Tap-Sync saved ({n} verses)!",
-          "toast.recCancelled": "Recording cancelled."
+          "toast.recCancelled": "Recording cancelled.",
+          "car.section": "Driving", "car.mode": "Car mode",
+          "car.desc": "Lyrics float over Waze and other apps.",
+          "car.on": "Car mode on. Open Waze: the lyrics stay on top.",
+          "car.off": "Car mode off.",
+          "car.unsupported": "This device can't float the lyrics over other apps.",
+          "car.failed": "Couldn't open the floating lyrics. Try again.",
+          "car.waiting": "Waiting for lyrics…",
+          "car.noTiming": "Lyrics without timing"
         },
         pt: {
           "play.start": "Iniciar", "play.pause": "Pausar",
@@ -2527,7 +2569,15 @@
           "toast.timesSaved": "Tempos salvos neste aparelho.",
           "toast.timesSaveFail": "Tempos aplicados. Não foi possível salvar neste aparelho.",
           "toast.tapSaved": "Tap-Sync salvo ({n} versos)!",
-          "toast.recCancelled": "Gravação cancelada."
+          "toast.recCancelled": "Gravação cancelada.",
+          "car.section": "Direção", "car.mode": "Modo carro",
+          "car.desc": "A letra flutua sobre o Waze e outros apps.",
+          "car.on": "Modo carro ativado. Abra o Waze: a letra fica por cima.",
+          "car.off": "Modo carro desativado.",
+          "car.unsupported": "Este aparelho não consegue deixar a letra flutuando sobre outros apps.",
+          "car.failed": "Não foi possível abrir a letra flutuante. Tente de novo.",
+          "car.waiting": "Aguardando a letra…",
+          "car.noTiming": "Letra sem sincronização"
         }
       };
 
@@ -2599,6 +2649,7 @@
         extStartPerf: 0,
         extBaseTime: 0,
         auditMode: false,
+        carMode: false,
         // Tap-Sync recording
         tapRecording: false,
         tapRecordedTimes: [],
@@ -3938,6 +3989,9 @@
         btnOffsetOff.disabled = offsetIsOff;
         const canOffset = validTs || state.spEstimatedScroll;
         offsetDock.hidden = !((state.syncActive || mediaLoaded) && canOffset);
+        carFab.hidden = !(state.carMode || state.spLiveActive || mediaLoaded || !isEmpty);
+        setControlPressed(carFab, state.carMode);
+        setControlPressed(btnCarMode, state.carMode);
         if (offsetDock.hidden) setOffsetExpanded(false);
         updateDockClearance();
 
@@ -5359,6 +5413,194 @@
           }, 120);
         });
       }
+
+      /* ================= CAR MODE (floating lyrics over other apps) =================
+         iOS and Android don't let a web app draw over Waze, but they do keep a video in a
+         Picture-in-Picture window on top of every app. The lyrics are painted on a canvas,
+         streamed into a muted video, and that video goes into the floating window.
+         Painting runs on a timer and reads the audio clock directly, because the page's
+         animation frames stop once the app is in the background. */
+      const carFab = $("carFab"), btnCarMode = $("btnCarMode"), carVideo = $("carVideo");
+      const CAR_W = 960, CAR_H = 540;
+      let carCanvas = null, carCtx = null, carTimer = null, carLastFrame = "";
+
+      function carSupported() {
+        return Boolean(
+          (document.pictureInPictureEnabled && typeof carVideo.requestPictureInPicture === "function")
+          || typeof carVideo.webkitSetPresentationMode === "function"
+        ) && typeof HTMLCanvasElement.prototype.captureStream === "function";
+      }
+
+      function carInPip() {
+        return document.pictureInPictureElement === carVideo || carVideo.webkitPresentationMode === "picture-in-picture";
+      }
+
+      // Start the muted stream early so a tap can open the window right away (iOS needs the tap).
+      function prepareCarStream() {
+        if (carCanvas || !carSupported()) return;
+        carCanvas = document.createElement("canvas");
+        carCanvas.width = CAR_W;
+        carCanvas.height = CAR_H;
+        carCtx = carCanvas.getContext("2d");
+        drawCarFrame(true);
+        carVideo.srcObject = carCanvas.captureStream(15);
+        carVideo.play().catch(() => {});
+      }
+
+      function getCarVerseIndex() {
+        if (!state.verses.length) return -1;
+        if (state.syncActive && hasValidTimestamps()) return getTimedVerseIndex(getReadingTime(getAudioClock()));
+        if (state.spEstimatedScroll && state.spLiveDuration > 0) {
+          const progress = (getAudioClock() + state.estimatedOffset) / state.spLiveDuration;
+          return Math.max(0, Math.min(state.verses.length - 1, Math.floor(progress * state.verses.length)));
+        }
+        return state.activeIndex;
+      }
+
+      function wrapCarText(ctx, text, maxWidth) {
+        const words = String(text).split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = "";
+        for (const word of words) {
+          const next = line ? line + " " + word : word;
+          if (ctx.measureText(next).width <= maxWidth || !line) line = next;
+          else { lines.push(line); line = word; }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      const CAR_FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif';
+
+      function drawCarFrame(force = false) {
+        if (!carCtx) return;
+        const idx = getCarVerseIndex();
+        const timed = state.syncActive && hasValidTimestamps();
+        let current = idx >= 0 ? state.verses[idx] : t("car.waiting");
+        let next = idx >= 0 ? (state.verses[idx + 1] || "") : "";
+        let pct = 0;
+        if (timed && idx >= 0) {
+          const eff = getReadingTime(getAudioClock());
+          const t0 = state.timestamps[idx];
+          const t1 = state.timestamps[idx + 1] ?? t0 + 4;
+          pct = eff < state.timestamps[0] ? 0 : Math.max(0, Math.min(1, (eff - t0) / Math.max(0.2, t1 - t0)));
+        }
+        if (idx >= 0 && !timed && !state.spEstimatedScroll && state.spLiveActive) next = t("car.noTiming");
+        const frameKey = `${current}|${next}|${Math.round(pct * 40)}|${state.accentColor}`;
+        if (!force && frameKey === carLastFrame) return;
+        carLastFrame = frameKey;
+
+        const ctx = carCtx;
+        ctx.fillStyle = "#0b0b0c";
+        ctx.fillRect(0, 0, CAR_W, CAR_H);
+        const padX = 56, maxW = CAR_W - padX * 2;
+
+        // Current verse: as large as fits in three lines.
+        let size = 84, lines;
+        do {
+          ctx.font = `700 ${size}px ${CAR_FONT}`;
+          lines = wrapCarText(ctx, current, maxW);
+          if (lines.length <= 3) break;
+          size -= 6;
+        } while (size > 40);
+        lines = lines.slice(0, 3);
+        const lineH = size * 1.14;
+        const nextSize = 40;
+        const blockH = lines.length * lineH + (next ? 28 + nextSize * 1.2 : 0) + 22;
+        let y = Math.max(40, (CAR_H - blockH) / 2) + size * 0.82;
+        ctx.fillStyle = "#ffffff";
+        ctx.textBaseline = "alphabetic";
+        for (const line of lines) {
+          ctx.fillText(line, padX, y);
+          y += lineH;
+        }
+
+        // Progress through the verse, in the accent colour.
+        const barY = y - lineH + size * 0.32 + 16;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.fillRect(padX, barY, maxW, 6);
+        if (pct > 0) {
+          ctx.fillStyle = state.accentColor;
+          ctx.fillRect(padX, barY, maxW * pct, 6);
+        }
+
+        if (next) {
+          ctx.font = `600 ${nextSize}px ${CAR_FONT}`;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
+          const nextLine = wrapCarText(ctx, next, maxW)[0] || "";
+          const clipped = wrapCarText(ctx, next, maxW).length > 1 ? nextLine + "…" : nextLine;
+          ctx.fillText(clipped, padX, barY + 28 + nextSize);
+        }
+      }
+
+      function startCarPainting() {
+        clearInterval(carTimer);
+        carTimer = setInterval(() => drawCarFrame(), 100);
+        drawCarFrame(true);
+      }
+
+      function stopCarPainting() {
+        clearInterval(carTimer);
+        carTimer = null;
+      }
+
+      async function enterCarMode() {
+        if (!carSupported()) {
+          showToast(t("car.unsupported"), 3600);
+          return;
+        }
+        prepareCarStream();
+        startCarPainting();
+        try {
+          const playing = carVideo.play();
+          if (document.pictureInPictureEnabled && typeof carVideo.requestPictureInPicture === "function") {
+            if (carVideo.readyState < 1) {
+              await new Promise(resolve => carVideo.addEventListener("loadedmetadata", resolve, { once: true }));
+            }
+            await carVideo.requestPictureInPicture();
+          } else {
+            carVideo.webkitSetPresentationMode("picture-in-picture");
+          }
+          await playing?.catch?.(() => {});
+          state.carMode = true;
+          controlDeck.open = false;
+          showToast(t("car.on"), 3400);
+        } catch (e) {
+          stopCarPainting();
+          state.carMode = false;
+          showToast(t("car.failed"), 3200);
+        }
+        applyVisualSettings();
+      }
+
+      async function exitCarMode(notify = true) {
+        state.carMode = false;
+        stopCarPainting();
+        try {
+          if (document.pictureInPictureElement === carVideo) await document.exitPictureInPicture();
+          else if (carVideo.webkitPresentationMode === "picture-in-picture") carVideo.webkitSetPresentationMode("inline");
+        } catch (e) {}
+        if (notify) showToast(t("car.off"));
+        applyVisualSettings();
+      }
+
+      function toggleCarMode() {
+        if (state.carMode || carInPip()) exitCarMode();
+        else enterCarMode();
+      }
+
+      // Closing the floating window (its X) turns car mode off.
+      function onCarWindowClosed() {
+        if (state.carMode && !carInPip()) exitCarMode(false);
+      }
+      carVideo.addEventListener("leavepictureinpicture", onCarWindowClosed);
+      carVideo.addEventListener("webkitpresentationmodechanged", onCarWindowClosed);
+      // iOS pauses the stream when the window is paused from its own controls: keep it running.
+      carVideo.addEventListener("pause", () => { if (state.carMode) carVideo.play().catch(() => {}); });
+
+      carFab.addEventListener("click", toggleCarMode);
+      btnCarMode.addEventListener("click", toggleCarMode);
+      document.addEventListener("pointerdown", prepareCarStream, { once: true, capture: true });
 
       /* ================= INIT ================= */
       loadPrefs();
