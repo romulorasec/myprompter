@@ -381,71 +381,111 @@
       background: rgba(var(--accent-rgb), 0.14);
     }
 
-    /* ================= FLOATING OFFSET DOCK (iOS-style frosted glass) =================
-       Concentric radii (outer 24 = inner 12 + 12 padding), system font, grouped
-       capsules with hairline dividers instead of separate boxed buttons. */
+    /* ================= SINCRONIA FINA (floating, low emphasis) =================
+       The lyrics are the hero. At rest this is a quiet pill (icon + value); tapping it
+       discloses the steppers, which fold back after a few idle seconds. */
     .offset-dock {
       position: fixed;
       right: calc(12px + var(--safe-right));
       bottom: calc(14px + var(--safe-bottom) + var(--media-dock-clearance, 0px));
       z-index: 35;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 24px;
-      background: rgba(34, 36, 38, 0.52);
-      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38), inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      backdrop-filter: blur(28px) saturate(180%);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
       touch-action: manipulation;
-      animation: offset-dock-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
       transition: bottom 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .offset-dock { background: rgba(34, 36, 38, 0.95); }
-    }
-
-    @keyframes offset-dock-in {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
-      to { opacity: 1; transform: none; }
     }
 
     body:has(#tapRecBar.visible) .offset-dock { display: none; }
 
-    .offset-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 0 4px;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .offset-dock[data-expanded="false"] .offset-panel,
+    .offset-dock[data-expanded="true"] .offset-pill { display: none; }
+
+    .offset-pill, .offset-panel {
+      background: rgba(32, 34, 36, 0.5);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(20px) saturate(160%);
     }
 
-    .offset-title {
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .offset-pill, .offset-panel { background: rgba(32, 34, 36, 0.94); }
+    }
+
+    .offset-pill {
+      position: relative;
+      height: 40px;
+      padding: 0 14px 0 12px;
+      gap: 7px;
+      border-radius: 20px;
+      color: rgba(235, 235, 245, 0.62);
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
-      color: rgba(235, 235, 245, 0.6);
+      opacity: 0.72;
+      transition: opacity 0.2s ease, background 0.15s ease;
     }
 
-    .offset-readout {
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    /* 44pt hit area around a 40px visual. */
+    .offset-pill::after { content: ""; position: absolute; inset: -2px; }
+    .offset-pill:hover, .offset-pill:focus-visible { opacity: 1; }
+    .offset-pill:active { transform: none; background: rgba(60, 62, 64, 0.6); }
+
+    .offset-value {
       font-variant-numeric: tabular-nums;
-      color: var(--accent);
+      letter-spacing: -0.01em;
     }
 
-    .offset-readout.is-off { color: rgba(235, 235, 245, 0.4); }
+    .offset-value.is-set { color: var(--accent); }
 
-    .offset-body { display: flex; align-items: flex-start; gap: 10px; }
+    .offset-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 6px 10px 10px;
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+      transform-origin: bottom right;
+      animation: offset-panel-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes offset-panel-in {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Header doubles as the collapse control. */
+    .offset-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 2px 0 4px;
+      background: transparent;
+      border-radius: 10px;
+      color: rgba(235, 235, 245, 0.6);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .offset-head:active { transform: none; }
+    .offset-head .offset-value { margin-left: auto; font-size: 15px; }
+    .offset-head svg { opacity: 0.7; }
+
+    .offset-body { display: flex; align-items: flex-start; gap: 8px; }
 
     .offset-group {
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 6px;
+      gap: 5px;
     }
 
     .offset-caption {
@@ -453,26 +493,26 @@
       font-weight: 500;
       text-align: center;
       white-space: nowrap;
-      color: rgba(235, 235, 245, 0.45);
+      color: rgba(235, 235, 245, 0.42);
     }
 
     .offset-seg-group {
       display: flex;
       overflow: hidden;
       border-radius: 12px;
-      background: rgba(120, 120, 128, 0.32);
+      background: rgba(120, 120, 128, 0.22);
     }
 
     .offset-seg {
       position: relative;
       flex: 1 1 0;
       min-width: 52px;
-      height: 38px;
+      height: 44px;
       padding: 0 6px;
       border: 0;
       border-radius: 0;
       background: transparent;
-      color: #fff;
+      color: rgba(255, 255, 255, 0.82);
       font-family: inherit;
       font-size: 15px;
       font-weight: 500;
@@ -482,25 +522,22 @@
       transition: background 0.12s ease, color 0.12s ease;
     }
 
-    /* Short hairline between segments, like UIStepper / UISegmentedControl. */
     .offset-seg + .offset-seg::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 10px;
-      bottom: 10px;
+      top: 12px;
+      bottom: 12px;
       width: 1px;
-      background: rgba(235, 235, 245, 0.2);
+      background: rgba(235, 235, 245, 0.16);
     }
 
-    .offset-seg:hover { background: rgba(255, 255, 255, 0.07); }
-    .offset-seg:active { background: rgba(255, 255, 255, 0.2); transform: none; }
+    .offset-seg:hover { background: rgba(255, 255, 255, 0.06); }
+    .offset-seg:active { background: rgba(255, 255, 255, 0.18); transform: none; }
     .offset-seg svg { display: block; margin: 0 auto; }
-
     .offset-seg-glyph { min-width: 46px; }
-
-    .offset-seg-off { min-width: 50px; font-weight: 600; color: var(--accent); }
-    .offset-seg-off:disabled { color: rgba(235, 235, 245, 0.3); opacity: 1; }
+    .offset-seg-off { min-width: 50px; }
+    .offset-seg-off:disabled { color: rgba(235, 235, 245, 0.28); opacity: 1; }
     .offset-seg-off:disabled:hover { background: transparent; }
 
     .audit-strip {
@@ -1600,8 +1637,8 @@
       .card-stage { padding-block: 4px; }
       .card-stage.active { row-gap: 4px; }
       .card-prev, .card-next { padding-block: 5px; }
-      .offset-dock { padding: 8px; gap: 6px; border-radius: 20px; }
-      .offset-seg { height: 32px; }
+      .offset-panel { padding: 4px 8px 8px; gap: 4px; }
+      .offset-seg { height: 38px; }
       .offset-caption { display: none; }
     }
 
@@ -1822,26 +1859,34 @@
   </main>
 
   <!-- FLOATING SYNC OFFSET DOCK -->
-  <div id="offsetDock" class="offset-dock" role="group" aria-label="Ajuste de tempo da sincronização" hidden>
-    <div class="offset-head">
-      <span class="offset-title">Ajuste de tempo</span>
-      <span id="syncOffsetVal" class="offset-readout is-off" role="status" aria-live="polite">Off</span>
-    </div>
-    <div class="offset-body">
-      <div class="offset-group">
-        <div class="offset-seg-group">
-          <button id="btnOffsetFineMinus" class="offset-seg offset-seg-glyph" type="button" aria-label="Diminuir ajuste em 0,1 segundo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
-          <button id="btnOffsetFinePlus" class="offset-seg offset-seg-glyph" type="button" aria-label="Aumentar ajuste em 0,1 segundo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+  <div id="offsetDock" class="offset-dock" data-expanded="false" hidden>
+    <button id="offsetToggle" class="offset-pill" type="button" aria-expanded="false" aria-controls="offsetPanel">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      <span id="offsetPillVal" class="offset-value">Off</span>
+      <span class="sr-only">Sincronia fina</span>
+    </button>
+    <div id="offsetPanel" class="offset-panel" role="group" aria-label="Sincronia fina">
+      <button id="offsetCollapse" class="offset-head" type="button" aria-expanded="true" aria-controls="offsetPanel" aria-label="Recolher sincronia fina">
+        <span>Sincronia fina</span>
+        <span id="syncOffsetVal" class="offset-value" role="status" aria-live="polite">Off</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="offset-body">
+        <div class="offset-group">
+          <div class="offset-seg-group">
+            <button id="btnOffsetFineMinus" class="offset-seg offset-seg-glyph" type="button" aria-label="Diminuir ajuste em 0,1 segundo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+            <button id="btnOffsetFinePlus" class="offset-seg offset-seg-glyph" type="button" aria-label="Aumentar ajuste em 0,1 segundo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+          </div>
+          <span id="offsetFineCaption" class="offset-caption">Fino 0.1s</span>
         </div>
-        <span id="offsetFineCaption" class="offset-caption">Fino 0.1s</span>
-      </div>
-      <div class="offset-group">
-        <div class="offset-seg-group">
-          <button id="btnOffsetMinus" class="offset-seg" type="button" aria-label="Diminuir ajuste em 0,3 segundo">&minus;0.3s</button>
-          <button id="btnOffsetOff" class="offset-seg offset-seg-off" type="button" aria-label="Desligar ajuste de tempo">Off</button>
-          <button id="btnOffsetPlus" class="offset-seg" type="button" aria-label="Aumentar ajuste em 0,3 segundo">+0.3s</button>
+        <div class="offset-group">
+          <div class="offset-seg-group">
+            <button id="btnOffsetMinus" class="offset-seg" type="button" aria-label="Diminuir ajuste em 0,3 segundo">&minus;0.3s</button>
+            <button id="btnOffsetOff" class="offset-seg offset-seg-off" type="button" aria-label="Desligar ajuste de tempo">Off</button>
+            <button id="btnOffsetPlus" class="offset-seg" type="button" aria-label="Aumentar ajuste em 0,3 segundo">+0.3s</button>
+          </div>
+          <span id="offsetCoarseCaption" class="offset-caption">Passo 0.3s</span>
         </div>
-        <span id="offsetCoarseCaption" class="offset-caption">Passo 0.3s</span>
       </div>
     </div>
   </div>
@@ -2128,6 +2173,7 @@
       const syncStatusPill = $("syncStatusPill"), syncOffsetVal = $("syncOffsetVal");
       const btnOffsetMinus = $("btnOffsetMinus"), btnOffsetPlus = $("btnOffsetPlus"), btnResync = $("btnResync");
       const btnOffsetFineMinus = $("btnOffsetFineMinus"), btnOffsetFinePlus = $("btnOffsetFinePlus"), btnOffsetOff = $("btnOffsetOff");
+      const offsetToggle = $("offsetToggle"), offsetCollapse = $("offsetCollapse"), offsetPillVal = $("offsetPillVal");
       const offsetDock = $("offsetDock"), offsetFineCaption = $("offsetFineCaption"), offsetCoarseCaption = $("offsetCoarseCaption");
       const btnAudit = $("btnAudit"), btnExitSync = $("btnExitSync");
       const auditStrip = $("auditStrip"), auditOrigin = $("auditOrigin"), auditVerse = $("auditVerse");
@@ -3112,7 +3158,31 @@
         offsetCoarseCaption.textContent = `Passo ${c}s`;
       }
 
+      let offsetIdleTimer = null;
+
+      function setOffsetExpanded(open) {
+        clearTimeout(offsetIdleTimer);
+        if ((offsetDock.dataset.expanded === "true") === open) {
+          if (open) armOffsetIdle();
+          return;
+        }
+        offsetDock.dataset.expanded = String(open);
+        offsetToggle.setAttribute("aria-expanded", String(open));
+        if (open) armOffsetIdle();
+      }
+
+      // Folds back after a few idle seconds so the lyrics get the screen back.
+      function armOffsetIdle() {
+        clearTimeout(offsetIdleTimer);
+        offsetIdleTimer = setTimeout(() => {
+          const hadFocus = offsetDock.contains(document.activeElement);
+          setOffsetExpanded(false);
+          if (hadFocus) offsetToggle.focus({ preventScroll: true });
+        }, 5000);
+      }
+
       function nudgeSyncOffset(delta) {
+        armOffsetIdle();
         // "+ 0" turns -0 into 0 so the readout never shows "-0.0s".
         state.syncOffset = Math.round((state.syncOffset + delta) * 10) / 10 + 0;
         applyVisualSettings();
@@ -3236,11 +3306,15 @@
         auditStrip.classList.toggle("visible", auditVisible);
         auditOrigin.textContent = state.syncOrigin;
         const offsetIsOff = state.syncOffset === 0;
-        syncOffsetVal.textContent = offsetIsOff ? "Off" : (state.syncOffset > 0 ? "+" : "") + state.syncOffset.toFixed(1) + "s";
-        syncOffsetVal.classList.toggle("is-off", offsetIsOff);
+        const offsetText = offsetIsOff ? "Off" : (state.syncOffset > 0 ? "+" : "") + state.syncOffset.toFixed(1) + "s";
+        for (const el of [syncOffsetVal, offsetPillVal]) {
+          el.textContent = offsetText;
+          el.classList.toggle("is-set", !offsetIsOff);
+        }
         btnOffsetOff.disabled = offsetIsOff;
         const canOffset = validTs || state.spEstimatedScroll;
         offsetDock.hidden = !((state.syncActive || mediaLoaded) && canOffset);
+        if (offsetDock.hidden) setOffsetExpanded(false);
         updateDockClearance();
 
         if (!isEmpty) {
@@ -3721,7 +3795,25 @@
       btnOffsetFinePlus.addEventListener("click", () => nudgeSyncOffset(getOffsetSteps().fine));
       btnOffsetMinus.addEventListener("click", () => nudgeSyncOffset(-getOffsetSteps().coarse));
       btnOffsetPlus.addEventListener("click", () => nudgeSyncOffset(getOffsetSteps().coarse));
+      offsetToggle.addEventListener("click", () => {
+        setOffsetExpanded(true);
+        offsetCollapse.focus({ preventScroll: true });
+      });
+      offsetCollapse.addEventListener("click", () => {
+        setOffsetExpanded(false);
+        offsetToggle.focus({ preventScroll: true });
+      });
+      document.addEventListener("pointerdown", e => {
+        if (offsetDock.dataset.expanded === "true" && !offsetDock.contains(e.target)) setOffsetExpanded(false);
+      });
+      offsetDock.addEventListener("keydown", e => {
+        if (e.key === "Escape" && offsetDock.dataset.expanded === "true") {
+          setOffsetExpanded(false);
+          offsetToggle.focus({ preventScroll: true });
+        }
+      });
       btnOffsetOff.addEventListener("click", () => {
+        armOffsetIdle();
         state.syncOffset = 0.0;
         applyVisualSettings();
       });
