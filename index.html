@@ -2226,7 +2226,8 @@
         // Music Sync engine
         syncActive: false,
         audioSource: "external", // external | youtube | spotify-embed | spotify-live
-        syncOffset: 0.0,
+        syncOffset: 0.0,        // user's global "Sincronia fina": kept across songs, sources and launches
+        estimatedOffset: 0,     // per-song offset for Spotify estimated scroll (seconds, coarse)
         extStartPerf: 0,
         extBaseTime: 0,
         auditMode: false,
@@ -2326,6 +2327,9 @@
           if (typeof saved.solidGuide === "boolean") state.solidGuide = saved.solidGuide;
           if (typeof saved.showProgressBar === "boolean") state.showProgressBar = saved.showProgressBar;
           if (typeof saved.mirrored === "boolean") state.mirrored = saved.mirrored;
+          if (Number.isFinite(saved.syncOffset) && Math.abs(saved.syncOffset) <= 30) {
+            state.syncOffset = Math.round(saved.syncOffset * 10) / 10 + 0;
+          }
         } catch (e) {}
       }
 
@@ -2342,7 +2346,8 @@
             accentRgb: state.accentRgb,
             solidGuide: state.solidGuide,
             showProgressBar: state.showProgressBar,
-            mirrored: state.mirrored
+            mirrored: state.mirrored,
+            syncOffset: state.syncOffset
           }));
         } catch (e) {}
       }
@@ -2828,7 +2833,7 @@
         state.syncOrigin = "Spotify Live";
         state.syncActive = false;
         state.spEstimatedScroll = false;
-        state.syncOffset = 0;
+        state.estimatedOffset = 0;
         state.activeIndex = 0;
         state.cardElapsed = 0;
         state.touchReleaseUntil = 0;
@@ -3123,7 +3128,6 @@
         state.timestamps = [];
         state.syncOrigin = "Vazio";
         state.syncActive = false;
-        state.syncOffset = 0.0;
         state.extBaseTime = 0;
         state.extStartPerf = 0;
         state.activeIndex = 0;
@@ -3359,7 +3363,12 @@
       function nudgeSyncOffset(delta) {
         armOffsetIdle();
         // "+ 0" turns -0 into 0 so the readout never shows "-0.0s".
-        state.syncOffset = Math.round((state.syncOffset + delta) * 10) / 10 + 0;
+        if (state.spEstimatedScroll) {
+          state.estimatedOffset = Math.round((state.estimatedOffset + delta) * 10) / 10 + 0;
+        } else {
+          state.syncOffset = Math.round((state.syncOffset + delta) * 10) / 10 + 0;
+          savePrefs();
+        }
         applyVisualSettings();
       }
 
@@ -3389,7 +3398,7 @@
 
       function updateEstimatedSpotifyScroll(audioSec) {
         const total = state.spLiveDuration;
-        const progress = Math.max(0, Math.min(1, (audioSec + state.syncOffset) / total));
+        const progress = Math.max(0, Math.min(1, (audioSec + state.estimatedOffset) / total));
         const first = getVerseCenterScrollTop(0);
         const last = getVerseCenterScrollTop(state.verses.length - 1);
         const top = Math.max(0, first + (last - first) * progress);
@@ -3480,8 +3489,9 @@
         setControlPressed(btnAudit, auditVisible);
         auditStrip.classList.toggle("visible", auditVisible);
         auditOrigin.textContent = state.syncOrigin;
-        const offsetIsOff = state.syncOffset === 0;
-        const offsetText = offsetIsOff ? "Off" : (state.syncOffset > 0 ? "+" : "") + state.syncOffset.toFixed(1) + "s";
+        const activeOffset = state.spEstimatedScroll ? state.estimatedOffset : state.syncOffset;
+        const offsetIsOff = activeOffset === 0;
+        const offsetText = offsetIsOff ? "Off" : (activeOffset > 0 ? "+" : "") + activeOffset.toFixed(1) + "s";
         for (const el of [syncOffsetVal, offsetPillVal]) {
           el.textContent = offsetText;
           el.classList.toggle("is-set", !offsetIsOff);
@@ -3877,7 +3887,7 @@
         const oldVerseTop = firstVerse.offsetTop;
         const oldScroll = scroller.scrollTop;
         state.spEstimatedScroll = !state.spEstimatedScroll;
-        state.syncOffset = 0;
+        state.estimatedOffset = 0;
         state.touchReleaseUntil = 0;
         applyVisualSettings();
         if (state.spEstimatedScroll) updateEstimatedSpotifyScroll(getAudioClock());
@@ -3990,7 +4000,12 @@
       });
       btnOffsetOff.addEventListener("click", () => {
         armOffsetIdle();
-        state.syncOffset = 0.0;
+        if (state.spEstimatedScroll) {
+          state.estimatedOffset = 0;
+        } else {
+          state.syncOffset = 0;
+          savePrefs();
+        }
         applyVisualSettings();
       });
       btnResync.addEventListener("click", () => {
@@ -4000,7 +4015,8 @@
           return;
         }
         const audioSec = getAudioClock();
-        state.syncOffset = Math.round((target - audioSec) * 10) / 10;
+        state.syncOffset = Math.round((target - audioSec) * 10) / 10 + 0;
+        savePrefs();
         applyVisualSettings();
         showToast(`Re-sincronizado! Offset: ${state.syncOffset >= 0 ? "+" : ""}${state.syncOffset.toFixed(1)}s`);
       });
@@ -4015,7 +4031,6 @@
         destroyMediaPlayers();
         state.syncActive = false;
         state.auditMode = false;
-        state.syncOffset = 0;
         applyVisualSettings();
         showToast("Modo manual ativado.");
       });
@@ -4211,7 +4226,6 @@
         state.timestamps = parsed.timestamps;
         state.syncOrigin = parsed.hasLrc ? "LRC Manual" : "Manual";
         state.syncActive = parsed.hasLrc;
-        state.syncOffset = 0;
         state.activeIndex = 0;
         state.cardElapsed = 0;
         setAudioClock(0);
@@ -4239,7 +4253,6 @@
         state.syncActive = synced && parsed.timestamps.length === parsed.verses.length;
         if (manualLiveSelection) state.spLyricsStatus = state.syncActive ? "synced" : "plain";
         state.spEstimatedScroll = false;
-        state.syncOffset = 0;
         state.activeIndex = 0;
         state.cardElapsed = 0;
         if (resetClock) setAudioClock(0);
@@ -4395,7 +4408,6 @@
               state.timestamps = mapped;
               state.syncOrigin = `${item.source} (Só Tempos)`;
               state.syncActive = true;
-              state.syncOffset = 0;
               state.activeIndex = 0;
               state.cardElapsed = 0;
               setAudioClock(0);
@@ -4531,7 +4543,6 @@
         }
 
         setPlaying(false);
-        state.syncOffset = 0;
         state.extBaseTime = 0;
         state.cardElapsed = 0;
         setProgressBars(0);
@@ -4600,7 +4611,6 @@
         setPlaying(false);
         stopSpotifyLiveSync();
         destroyMediaPlayers();
-        state.syncOffset = 0;
         state.extBaseTime = 0;
         state.cardElapsed = 0;
         setProgressBars(0);
@@ -4710,7 +4720,6 @@
           state.timestamps = state.tapRecordedTimes;
           state.syncOrigin = "Tap-Sync";
           state.syncActive = true;
-          state.syncOffset = 0;
           setAudioClock(0);
           setProgressBars(0);
           buildTracks();
