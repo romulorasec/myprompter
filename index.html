@@ -689,8 +689,8 @@
       overflow: hidden;
       /* Lyrics fade in from the bottom edge and fade out at the top edge. */
       --stage-fade: clamp(36px, 14%, 120px);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--stage-fade), #000 calc(100% - var(--stage-fade)), transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0, #000 var(--stage-fade), #000 calc(100% - var(--stage-fade)), transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent calc(var(--stage-fade) * 0.18), rgba(0,0,0,.12) calc(var(--stage-fade) * 0.45), rgba(0,0,0,.45) calc(var(--stage-fade) * 0.75), #000 var(--stage-fade), #000 calc(100% - var(--stage-fade)), rgba(0,0,0,.45) calc(100% - var(--stage-fade) * 0.75), rgba(0,0,0,.12) calc(100% - var(--stage-fade) * 0.45), transparent calc(100% - var(--stage-fade) * 0.18), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, transparent calc(var(--stage-fade) * 0.18), rgba(0,0,0,.12) calc(var(--stage-fade) * 0.45), rgba(0,0,0,.45) calc(var(--stage-fade) * 0.75), #000 var(--stage-fade), #000 calc(100% - var(--stage-fade)), rgba(0,0,0,.45) calc(100% - var(--stage-fade) * 0.75), rgba(0,0,0,.12) calc(100% - var(--stage-fade) * 0.45), transparent calc(100% - var(--stage-fade) * 0.18), transparent 100%);
     }
 
     /* Clean Empty State */
