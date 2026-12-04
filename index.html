@@ -388,9 +388,9 @@
       bottom: calc(14px + var(--safe-bottom) + var(--media-dock-clearance, 0px));
       z-index: 35;
       display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      padding: 7px 9px 9px;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 9px 9px;
       border-radius: 20px;
       background: rgba(24, 26, 27, 0.5);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -412,6 +412,33 @@
     }
 
     body:has(#tapRecBar.visible) .offset-dock { display: none; }
+
+    .offset-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 3px;
+    }
+
+    .offset-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .offset-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .offset-readout.is-off { color: rgba(255, 255, 255, 0.5); font-weight: 700; }
+
+    .offset-body { display: flex; align-items: flex-end; gap: 8px; }
 
     .offset-group {
       display: flex;
@@ -437,7 +464,7 @@
       background: rgba(255, 255, 255, 0.14);
     }
 
-    .offset-btn, .offset-value {
+    .offset-btn, .offset-off {
       height: 40px;
       min-width: 44px;
       padding: 0 8px;
@@ -468,14 +495,14 @@
       line-height: 1;
     }
 
-    .offset-value {
-      min-width: 60px;
-      background: rgba(0, 0, 0, 0.3);
-      border-color: rgba(var(--accent-rgb), 0.4);
+    .offset-off { min-width: 56px; }
+
+    .offset-off:not(:disabled) {
+      border-color: rgba(var(--accent-rgb), 0.5);
       color: var(--accent);
     }
 
-    .offset-value:hover { background: rgba(0, 0, 0, 0.42); }
+    .offset-off:disabled { opacity: 0.4; }
 
     .audit-strip {
       max-width: 760px;
@@ -1158,7 +1185,7 @@
     }
 
     /* Keep messages from covering the floating offset dock the user is tapping. */
-    body:has(.offset-dock:not([hidden])) .toast { bottom: calc(104px + var(--safe-bottom)); }
+    body:has(.offset-dock:not([hidden])) .toast { bottom: calc(122px + var(--safe-bottom)); }
 
     /* Offscreen measurement node */
     #measureNode {
@@ -1575,7 +1602,7 @@
       .card-stage.active { row-gap: 4px; }
       .card-prev, .card-next { padding-block: 5px; }
       .offset-dock { padding: 5px 7px 6px; gap: 6px; border-radius: 16px; }
-      .offset-btn, .offset-value { height: 34px; }
+      .offset-btn, .offset-off { height: 34px; }
       .offset-caption { display: none; }
     }
 
@@ -1797,20 +1824,26 @@
 
   <!-- FLOATING SYNC OFFSET DOCK -->
   <div id="offsetDock" class="offset-dock" role="group" aria-label="Ajuste de tempo da sincronização" hidden>
-    <div class="offset-group">
-      <span id="offsetFineCaption" class="offset-caption">Fino 0.1s</span>
-      <div class="offset-row">
-        <button id="btnOffsetFineMinus" class="offset-btn offset-btn-fine" type="button" aria-label="Diminuir ajuste em 0,1 segundo">&minus;</button>
-        <button id="btnOffsetFinePlus" class="offset-btn offset-btn-fine" type="button" aria-label="Aumentar ajuste em 0,1 segundo">+</button>
-      </div>
+    <div class="offset-head">
+      <span class="offset-title">Ajuste de tempo</span>
+      <span id="syncOffsetVal" class="offset-readout is-off" role="status" aria-live="polite">Off</span>
     </div>
-    <div class="offset-sep" aria-hidden="true"></div>
-    <div class="offset-group">
-      <span id="offsetCoarseCaption" class="offset-caption">Passo 0.5s</span>
-      <div class="offset-row">
-        <button id="btnOffsetMinus" class="offset-btn" type="button" aria-label="Diminuir ajuste em 0,5 segundo">&minus;0.5s</button>
-        <button id="syncOffsetVal" class="offset-value" type="button" aria-label="Zerar ajuste de tempo">0.0s</button>
-        <button id="btnOffsetPlus" class="offset-btn" type="button" aria-label="Aumentar ajuste em 0,5 segundo">+0.5s</button>
+    <div class="offset-body">
+      <div class="offset-group">
+        <span id="offsetFineCaption" class="offset-caption">Fino 0.1s</span>
+        <div class="offset-row">
+          <button id="btnOffsetFineMinus" class="offset-btn offset-btn-fine" type="button" aria-label="Diminuir ajuste em 0,1 segundo">&minus;</button>
+          <button id="btnOffsetFinePlus" class="offset-btn offset-btn-fine" type="button" aria-label="Aumentar ajuste em 0,1 segundo">+</button>
+        </div>
+      </div>
+      <div class="offset-sep" aria-hidden="true"></div>
+      <div class="offset-group">
+        <span id="offsetCoarseCaption" class="offset-caption">Passo 0.3s</span>
+        <div class="offset-row">
+          <button id="btnOffsetMinus" class="offset-btn" type="button" aria-label="Diminuir ajuste em 0,3 segundo">&minus;0.3s</button>
+          <button id="btnOffsetOff" class="offset-off" type="button" aria-label="Desligar ajuste de tempo">Off</button>
+          <button id="btnOffsetPlus" class="offset-btn" type="button" aria-label="Aumentar ajuste em 0,3 segundo">+0.3s</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2096,7 +2129,7 @@
       const syncBar = $("syncBar"), syncClock = $("syncClock"), syncLivePill = $("syncLivePill"), syncLiveTrack = $("syncLiveTrack");
       const syncStatusPill = $("syncStatusPill"), syncOffsetVal = $("syncOffsetVal");
       const btnOffsetMinus = $("btnOffsetMinus"), btnOffsetPlus = $("btnOffsetPlus"), btnResync = $("btnResync");
-      const btnOffsetFineMinus = $("btnOffsetFineMinus"), btnOffsetFinePlus = $("btnOffsetFinePlus");
+      const btnOffsetFineMinus = $("btnOffsetFineMinus"), btnOffsetFinePlus = $("btnOffsetFinePlus"), btnOffsetOff = $("btnOffsetOff");
       const offsetDock = $("offsetDock"), offsetFineCaption = $("offsetFineCaption"), offsetCoarseCaption = $("offsetCoarseCaption");
       const btnAudit = $("btnAudit"), btnExitSync = $("btnExitSync");
       const auditStrip = $("auditStrip"), auditOrigin = $("auditOrigin"), auditVerse = $("auditVerse");
@@ -3065,7 +3098,7 @@
       /* ================= FLOATING OFFSET DOCK ================= */
       // Estimated Spotify scroll has no verse timing, so its steps are 10x coarser.
       function getOffsetSteps() {
-        return state.spEstimatedScroll ? { fine: 1, coarse: 5 } : { fine: 0.1, coarse: 0.5 };
+        return state.spEstimatedScroll ? { fine: 1, coarse: 5 } : { fine: 0.1, coarse: 0.3 };
       }
 
       function updateOffsetLabels() {
@@ -3204,7 +3237,10 @@
         setControlPressed(btnAudit, auditVisible);
         auditStrip.classList.toggle("visible", auditVisible);
         auditOrigin.textContent = state.syncOrigin;
-        syncOffsetVal.textContent = (state.syncOffset > 0 ? "+" : "") + state.syncOffset.toFixed(1) + "s";
+        const offsetIsOff = state.syncOffset === 0;
+        syncOffsetVal.textContent = offsetIsOff ? "Off" : (state.syncOffset > 0 ? "+" : "") + state.syncOffset.toFixed(1) + "s";
+        syncOffsetVal.classList.toggle("is-off", offsetIsOff);
+        btnOffsetOff.disabled = offsetIsOff;
         const canOffset = validTs || state.spEstimatedScroll;
         offsetDock.hidden = !((state.syncActive || mediaLoaded) && canOffset);
         updateDockClearance();
@@ -3687,7 +3723,7 @@
       btnOffsetFinePlus.addEventListener("click", () => nudgeSyncOffset(getOffsetSteps().fine));
       btnOffsetMinus.addEventListener("click", () => nudgeSyncOffset(-getOffsetSteps().coarse));
       btnOffsetPlus.addEventListener("click", () => nudgeSyncOffset(getOffsetSteps().coarse));
-      syncOffsetVal.addEventListener("click", () => {
+      btnOffsetOff.addEventListener("click", () => {
         state.syncOffset = 0.0;
         applyVisualSettings();
       });
