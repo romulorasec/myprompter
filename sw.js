@@ -1,36 +1,48 @@
-const CACHE_NAME = "teleprompter-pro-v6";
+const CACHE_NAME = "teleprompter-pro-v7";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
+const SHELL_URLS = new Set(APP_SHELL.map(path => new URL(path, self.registration.scope).href));
+const INDEX_URL = new URL("./index.html", self.registration.scope).href;
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL.map(url => new Request(url, { cache: "reload" })))));
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(APP_SHELL.map(path => new Request(path, { cache: "reload" })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-    ))
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith("teleprompter-pro-") && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
+  const { request } = event;
+  if (request.method !== "GET") return;
 
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-        }
-        return response;
-      }).catch(() => {
-        if (event.request.mode === "navigate") return caches.match("./index.html");
-        throw new Error("Recurso indisponível offline.");
-      });
-    })
-  );
+  const url = new URL(request.url);
+  const isNavigation = request.mode === "navigate";
+  // The OAuth callback uses the app shell, but its query must never enter the cache.
+  if (isNavigation && url.search) return;
+  if (!SHELL_URLS.has(url.href)) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    if (!isNavigation) return (await cache.match(request)) || fetch(request);
+
+    try {
+      const response = await fetch(request, { cache: "no-cache" });
+      if (response.ok) {
+        try { await cache.put(request, response.clone()); } catch {}
+      }
+      return response;
+    } catch {
+      return (await cache.match(request)) || cache.match(INDEX_URL);
+    }
+  })());
 });
