@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1871,33 +1871,33 @@
         </div>
         <button id="btnPlay" class="btn-primary">
           <span id="playIcon" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span id="playLabel">Iniciar</span>
+          <span id="playLabel">Start</span>
         </button>
         <details id="controlDeck" class="control-deck">
           <summary aria-controls="controlPanel">
             <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-            <span>Ajustes</span>
+            <span data-i18n="settings">Settings</span>
           </summary>
           <div id="controlPanel" class="control-panel">
             <div class="quick-actions">
-              <button id="btnMusic" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Música</span></button>
+              <button id="btnMusic" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-i18n="qa.music">Music</span></button>
               <button id="btnEdit" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span id="editLyricsLabel">Add Lyrics</span></button>
-              <button id="btnReset" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reiniciar</span></button>
-              <button id="btnNewSession" class="quick-action is-danger" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span>Novo</span></button>
+              <button id="btnReset" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="qa.restart">Restart</span></button>
+              <button id="btnNewSession" class="quick-action is-danger" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span data-i18n="qa.new">New</span></button>
             </div>
 
             <section class="set-section" aria-labelledby="setDisplayTitle">
-              <h3 id="setDisplayTitle" class="set-title">Exibição</h3>
+              <h3 id="setDisplayTitle" class="set-title" data-i18n="sec.display">Display</h3>
               <div class="set-group">
                 <div class="set-row set-row-stack">
-                  <span id="modeLabel" class="set-caption">Visualização</span>
+                  <span id="modeLabel" class="set-caption" data-i18n="view">View</span>
                   <div class="seg-group" id="animModeGroup" role="group" aria-labelledby="modeLabel">
-                  <button class="seg-btn active" data-mode="scroll">Scroll</button>
+                  <button class="seg-btn active" data-mode="scroll" data-i18n="view.scroll">Scroll</button>
                   <button class="seg-btn" data-mode="card">Card</button>
                 </div>
                 </div>
                 <div class="set-row set-row-stack">
-                  <span id="lineLabel" class="set-caption">Linhas por trecho</span>
+                  <span id="lineLabel" class="set-caption" data-i18n="lines">Lines per verse</span>
                   <div class="seg-group" id="lineModeGroup" role="group" aria-labelledby="lineLabel">
                   <button class="seg-btn active" data-lines="auto">Auto</button>
                   <button class="seg-btn" data-lines="1">1</button>
@@ -1907,15 +1907,15 @@
                 </div>
                 <div id="manualSpeed" class="set-row set-row-stack">
                   <div class="set-row-head">
-                    <label for="speedRange" class="set-caption">Velocidade</label>
+                    <label for="speedRange" class="set-caption" data-i18n="speed">Speed</label>
                     <span id="speedVal" class="slider-val">1.0x</span>
                   </div>
-                  <input id="speedRange" type="range" min="0.2" max="10.0" step="0.1" value="1.0" aria-label="Velocidade">
+                  <input id="speedRange" type="range" min="0.2" max="10.0" step="0.1" value="1.0" aria-label="Speed" data-i18n-aria="speed">
                 </div>
                 <div id="cardAnticipationSetting" class="set-row" hidden>
-                  <label for="cardAnticipation" class="set-label">Antecipação da troca</label>
+                  <label for="cardAnticipation" class="set-label" data-i18n="anticipation">Card lead time</label>
                   <select id="cardAnticipation" class="set-select">
-                  <option value="0">Desligado</option>
+                  <option value="0" data-i18n="anticipation.off">Off</option>
                   <option value="0.1">0,1 s</option>
                   <option value="0.2">0,2 s</option>
                   <option value="0.3" selected>0,3 s</option>
@@ -1927,41 +1927,53 @@
             </section>
 
             <section class="set-section" aria-labelledby="setHighlightTitle">
-              <h3 id="setHighlightTitle" class="set-title">Destaque</h3>
+              <h3 id="setHighlightTitle" class="set-title" data-i18n="sec.highlight">Highlight</h3>
               <div class="set-group">
                 <div class="set-row set-row-stack focus-setting">
-                  <button id="btnFocusToggle" class="set-toggle set-toggle-inline" type="button" aria-pressed="true"><span class="set-label">Foco</span><span class="switch" aria-hidden="true"></span></button>
+                  <button id="btnFocusToggle" class="set-toggle set-toggle-inline" type="button" aria-pressed="true"><span class="set-label" data-i18n="focus">Focus</span><span class="switch" aria-hidden="true"></span></button>
                   <div class="range-field">
-                    <input id="focusRange" type="range" min="5" max="50" step="1" value="28" aria-label="Opacidade dos versos fora de foco">
+                    <input id="focusRange" type="range" min="5" max="50" step="1" value="28" aria-label="Opacity of lines out of focus" data-i18n-aria="focus.aria">
                     <span id="focusVal" class="slider-val">28%</span>
                   </div>
                 </div>
-                <button id="btnSolidGuide" class="set-row set-toggle" type="button" aria-pressed="false"><span class="set-label">Realce sólido</span><span class="switch" aria-hidden="true"></span></button>
-                <button id="btnProgressToggle" class="set-row set-toggle active" type="button" aria-pressed="true"><span class="set-label">Barra de progresso</span><span class="switch" aria-hidden="true"></span></button>
+                <button id="btnSolidGuide" class="set-row set-toggle" type="button" aria-pressed="false"><span class="set-label" data-i18n="solid">Solid highlight</span><span class="switch" aria-hidden="true"></span></button>
+                <button id="btnProgressToggle" class="set-row set-toggle active" type="button" aria-pressed="true"><span class="set-label" data-i18n="progress">Progress bar</span><span class="switch" aria-hidden="true"></span></button>
                 <div class="set-row">
-                  <span class="set-label">Cor</span>
+                  <span class="set-label" data-i18n="color">Color</span>
                   <div class="color-dots">
-                    <button class="color-dot active" data-color="#facc15" data-rgb="250, 204, 21" style="--swatch:#facc15" aria-label="Amarelo"></button>
-                    <button class="color-dot" data-color="#ffffff" data-rgb="255, 255, 255" style="--swatch:#ffffff" aria-label="Branco"></button>
-                    <button class="color-dot" data-color="#38bdf8" data-rgb="56, 189, 248" style="--swatch:#38bdf8" aria-label="Ciano"></button>
+                    <button class="color-dot active" data-color="#facc15" data-rgb="250, 204, 21" style="--swatch:#facc15" aria-label="Yellow" data-i18n-aria="color.yellow"></button>
+                    <button class="color-dot" data-color="#ffffff" data-rgb="255, 255, 255" style="--swatch:#ffffff" aria-label="White" data-i18n-aria="color.white"></button>
+                    <button class="color-dot" data-color="#38bdf8" data-rgb="56, 189, 248" style="--swatch:#38bdf8" aria-label="Cyan" data-i18n-aria="color.cyan"></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-section" aria-labelledby="setLangTitle">
+              <h3 id="setLangTitle" class="set-title" data-i18n="sec.language">Language</h3>
+              <div class="set-group">
+                <div class="set-row set-row-stack">
+                  <div class="seg-group" id="langGroup" role="group" aria-labelledby="setLangTitle">
+                    <button class="seg-btn" type="button" data-lang="en" lang="en">English</button>
+                    <button class="seg-btn" type="button" data-lang="pt" lang="pt-BR">Português (BR)</button>
                   </div>
                 </div>
               </div>
             </section>
 
             <section class="set-section timing-controls" aria-labelledby="setSyncTitle">
-              <h3 id="setSyncTitle" class="set-title">Sincronia</h3>
+              <h3 id="setSyncTitle" class="set-title" data-i18n="sec.sync">Sync</h3>
               <div class="set-group">
-                <button id="btnResync" class="set-row set-action" type="button">Alinhar verso atual</button>
-                <button id="btnAudit" class="set-row set-toggle" type="button" aria-pressed="false"><span class="set-label">Auditar tempos</span><span class="switch" aria-hidden="true"></span></button>
-                <button id="btnExitSync" class="set-row set-action is-danger" type="button">Encerrar sincronia</button>
+                <button id="btnResync" class="set-row set-action" type="button" data-i18n="resync">Align current verse</button>
+                <button id="btnAudit" class="set-row set-toggle" type="button" aria-pressed="false"><span class="set-label" data-i18n="audit">Audit timing</span><span class="switch" aria-hidden="true"></span></button>
+                <button id="btnExitSync" class="set-row set-action is-danger" type="button" data-i18n="exitSync">End sync</button>
               </div>
               <div id="auditStrip" class="audit-strip">
-              <span>Origem: <b id="auditOrigin">Vazio</b></span>
-              <span>Verso: <b id="auditVerse">0/0</b></span>
-              <span>Áudio: <b id="auditAudio">00:00.0</b></span>
-              <span>Efetivo: <b id="auditEff">00:00.0</b></span>
-              <span>Alvo: <b id="auditTarget">--:--.-</b></span>
+              <span><span data-i18n="audit.origin">Source:</span> <b id="auditOrigin">Empty</b></span>
+              <span><span data-i18n="audit.verse">Verse:</span> <b id="auditVerse">0/0</b></span>
+              <span><span data-i18n="audit.audio">Audio:</span> <b id="auditAudio">00:00.0</b></span>
+              <span><span data-i18n="audit.eff">Effective:</span> <b id="auditEff">00:00.0</b></span>
+              <span><span data-i18n="audit.target">Target:</span> <b id="auditTarget">--:--.-</b></span>
             </div>
             </section>
           </div>
@@ -1973,14 +1985,14 @@
             <svg aria-hidden="true" width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>
             <span id="syncLiveTrack">Spotify Live</span>
           </span>
-          <span id="syncStatusPill" class="sync-status-pill">Sem tempos LRC</span>
+          <span id="syncStatusPill" class="sync-status-pill" data-i18n="noLrc">No LRC timing</span>
           <span id="syncClock" class="sync-clock">00:00.0</span>
         </div>
         <div id="spotifyLyricsNotice" class="spotify-lyrics-notice" hidden>
           <span id="spotifyLyricsStatus" role="status"></span>
           <div class="spotify-lyrics-actions">
-            <button id="btnRetryLyrics" class="btn-action" hidden>Tentar novamente</button>
-            <button id="btnEstimatedScroll" class="btn-action" aria-pressed="false" hidden><span>Rolar com a música</span></button>
+            <button id="btnRetryLyrics" class="btn-action" hidden data-i18n="retry">Try again</button>
+            <button id="btnEstimatedScroll" class="btn-action" aria-pressed="false" hidden><span>Scroll with the music</span></button>
           </div>
         </div>
       </div>
@@ -1996,18 +2008,18 @@
           <div class="empty-icon-wrap">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           </div>
-          <h2 class="empty-title" aria-live="polite">Cante com a letra</h2>
-          <p class="empty-desc">Toque uma música no Spotify ou no YouTube, ou adicione sua própria letra.</p>
+          <h2 class="empty-title" aria-live="polite">Sing along with the lyrics</h2>
+          <p class="empty-desc">Play a song on Spotify or YouTube, or add your own lyrics.</p>
           <div class="empty-actions">
             <button id="btnEmptyMusic" class="btn-primary">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-              <span>Música</span>
+              <span data-i18n="qa.music">Music</span>
             </button>
             <button id="btnEmptyEdit" class="btn-action">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               <span>Add Lyrics</span>
             </button>
-            <button id="btnEmptyRetry" class="btn-primary" hidden>Tentar novamente</button>
+            <button id="btnEmptyRetry" class="btn-primary" hidden data-i18n="retry">Try again</button>
           </div>
         </div>
       </div>
@@ -2022,7 +2034,7 @@
       </div>
 
       <!-- Base Dimmed Scroll Layer -->
-      <div id="scroller" class="scroller" role="region" tabindex="0" aria-label="Letra completa">
+      <div id="scroller" class="scroller" role="region" tabindex="0" aria-label="Full lyrics">
         <div id="promptTrack" class="track-inner"></div>
       </div>
 
@@ -2035,36 +2047,36 @@
 
       <!-- Card Mode Stage -->
       <div id="cardStage" class="card-stage">
-        <button id="cardPrev" class="card-prev" aria-label="Verso anterior"></button>
+        <button id="cardPrev" class="card-prev" aria-label="Previous verse" data-i18n-aria="prevVerse"></button>
         <div id="cardCurrentBox" class="card-current-box">
           <div id="cardCurrentText" class="card-current-text"></div>
           <div id="cardProgressBar" class="verse-progress-bar">
             <div id="cardProgressFill" class="verse-progress-fill"></div>
           </div>
         </div>
-        <button id="cardNext" class="card-next" aria-label="Próximo verso"></button>
+        <button id="cardNext" class="card-next" aria-label="Next verse" data-i18n-aria="nextVerse"></button>
       </div>
     </div>
   </main>
 
   <!-- FLOATING SYNC OFFSET DOCK -->
   <div id="floatDock" class="float-dock">
-  <div id="spFabMenu" class="sp-fab-menu" role="menu" aria-label="Spotify ao vivo" hidden>
-    <div class="sp-fab-now"><span class="sp-fab-now-dot" aria-hidden="true"></span><span id="spFabTrack">Aguardando uma faixa</span></div>
-    <a id="spFabOpen" class="sp-fab-item" role="menuitem" href="https://open.spotify.com/" target="_blank" rel="noopener">Abrir o Spotify</a>
-    <button id="spFabStop" class="sp-fab-item" type="button" role="menuitem">Parar sincronia</button>
+  <div id="spFabMenu" class="sp-fab-menu" role="menu" aria-label="Spotify live" data-i18n-aria="sp.liveMenu" hidden>
+    <div class="sp-fab-now"><span class="sp-fab-now-dot" aria-hidden="true"></span><span id="spFabTrack">Waiting for a track</span></div>
+    <a id="spFabOpen" class="sp-fab-item" role="menuitem" href="https://open.spotify.com/" target="_blank" rel="noopener" data-i18n="sp.open">Open Spotify</a>
+    <button id="spFabStop" class="sp-fab-item" type="button" role="menuitem" data-i18n="sp.stop">Stop sync</button>
   </div>
-  <button id="spFab" class="sp-fab" type="button" data-state="off" aria-label="Conectar Spotify">
+  <button id="spFab" class="sp-fab" type="button" data-state="off" aria-label="Connect Spotify">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
     <span class="sp-fab-dot" aria-hidden="true"></span>
   </button>
   <div id="offsetDock" class="offset-dock" data-expanded="false" hidden>
-    <button id="offsetToggle" class="offset-pill" type="button" aria-expanded="false" aria-controls="offsetPanel" aria-label="Sincronia fina: desligada">
+    <button id="offsetToggle" class="offset-pill" type="button" aria-expanded="false" aria-controls="offsetPanel" aria-label="Fine sync: off">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
     </button>
-    <div id="offsetPanel" class="offset-panel" role="group" aria-label="Sincronia fina">
-      <button id="offsetCollapse" class="offset-head" type="button" aria-expanded="true" aria-controls="offsetPanel" aria-label="Recolher sincronia fina">
-        <span>Sincronia fina</span>
+    <div id="offsetPanel" class="offset-panel" role="group" aria-label="Fine sync" data-i18n-aria="fine.title">
+      <button id="offsetCollapse" class="offset-head" type="button" aria-expanded="true" aria-controls="offsetPanel" aria-label="Collapse fine sync" data-i18n-aria="fine.collapse">
+        <span data-i18n="fine.title">Fine sync</span>
         <span id="syncOffsetVal" class="offset-value" role="status" aria-live="polite">Off</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
@@ -2074,15 +2086,15 @@
             <button id="btnOffsetFineMinus" class="offset-seg offset-seg-glyph" type="button" aria-label="Diminuir ajuste em 0,1 segundo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
             <button id="btnOffsetFinePlus" class="offset-seg offset-seg-glyph" type="button" aria-label="Aumentar ajuste em 0,1 segundo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
           </div>
-          <span id="offsetFineCaption" class="offset-caption">Fino 0.1s</span>
+          <span id="offsetFineCaption" class="offset-caption">Fine 0.1s</span>
         </div>
         <div class="offset-group">
           <div class="offset-seg-group">
             <button id="btnOffsetMinus" class="offset-seg" type="button" aria-label="Diminuir ajuste em 0,3 segundo">&minus;0.3s</button>
-            <button id="btnOffsetOff" class="offset-seg offset-seg-off" type="button" aria-label="Desligar ajuste de tempo">Off</button>
+            <button id="btnOffsetOff" class="offset-seg offset-seg-off" type="button" aria-label="Turn off adjustment" data-i18n-aria="fine.turnOff">Off</button>
             <button id="btnOffsetPlus" class="offset-seg" type="button" aria-label="Aumentar ajuste em 0,3 segundo">+0.3s</button>
           </div>
-          <span id="offsetCoarseCaption" class="offset-caption">Passo 0.3s</span>
+          <span id="offsetCoarseCaption" class="offset-caption">Step 0.3s</span>
         </div>
       </div>
     </div>
@@ -2092,13 +2104,13 @@
   <!-- TAP-SYNC RECORDING BAR -->
   <div id="tapRecBar" class="tap-rec-bar">
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
-      <span style="color:#f87171;font-weight:700;display:inline-flex;align-items:center;gap:5px;"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="9"/></svg>GRAVANDO TEMPOS (TAP-SYNC)</span>
-      <span id="tapRecStatus" style="font-family:monospace;color:#e4e4e7;">Verso 1 / 1 | 00:00.0</span>
+      <span style="color:#f87171;font-weight:700;display:inline-flex;align-items:center;gap:5px;"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="9"/></svg><span data-i18n="tap.recording">RECORDING TIMING (TAP-SYNC)</span></span>
+      <span id="tapRecStatus" style="font-family:monospace;color:#e4e4e7;">Verse 1 / 1 | 00:00.0</span>
     </div>
-    <button id="btnTapMark" class="tap-rec-btn">TOCAR PARA MARCAR PRÓXIMO VERSO</button>
+    <button id="btnTapMark" class="tap-rec-btn">TAP TO MARK NEXT VERSE</button>
     <div style="display:flex;gap:8px;">
-      <button id="btnTapSave" class="btn-action" style="flex:1;background:var(--accent);color:#09090b;border:none;font-weight:700;">Salvar Tempos</button>
-      <button id="btnTapCancel" class="btn-action" style="flex:1;">Cancelar</button>
+      <button id="btnTapSave" class="btn-action" style="flex:1;background:var(--accent);color:#09090b;border:none;font-weight:700;" data-i18n="tap.save">Save timing</button>
+      <button id="btnTapCancel" class="btn-action" style="flex:1;" data-i18n="cancel">Cancel</button>
     </div>
   </div>
 
@@ -2107,8 +2119,8 @@
     <div class="media-dock-header">
       <span id="mediaDockTitle" style="display:inline-flex;align-items:center;gap:5px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>Player Sync</span>
       <div style="display:flex;gap:4px;">
-        <button id="btnMediaMin" class="sync-btn" aria-label="Recolher player" style="height:22px;padding:0 6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-        <button id="btnMediaClose" class="sync-btn" aria-label="Fechar player" style="height:22px;padding:0 6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <button id="btnMediaMin" class="sync-btn" aria-label="Collapse player" data-i18n-aria="media.collapse" style="height:22px;padding:0 6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <button id="btnMediaClose" class="sync-btn" aria-label="Close player" data-i18n-aria="media.close" style="height:22px;padding:0 6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
     <div id="mediaFrameWrap" class="media-frame-wrap">
@@ -2121,27 +2133,27 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
       <div class="modal-header">
         <h2 class="modal-title" id="editTitle">Add Lyrics</h2>
-        <button id="btnCloseEdit" class="btn-icon" aria-label="Fechar editor"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <button id="btnCloseEdit" class="btn-icon" aria-label="Close editor" data-i18n-aria="edit.close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="modal-body">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span id="textStats" style="font-size:12px;color:#9ca3af;">0 versos | 0 palavras</span>
+          <span id="textStats" style="font-size:12px;color:#9ca3af;">0 verses | 0 words</span>
           <div style="display:flex;gap:6px;">
             <button id="btnPaste" class="btn-action" style="height:32px;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-              <span>Colar</span>
+              <span data-i18n="edit.paste">Paste</span>
             </button>
             <button id="btnClearText" class="btn-action" style="height:32px;color:#f87171;">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-              <span>Limpar</span>
+              <span data-i18n="edit.clear">Clear</span>
             </button>
           </div>
         </div>
-        <textarea id="scriptInput" aria-label="Letra" placeholder="Digite ou cole o texto. Aceita LRC com tempos como [00:15.40]."></textarea>
+        <textarea id="scriptInput" aria-label="Lyrics" data-i18n-aria="lyricsAria" data-i18n-ph="edit.placeholder" placeholder="Type or paste the lyrics. LRC with timestamps like [00:15.40] works too."></textarea>
       </div>
       <div class="modal-footer">
         <p id="editTrackNote" class="edit-track-note" hidden></p>
-        <button id="btnSaveScript" class="btn-primary">Salvar texto</button>
+        <button id="btnSaveScript" class="btn-primary" data-i18n="edit.save">Save lyrics</button>
       </div>
     </div>
   </div>
@@ -2150,24 +2162,22 @@
   <div id="musicModal" class="modal-backdrop">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
       <div class="modal-header">
-        <h2 class="modal-title" id="musicTitle">Música</h2>
-        <button id="btnCloseMusic" class="btn-icon" aria-label="Fechar música"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <h2 class="modal-title" id="musicTitle" data-i18n="music.title">Music</h2>
+        <button id="btnCloseMusic" class="btn-icon" aria-label="Close music" data-i18n-aria="music.close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="modal-body">
         <div class="tabs">
-          <button class="tab-btn active" data-tab="tabLink">Link</button>
-          <button class="tab-btn" data-tab="tabSpotify">Spotify Live</button>
-          <button class="tab-btn" data-tab="tabTools">Buscar e marcar</button>
+          <button class="tab-btn active" data-tab="tabLink" data-i18n="tab.link">Link</button>
+          <button class="tab-btn" data-tab="tabSpotify" data-i18n="tab.spotify">Spotify Live</button>
+          <button class="tab-btn" data-tab="tabTools" data-i18n="tab.tools">Search &amp; tap</button>
         </div>
 
         <!-- TAB 1: UNIVERSAL LINK (YOUTUBE / SPOTIFY EMBED) -->
         <div id="tabLink" class="tab-panel active">
-          <div class="hint-box">
-            Cole um link do <b>YouTube</b>, <b>YouTube Music</b> ou <b>Spotify</b>. O app abre o mini-player, identifica a música automaticamente e busca letra + tempos nas bases gratuitas (<b>LRCLIB</b> e <b>Lyrics.ovh</b>).
-          </div>
+          <div class="hint-box" data-i18n-html="link.hint"></div>
           <div style="display:flex;gap:6px;">
-            <input id="mediaUrlInput" type="text" inputmode="url" aria-label="Link da música" placeholder="https://youtu.be/... ou https://open.spotify.com/track/...">
-            <button id="btnLoadLink" class="btn-primary" style="min-width:96px;height:44px;">Carregar</button>
+            <input id="mediaUrlInput" type="text" inputmode="url" aria-label="Song link" data-i18n-aria="link.aria" data-i18n-ph="link.placeholder" placeholder="https://youtu.be/... or https://open.spotify.com/track/...">
+            <button id="btnLoadLink" class="btn-primary" style="min-width:96px;height:44px;" data-i18n="link.load">Load</button>
           </div>
           <div id="linkStatus" class="hint-box" style="display:none;"></div>
           <div id="linkResults" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -2181,55 +2191,51 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="#1db954" stroke="none"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.58 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.56-1.15a.75.75 0 1 1-.33-1.46c4.58-1.05 8.51-.6 11.67 1.33a.75.75 0 0 1 .25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 0 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6a.94.94 0 0 1 .31 1.29zm.13-3.4c-3.87-2.3-10.26-2.51-13.96-1.39a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.31-1.04 15.77 1.61a1.12 1.12 0 0 1-1.16 1.93z"/></svg>
                 <span>Spotify Live Sync</span>
               </div>
-              <span id="spAuthBadge" class="lrc-badge plain" style="margin:0;">Desconectado</span>
+              <span id="spAuthBadge" class="lrc-badge plain" style="margin:0;">Disconnected</span>
             </div>
 
-            <div id="spLiveDesc" style="font-size:12.5px;color:#d4d4d8;line-height:1.48;">
-              Conecte sua conta e dê play no Spotify. O LyricSync segue a faixa atual e carrega a letra com sincronização quando disponível.
-            </div>
+            <div id="spLiveDesc" style="font-size:12.5px;color:#d4d4d8;line-height:1.48;" data-i18n="sp.desc"></div>
 
             <div id="spDisconnectedActions" style="display:flex;gap:8px;">
               <button id="btnSpotifyConnect" class="btn-spotify" style="width:100%;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.58 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.56-1.15a.75.75 0 1 1-.33-1.46c4.58-1.05 8.51-.6 11.67 1.33a.75.75 0 0 1 .25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 0 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6a.94.94 0 0 1 .31 1.29zm.13-3.4c-3.87-2.3-10.26-2.51-13.96-1.39a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.31-1.04 15.77 1.61a1.12 1.12 0 0 1-1.16 1.93z"/></svg>
-                <span>Conectar Spotify</span>
+                <span data-i18n="sp.connect">Connect Spotify</span>
               </button>
             </div>
 
             <div id="spConnectedActions" style="display:none;flex-direction:column;gap:8px;">
               <button id="btnSpotifySyncStart" class="btn-spotify" style="width:100%;">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
-                <span id="spSyncBtnLabel">Ativar Sincronia ao Vivo</span>
+                <span id="spSyncBtnLabel">Start live sync</span>
               </button>
-              <button id="btnSpotifyLogout" class="btn-action" style="width:100%;height:34px;color:#fca5a5;">Desconectar conta Spotify</button>
+              <button id="btnSpotifyLogout" class="btn-action" style="width:100%;height:34px;color:#fca5a5;" data-i18n="sp.logout">Disconnect Spotify account</button>
             </div>
           </div>
 
           <div id="spNowPlayingBox" class="hint-box" style="display:none;"></div>
           <details id="spotifyRepertoire" class="repertoire-panel" hidden>
-            <summary>Conferir repertório</summary>
-            <p>Monte a fila no Spotify. Confira quais faixas já têm letra e tempos para acompanhar.</p>
-            <button id="btnCheckRepertoire" class="btn-action" type="button">Verificar fila do Spotify</button>
+            <summary data-i18n="rep.summary">Check setlist</summary>
+            <p data-i18n="rep.desc"></p>
+            <button id="btnCheckRepertoire" class="btn-action" type="button" data-i18n="rep.check">Check Spotify queue</button>
             <p id="repertoireStatus" class="repertoire-status" role="status"></p>
-            <ul id="repertoireResults" class="repertoire-results" aria-label="Disponibilidade das letras"></ul>
+            <ul id="repertoireResults" class="repertoire-results" aria-label="Lyrics availability" data-i18n-aria="rep.aria"></ul>
           </details>
         </div>
 
         <!-- TAB 3: MANUAL SEARCH, EXTERNAL & TAP-SYNC -->
         <div id="tabTools" class="tab-panel">
           <div style="display:flex;gap:6px;">
-            <input id="lrcQuery" type="text" aria-label="Título ou artista" placeholder="Buscar letra: Ex. Legião Urbana Tempo Perdido">
-            <button id="btnLrcSearch" class="btn-primary" style="min-width:86px;height:44px;">Buscar</button>
+            <input id="lrcQuery" type="text" aria-label="Title or artist" data-i18n-aria="tools.aria" data-i18n-ph="tools.placeholder" placeholder="Search lyrics: e.g. Coldplay Yellow">
+            <button id="btnLrcSearch" class="btn-primary" style="min-width:86px;height:44px;" data-i18n="tools.search">Search</button>
           </div>
-          <div id="lrcStatus" class="hint-box">
-            Busca gratuita na <b>LRCLIB</b> (letras sincronizadas e simples) com fallback na <b>Lyrics.ovh</b>.
-          </div>
+          <div id="lrcStatus" class="hint-box" data-i18n-html="tools.hint"></div>
           <div id="lrcResults" style="display:flex;flex-direction:column;gap:8px;"></div>
 
           <div style="height:1px;background:var(--border-subtle);margin:4px 0;"></div>
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="btnUseExternal" class="btn-action" style="flex:1;height:40px;">Modo Externo (Cronômetro)</button>
-            <button id="btnStartTapSync" class="btn-primary" style="flex:1;height:40px;">Gravar Tap-Sync</button>
+            <button id="btnUseExternal" class="btn-action" style="flex:1;height:40px;" data-i18n="tools.external">External mode (timer)</button>
+            <button id="btnStartTapSync" class="btn-primary" style="flex:1;height:40px;" data-i18n="tools.tap">Record Tap-Sync</button>
           </div>
         </div>
       </div>
@@ -2264,6 +2270,280 @@
         }
       } catch (e) {}
 
+      /* ================= I18N (EN / PT-BR) ================= */
+      const I18N = {
+        en: {
+          "play.start": "Start", "play.pause": "Pause",
+          "settings": "Settings",
+          "qa.music": "Music", "qa.restart": "Restart", "qa.new": "New",
+          "lyrics.add": "Add Lyrics", "lyrics.edit": "Edit Lyrics",
+          "lyrics.locked": "Lyrics imported automatically",
+          "lyrics.lockedToast": "Imported lyrics can't be edited.",
+          "sec.display": "Display", "view": "View", "view.scroll": "Scroll", "view.card": "Card",
+          "lines": "Lines per verse", "speed": "Speed",
+          "anticipation": "Card lead time", "anticipation.off": "Off",
+          "sec.highlight": "Highlight", "focus": "Focus", "focus.aria": "Opacity of lines out of focus",
+          "solid": "Solid highlight", "progress": "Progress bar", "color": "Color",
+          "color.yellow": "Yellow", "color.white": "White", "color.cyan": "Cyan",
+          "sec.language": "Language", "lang.en": "English", "lang.pt": "Português (BR)",
+          "sec.sync": "Sync", "resync": "Align current verse", "audit": "Audit timing", "exitSync": "End sync",
+          "audit.origin": "Source:", "audit.verse": "Verse:", "audit.audio": "Audio:", "audit.eff": "Effective:", "audit.target": "Target:",
+          "noLrc": "No LRC timing", "retry": "Try again",
+          "scrollWithMusic": "Scroll with the music", "stopScroll": "Stop scrolling",
+          "empty.title": "Sing along with the lyrics",
+          "empty.desc": "Play a song on Spotify or YouTube, or add your own lyrics.",
+          "lyricsAria": "Lyrics", "fullLyrics": "Full lyrics",
+          "prevVerse": "Previous verse", "nextVerse": "Next verse",
+          "sp.liveMenu": "Spotify live", "sp.waitingTrack": "Waiting for a track", "sp.waitingSpotify": "Waiting for Spotify",
+          "sp.waitingBox": "Waiting for a track on Spotify.",
+          "sp.open": "Open Spotify", "sp.stop": "Stop sync",
+          "sp.fabConnect": "Connect Spotify", "sp.fabLive": "Spotify live: options", "sp.fabConnected": "Start Spotify live sync",
+          "fine.title": "Fine sync", "fine.off": "Fine sync: off", "fine.value": "Fine sync: {v}",
+          "fine.collapse": "Collapse fine sync", "fine.turnOff": "Turn off adjustment",
+          "fine.decrease": "Decrease adjustment by {n} s", "fine.increase": "Increase adjustment by {n} s",
+          "fine.fine": "Fine {n}s", "fine.step": "Step {n}s",
+          "tap.recording": "RECORDING TIMING (TAP-SYNC)", "tap.markNextUpper": "TAP TO MARK NEXT VERSE",
+          "tap.save": "Save timing", "cancel": "Cancel",
+          "tap.status": "Verse {i} / {n} | {time}", "tap.statusMarked": "{done} / {n} marked | {time}",
+          "tap.markFirst": "Mark first verse", "tap.markNext": "Mark next verse", "tap.allMarked": "All verses marked",
+          "tap.hintSpotify": "Go back to the start in Spotify and mark each verse when it begins.",
+          "tap.hint": "Tap to mark the start of each verse.",
+          "tap.trackBack": "The track went back. Move ahead to the next verse to continue.",
+          "media.collapse": "Collapse player", "media.close": "Close player",
+          "edit.close": "Close editor", "edit.stats": "{v} verses | {w} words",
+          "edit.paste": "Paste", "edit.clear": "Clear",
+          "edit.placeholder": "Type or paste the lyrics. LRC with timestamps like [00:15.40] works too.",
+          "edit.save": "Save lyrics", "edit.trackNote": "Changes to “{name}” stay on this device.",
+          "music.title": "Music", "music.close": "Close music",
+          "tab.link": "Link", "tab.spotify": "Spotify Live", "tab.tools": "Search & tap",
+          "link.hint": "Paste a <b>YouTube</b>, <b>YouTube Music</b> or <b>Spotify</b> link. The app opens the mini player, identifies the song and looks up lyrics + timing in the free databases (<b>LRCLIB</b> and <b>Lyrics.ovh</b>).",
+          "link.aria": "Song link", "link.placeholder": "https://youtu.be/... or https://open.spotify.com/track/...",
+          "link.load": "Load",
+          "sp.connected": "Connected", "sp.disconnected": "Disconnected",
+          "sp.desc": "Connect your account and press play on Spotify. LyricSync follows the current track and loads synced lyrics when available.",
+          "sp.connect": "Connect Spotify", "sp.startLive": "Start live sync", "sp.stopLive": "Stop live sync",
+          "sp.logout": "Disconnect Spotify account",
+          "rep.summary": "Check setlist",
+          "rep.desc": "Build your queue on Spotify. See which tracks already have lyrics and timing to sing along.",
+          "rep.check": "Check Spotify queue", "rep.aria": "Lyrics availability",
+          "tools.aria": "Title or artist", "tools.placeholder": "Search lyrics: e.g. Coldplay Yellow",
+          "tools.search": "Search",
+          "tools.hint": "Free search on <b>LRCLIB</b> (synced and plain lyrics) with <b>Lyrics.ovh</b> as fallback.",
+          "tools.external": "External mode (timer)", "tools.tap": "Record Tap-Sync",
+          "toast.spCancelled": "Spotify authorization cancelled.",
+          "toast.loginExpired": "Login session expired. Try connecting Spotify again.",
+          "toast.spConnected": "Spotify connected! Starting live sync...",
+          "toast.spConnectFail": "Couldn't connect Spotify. Check the Redirect URI in the dashboard.",
+          "toast.spSessionExpired": "Spotify session expired. Connect again.",
+          "rep.interrupted": "Check interrupted. You can check the queue again.",
+          "rep.loading": "Loading Spotify queue…",
+          "rep.err401": "Connect your Spotify account again to check the queue.",
+          "rep.err403": "Spotify didn't allow queue access for this account.",
+          "rep.err429": "Spotify asked for a break. Try again in a moment.",
+          "rep.errGeneric": "Couldn't load the queue. Try again.",
+          "rep.empty": "The queue has no tracks. Open a song on Spotify or add tracks to the queue.",
+          "rep.synced": "Synced", "rep.plain": "Lyrics only", "rep.timesError": "Lyrics only · timing to check",
+          "rep.missing": "No lyrics found", "rep.error": "Search failed",
+          "rep.checking": "Checking track {i} of {n}…", "rep.saved": " · saved on this device",
+          "rep.doneOne": "1 track checked.", "rep.doneMany": "{n} tracks checked.",
+          "rep.fail": "Couldn't finish the check. Try again.",
+          "toast.sessionReset": "Session cleared! Ready for new lyrics or a new song.",
+          "sp.status.waiting": "Waiting for a track", "sp.status.waitingDesc": "Press play on Spotify to look up the lyrics.",
+          "sp.status.loading": "Looking up lyrics…",
+          "sp.status.missing": "Lyrics not found", "sp.status.missingDesc": "You can add the lyrics for this track yourself.",
+          "sp.status.error": "Couldn't load the lyrics", "sp.status.errorDesc": "Try again or add the lyrics yourself.",
+          "sp.estimated": "Estimated scroll", "sp.searchingTimes": "Looking for timing…",
+          "sp.timesError": "Couldn't load timing", "sp.noTiming": "Lyrics without timing",
+          "toast.needLyrics": "Add lyrics or connect a song first.",
+          "toast.progressOn": "Progress bar on", "toast.progressOff": "Progress bar off",
+          "toast.noTimestamp": "No timestamp on the current verse. Look up the lyrics or record with Tap-Sync.",
+          "toast.resynced": "Re-synced! Offset: {v}s",
+          "toast.manualMode": "Manual mode on.",
+          "toast.liveOn": "Live sync on. Press play on Spotify.",
+          "toast.liveStopped": "Live sync stopped.",
+          "toast.spLoggedOut": "Spotify account disconnected.",
+          "toast.pasteOk": "Text pasted!",
+          "toast.pasteHint": "Tap inside the box and choose 'Paste' from the iPhone menu.",
+          "toast.addVerse": "Add at least one verse before saving.",
+          "toast.savedDevice": "Lyrics saved on this device.", "toast.savedRemoved": "Saved lyrics removed.",
+          "toast.saveFail": "Couldn't save the lyrics on this device.",
+          "toast.cleared": "Lyrics cleared.",
+          "toast.lrcLoaded": "LRC loaded ({n} synced verses)!", "toast.lyricsSaved": "Lyrics saved ({n} verses)!",
+          "toast.parseError": "Couldn't read the lyrics.",
+          "toast.synced": "Synced! {n} verses ready.",
+          "toast.plainLoaded": "Lyrics loaded ({n} verses). Use Tap-Sync to record the timing!",
+          "res.untitled": "Untitled", "res.synced": "Synced", "res.plain": "Lyrics only",
+          "res.useFull": "Use lyrics + timing", "res.useTimes": "Timing only on my lyrics", "res.usePlain": "Load lyrics (no timing)",
+          "toast.pasteFirst": "Paste your lyrics in the editor first, or use 'Use lyrics + timing'.",
+          "toast.noValidTimes": "No valid timing.",
+          "toast.timesApplied": "Timing applied to your lyrics ({n} verses)!",
+          "toast.typeQuery": "Type the song or artist name.",
+          "tools.searching": "Searching the free databases (LRCLIB and Lyrics.ovh)...",
+          "tools.notFound": "No lyrics found for <b>{q}</b> in the free databases. Paste the lyrics in the <b>editor</b> and use <b>Tap-Sync</b>.",
+          "toast.pasteLink": "Paste a YouTube or Spotify link.",
+          "toast.badLink": "Link not recognized. Use a YouTube or Spotify link.",
+          "link.loading": "Player loaded! Identifying the song from the link...",
+          "link.noMeta": "Player ready, but this link's title couldn't be read. Search in the <b>Search & tap</b> tab or paste the lyrics in the <b>editor</b>.",
+          "link.detected": "Song detected: <b>{q}</b>. Looking up lyrics and timing...",
+          "link.notInDb": "<b>{q}</b> isn't in the free databases (<b>LRCLIB</b> / <b>Lyrics.ovh</b>).",
+          "link.pasteEdit": "Paste lyrics in editor", "link.recordTap": "Record with Tap-Sync",
+          "toast.pasteBeforeTap": "Paste the lyrics in the editor first so you can mark the timing!",
+          "link.choose": "Song detected: <b>{q}</b>. Choose below to apply:",
+          "toast.externalOn": "External mode on! Press Start together with your song.",
+          "toast.addBeforeTap": "Add your lyrics in the editor before recording the timing.",
+          "toast.timesSaved": "Timing saved on this device.",
+          "toast.timesSaveFail": "Timing applied. Couldn't save on this device.",
+          "toast.tapSaved": "Tap-Sync saved ({n} verses)!",
+          "toast.recCancelled": "Recording cancelled."
+        },
+        pt: {
+          "play.start": "Iniciar", "play.pause": "Pausar",
+          "settings": "Ajustes",
+          "qa.music": "Música", "qa.restart": "Reiniciar", "qa.new": "Novo",
+          "lyrics.add": "Adicionar letra", "lyrics.edit": "Editar letra",
+          "lyrics.locked": "Letra importada automaticamente",
+          "lyrics.lockedToast": "Letras importadas não podem ser editadas.",
+          "sec.display": "Exibição", "view": "Visualização", "view.scroll": "Rolagem", "view.card": "Card",
+          "lines": "Linhas por trecho", "speed": "Velocidade",
+          "anticipation": "Antecipação da troca", "anticipation.off": "Desligado",
+          "sec.highlight": "Destaque", "focus": "Foco", "focus.aria": "Opacidade dos versos fora de foco",
+          "solid": "Realce sólido", "progress": "Barra de progresso", "color": "Cor",
+          "color.yellow": "Amarelo", "color.white": "Branco", "color.cyan": "Ciano",
+          "sec.language": "Idioma", "lang.en": "English", "lang.pt": "Português (BR)",
+          "sec.sync": "Sincronia", "resync": "Alinhar verso atual", "audit": "Auditar tempos", "exitSync": "Encerrar sincronia",
+          "audit.origin": "Origem:", "audit.verse": "Verso:", "audit.audio": "Áudio:", "audit.eff": "Efetivo:", "audit.target": "Alvo:",
+          "noLrc": "Sem tempos LRC", "retry": "Tentar novamente",
+          "scrollWithMusic": "Rolar com a música", "stopScroll": "Parar rolagem",
+          "empty.title": "Cante com a letra",
+          "empty.desc": "Toque uma música no Spotify ou no YouTube, ou adicione sua própria letra.",
+          "lyricsAria": "Letra", "fullLyrics": "Letra completa",
+          "prevVerse": "Verso anterior", "nextVerse": "Próximo verso",
+          "sp.liveMenu": "Spotify ao vivo", "sp.waitingTrack": "Aguardando uma faixa", "sp.waitingSpotify": "Aguardando o Spotify",
+          "sp.waitingBox": "Aguardando uma faixa no Spotify.",
+          "sp.open": "Abrir o Spotify", "sp.stop": "Parar sincronia",
+          "sp.fabConnect": "Conectar Spotify", "sp.fabLive": "Spotify ao vivo: opções", "sp.fabConnected": "Ativar sincronia ao vivo do Spotify",
+          "fine.title": "Sincronia fina", "fine.off": "Sincronia fina: desligada", "fine.value": "Sincronia fina: {v}",
+          "fine.collapse": "Recolher sincronia fina", "fine.turnOff": "Desligar ajuste de tempo",
+          "fine.decrease": "Diminuir ajuste em {n} s", "fine.increase": "Aumentar ajuste em {n} s",
+          "fine.fine": "Fino {n}s", "fine.step": "Passo {n}s",
+          "tap.recording": "GRAVANDO TEMPOS (TAP-SYNC)", "tap.markNextUpper": "TOCAR PARA MARCAR PRÓXIMO VERSO",
+          "tap.save": "Salvar tempos", "cancel": "Cancelar",
+          "tap.status": "Verso {i} / {n} | {time}", "tap.statusMarked": "{done} / {n} marcados | {time}",
+          "tap.markFirst": "Marcar primeiro verso", "tap.markNext": "Marcar próximo verso", "tap.allMarked": "Todos os versos marcados",
+          "tap.hintSpotify": "Volte ao início no Spotify e marque cada verso quando ele começar.",
+          "tap.hint": "Toque para marcar o início de cada verso.",
+          "tap.trackBack": "A faixa voltou. Avance até o próximo verso para continuar.",
+          "media.collapse": "Recolher player", "media.close": "Fechar player",
+          "edit.close": "Fechar editor", "edit.stats": "{v} versos | {w} palavras",
+          "edit.paste": "Colar", "edit.clear": "Limpar",
+          "edit.placeholder": "Digite ou cole a letra. Aceita LRC com tempos como [00:15.40].",
+          "edit.save": "Salvar letra", "edit.trackNote": "As alterações de “{name}” ficam neste aparelho.",
+          "music.title": "Música", "music.close": "Fechar música",
+          "tab.link": "Link", "tab.spotify": "Spotify Live", "tab.tools": "Buscar e marcar",
+          "link.hint": "Cole um link do <b>YouTube</b>, <b>YouTube Music</b> ou <b>Spotify</b>. O app abre o mini-player, identifica a música automaticamente e busca letra + tempos nas bases gratuitas (<b>LRCLIB</b> e <b>Lyrics.ovh</b>).",
+          "link.aria": "Link da música", "link.placeholder": "https://youtu.be/... ou https://open.spotify.com/track/...",
+          "link.load": "Carregar",
+          "sp.connected": "Conectado", "sp.disconnected": "Desconectado",
+          "sp.desc": "Conecte sua conta e dê play no Spotify. O LyricSync segue a faixa atual e carrega a letra com sincronização quando disponível.",
+          "sp.connect": "Conectar Spotify", "sp.startLive": "Ativar sincronia ao vivo", "sp.stopLive": "Parar sincronia ao vivo",
+          "sp.logout": "Desconectar conta Spotify",
+          "rep.summary": "Conferir repertório",
+          "rep.desc": "Monte a fila no Spotify. Confira quais faixas já têm letra e tempos para acompanhar.",
+          "rep.check": "Verificar fila do Spotify", "rep.aria": "Disponibilidade das letras",
+          "tools.aria": "Título ou artista", "tools.placeholder": "Buscar letra: Ex. Legião Urbana Tempo Perdido",
+          "tools.search": "Buscar",
+          "tools.hint": "Busca gratuita na <b>LRCLIB</b> (letras sincronizadas e simples) com fallback na <b>Lyrics.ovh</b>.",
+          "tools.external": "Modo externo (cronômetro)", "tools.tap": "Gravar Tap-Sync",
+          "toast.spCancelled": "Autorização do Spotify cancelada.",
+          "toast.loginExpired": "Sessão de login expirada. Tente conectar o Spotify novamente.",
+          "toast.spConnected": "Spotify conectado! Ativando sincronia ao vivo...",
+          "toast.spConnectFail": "Falha ao conectar Spotify. Verifique o Redirect URI no painel.",
+          "toast.spSessionExpired": "Sessão do Spotify expirou. Conecte novamente.",
+          "rep.interrupted": "Conferência interrompida. Você pode verificar a fila novamente.",
+          "rep.loading": "Carregando fila do Spotify…",
+          "rep.err401": "Conecte sua conta do Spotify novamente para conferir a fila.",
+          "rep.err403": "O Spotify não liberou o acesso à fila para esta conta.",
+          "rep.err429": "O Spotify pediu uma pausa. Tente de novo daqui a pouco.",
+          "rep.errGeneric": "Falha ao carregar a fila. Tente novamente.",
+          "rep.empty": "A fila está sem faixas. Abra uma música no Spotify ou adicione faixas à fila.",
+          "rep.synced": "Sincronizada", "rep.plain": "Só letra", "rep.timesError": "Só letra · tempos a verificar",
+          "rep.missing": "Sem letra encontrada", "rep.error": "Falha na busca",
+          "rep.checking": "Verificando faixa {i} de {n}…", "rep.saved": " · salva neste aparelho",
+          "rep.doneOne": "1 faixa verificada.", "rep.doneMany": "{n} faixas verificadas.",
+          "rep.fail": "Não foi possível concluir a conferência. Tente novamente.",
+          "toast.sessionReset": "Sessão zerada! Pronto para nova letra ou música.",
+          "sp.status.waiting": "Aguardando uma faixa", "sp.status.waitingDesc": "Dê play no Spotify para buscar a letra.",
+          "sp.status.loading": "Buscando letra…",
+          "sp.status.missing": "Letra não encontrada", "sp.status.missingDesc": "Você pode adicionar a letra desta faixa manualmente.",
+          "sp.status.error": "Falha ao buscar a letra", "sp.status.errorDesc": "Tente novamente ou adicione a letra manualmente.",
+          "sp.estimated": "Rolagem estimada", "sp.searchingTimes": "Procurando sincronização…",
+          "sp.timesError": "Falha ao buscar sincronização", "sp.noTiming": "Letra sem sincronização",
+          "toast.needLyrics": "Adicione uma letra ou conecte uma música primeiro.",
+          "toast.progressOn": "Barra de progresso ativada", "toast.progressOff": "Barra de progresso desativada",
+          "toast.noTimestamp": "Nenhum timestamp no verso atual. Busque a letra ou grave no Tap-Sync.",
+          "toast.resynced": "Re-sincronizado! Offset: {v}s",
+          "toast.manualMode": "Modo manual ativado.",
+          "toast.liveOn": "Sincronia ao vivo ativada. Dê play no Spotify.",
+          "toast.liveStopped": "Sincronia ao vivo parada.",
+          "toast.spLoggedOut": "Conta Spotify desconectada.",
+          "toast.pasteOk": "Texto colado!",
+          "toast.pasteHint": "Toque dentro da caixa e selecione 'Colar' no menu do iPhone.",
+          "toast.addVerse": "Adicione pelo menos um verso antes de salvar.",
+          "toast.savedDevice": "Letra salva neste aparelho.", "toast.savedRemoved": "Letra salva removida.",
+          "toast.saveFail": "Não foi possível salvar a letra neste aparelho.",
+          "toast.cleared": "Letra limpa.",
+          "toast.lrcLoaded": "LRC carregado ({n} versos sincronizados)!", "toast.lyricsSaved": "Letra salva ({n} versos)!",
+          "toast.parseError": "Erro ao processar a letra.",
+          "toast.synced": "Sincronizado! {n} versos prontos.",
+          "toast.plainLoaded": "Letra carregada ({n} versos). Use Tap-Sync para gravar os tempos!",
+          "res.untitled": "Sem título", "res.synced": "Sincronizada", "res.plain": "Só letra",
+          "res.useFull": "Usar letra + tempos", "res.useTimes": "Só tempos na minha letra", "res.usePlain": "Carregar letra (sem tempos)",
+          "toast.pasteFirst": "Cole sua letra no editor primeiro, ou use 'Usar letra + tempos'.",
+          "toast.noValidTimes": "Sem tempos válidos.",
+          "toast.timesApplied": "Tempos aplicados na sua letra ({n} versos)!",
+          "toast.typeQuery": "Digite o nome da música ou artista.",
+          "tools.searching": "Buscando nas bases gratuitas (LRCLIB e Lyrics.ovh)...",
+          "tools.notFound": "Nenhuma letra encontrada para <b>{q}</b> nas bases gratuitas. Cole a letra no <b>editor</b> e use o <b>Tap-Sync</b>.",
+          "toast.pasteLink": "Cole um link do YouTube ou Spotify.",
+          "toast.badLink": "Link não reconhecido. Use um link do YouTube ou Spotify.",
+          "link.loading": "Player carregado! Identificando música pelo link...",
+          "link.noMeta": "Player pronto, mas não foi possível ler o título deste link. Busque na aba <b>Buscar e marcar</b> ou cole a letra no <b>editor</b>.",
+          "link.detected": "Música detectada: <b>{q}</b>. Buscando letra e tempos...",
+          "link.notInDb": "<b>{q}</b> não está cadastrada nas bases gratuitas (<b>LRCLIB</b> / <b>Lyrics.ovh</b>).",
+          "link.pasteEdit": "Colar letra no editor", "link.recordTap": "Gravar no Tap-Sync",
+          "toast.pasteBeforeTap": "Cole a letra no editor primeiro para poder marcar os tempos!",
+          "link.choose": "Música detectada: <b>{q}</b>. Escolha abaixo para aplicar:",
+          "toast.externalOn": "Modo externo ativado! Use Iniciar junto com sua música.",
+          "toast.addBeforeTap": "Adicione sua letra no editor antes de gravar os tempos.",
+          "toast.timesSaved": "Tempos salvos neste aparelho.",
+          "toast.timesSaveFail": "Tempos aplicados. Não foi possível salvar neste aparelho.",
+          "toast.tapSaved": "Tap-Sync salvo ({n} versos)!",
+          "toast.recCancelled": "Gravação cancelada."
+        }
+      };
+
+      let currentLang = "en";
+
+      function t(key, vars) {
+        let text = I18N[currentLang]?.[key] ?? I18N.en[key] ?? key;
+        if (vars) text = text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
+        return text;
+      }
+
+      // Decimal numbers read with a comma in Brazilian Portuguese.
+      function tNum(value) {
+        const text = String(value);
+        return currentLang === "pt" ? text.replace(".", ",") : text;
+      }
+
+      function translateStatic() {
+        document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
+        document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+        document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+        document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+        document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
+      }
+
       /* ================= SPOTIFY OAUTH PKCE CONFIG ================= */
       const SPOTIFY_CLIENT_ID = "f50ee68589b04a54b7efde6cacb7cde5";
       const SPOTIFY_REDIRECT_URI = "https://romulorasec.github.io/myprompter/";
@@ -2282,7 +2562,7 @@
         rawText: "",
         verses: [],
         timestamps: [],
-        syncOrigin: "Vazio",
+        syncOrigin: "Empty",
         isPlaying: false,
         speed: 1.0,
         focusEnabled: true,
@@ -2341,7 +2621,6 @@
       const ICON_PLAY_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
       const ICON_PAUSE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
       const ICON_MINI_PLAY_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
-      const DEFAULT_LRC_HINT = 'Busca gratuita na <b>LRCLIB</b> (letras sincronizadas e simples) com fallback na <b>Lyrics.ovh</b>.';
 
       /* ================= DOM REFS ================= */
       const $ = id => document.getElementById(id);
@@ -2361,8 +2640,6 @@
       const btnEmptyMusic = $("btnEmptyMusic"), btnEmptyEdit = $("btnEmptyEdit"), btnEmptyRetry = $("btnEmptyRetry");
       const emptyTitle = emptyStage.querySelector(".empty-title"), emptyDescription = emptyStage.querySelector(".empty-desc");
       const emptyEditLabel = btnEmptyEdit.querySelector("span");
-      const idleEmptyTitle = emptyTitle.textContent, idleEmptyDescription = emptyDescription.textContent;
-      const idleEmptyEditLabel = emptyEditLabel?.textContent;
       const cardStage = $("cardStage"), cardPrev = $("cardPrev"), cardCurrentBox = $("cardCurrentBox");
       const cardCurrentText = $("cardCurrentText"), cardNext = $("cardNext");
       const cardAnticipation = $("cardAnticipation"), cardAnticipationSetting = $("cardAnticipationSetting");
@@ -2409,6 +2686,7 @@
           if (typeof saved.accentRgb === "string") state.accentRgb = saved.accentRgb;
           if (typeof saved.solidGuide === "boolean") state.solidGuide = saved.solidGuide;
           if (typeof saved.showProgressBar === "boolean") state.showProgressBar = saved.showProgressBar;
+          if (saved.lang === "en" || saved.lang === "pt") currentLang = saved.lang;
           if (Number.isFinite(saved.syncOffset) && Math.abs(saved.syncOffset) <= 30) {
             state.syncOffset = Math.round(saved.syncOffset * 10) / 10 + 0;
           }
@@ -2429,7 +2707,8 @@
             accentRgb: state.accentRgb,
             solidGuide: state.solidGuide,
             showProgressBar: state.showProgressBar,
-            syncOffset: state.syncOffset
+            syncOffset: state.syncOffset,
+            lang: currentLang
           }));
         } catch (e) {}
       }
@@ -2535,11 +2814,11 @@
 
       function updateSpotifyAuthUI() {
         const connected = !!(state.spAuth && state.spAuth.access_token);
-        spAuthBadge.textContent = connected ? "Conectado" : "Desconectado";
+        spAuthBadge.textContent = connected ? t("sp.connected") : t("sp.disconnected");
         spAuthBadge.className = "lrc-badge " + (connected ? "synced" : "plain");
         spDisconnectedActions.style.display = connected ? "none" : "flex";
         spConnectedActions.style.display = connected ? "flex" : "none";
-        spSyncBtnLabel.textContent = state.spLiveActive ? "Parar Sincronia ao Vivo" : "Ativar Sincronia ao Vivo";
+        spSyncBtnLabel.textContent = state.spLiveActive ? t("sp.stopLive") : t("sp.startLive");
         repertoirePanel.hidden = !connected;
         updateSpotifyFab();
         if (!connected) {
@@ -2571,8 +2850,8 @@
         const connected = !!(state.spAuth && state.spAuth.access_token);
         const mode = state.spLiveActive ? "live" : connected ? "connected" : "off";
         spFab.dataset.state = mode;
-        spFab.setAttribute("aria-label", mode === "live" ? "Spotify ao vivo: opções"
-          : mode === "connected" ? "Ativar sincronia ao vivo do Spotify" : "Conectar Spotify");
+        spFab.setAttribute("aria-label", mode === "live" ? t("sp.fabLive")
+          : mode === "connected" ? t("sp.fabConnected") : t("sp.fabConnect"));
         if (mode === "live") {
           spFab.setAttribute("aria-haspopup", "menu");
           spFab.setAttribute("aria-expanded", String(!spFabMenu.hidden));
@@ -2638,7 +2917,7 @@
         const err = params.get("error");
         if (err) {
           window.history.replaceState({}, document.title, window.location.pathname);
-          showToast("Autorização do Spotify cancelada.");
+          showToast(t("toast.spCancelled"));
           return;
         }
         if (!code) return;
@@ -2646,7 +2925,7 @@
         const verifier = localStorage.getItem(SPOTIFY_VERIFIER_KEY);
         window.history.replaceState({}, document.title, window.location.pathname);
         if (!verifier) {
-          showToast("Sessão de login expirada. Tente conectar o Spotify novamente.");
+          showToast(t("toast.loginExpired"));
           return;
         }
 
@@ -2673,14 +2952,15 @@
             refresh_token: data.refresh_token || "",
             expires_at: Date.now() + (data.expires_in || 3600) * 1000
           });
-          showToast("Spotify conectado! Ativando sincronia ao vivo...", 3000);
+          showToast(t("toast.spConnected"), 3000);
           startSpotifyLiveSync();
         } catch (e) {
-          showToast("Falha ao conectar Spotify. Verifique o Redirect URI no painel.");
+          showToast(t("toast.spConnectFail"));
         }
       }
 
       const SPOTIFY_POLL_INTERVAL = 1200;
+      const SPOTIFY_JITTER_WINDOW = 0.75;
       const SPOTIFY_FETCH_TIMEOUT = 8000;
       const SPOTIFY_LYRIC_RETRY_DELAY = 1200;
       const SPOTIFY_DURATION_TOLERANCE = 2;
@@ -2745,7 +3025,7 @@
         }
         saveSpotifyAuth(null);
         stopSpotifyLiveSync();
-        showToast("Sessão do Spotify expirou. Conecte novamente.");
+        showToast(t("toast.spSessionExpired"));
         return null;
       }
 
@@ -2791,7 +3071,7 @@
         setSpotifyLivePref(true);
         setPlaying(false, true);
         destroyMediaPlayers();
-        spFabTrack.textContent = "Aguardando uma faixa";
+        spFabTrack.textContent = t("sp.waitingTrack");
         state.audioSource = "spotify-live";
         state.spLiveActive = true;
         state.spPollSession = new AbortController();
@@ -2799,7 +3079,7 @@
         state.spLiveDuration = 0;
         state.spBaseProgressSec = 0;
         clearSpotifyLyricStage();
-        syncLiveTrack.textContent = "Aguardando o Spotify";
+        syncLiveTrack.textContent = t("sp.waitingSpotify");
         updateSpotifyAuthUI();
         applyVisualSettings();
         musicModal.classList.remove("open");
@@ -2838,19 +3118,27 @@
           if (!item?.id || !item.artists?.length) {
             state.spBaseProgressSec = getAudioClock();
             state.spLiveIsPlaying = false;
-            syncLiveTrack.textContent = "Aguardando o Spotify";
-            spFabTrack.textContent = "Aguardando uma faixa";
+            syncLiveTrack.textContent = t("sp.waitingSpotify");
+            spFabTrack.textContent = t("sp.waitingTrack");
             spNowPlayingBox.style.display = "block";
-            spNowPlayingBox.textContent = "Aguardando uma faixa no Spotify.";
+            spNowPlayingBox.textContent = t("sp.waitingBox");
             setPlaying(false, true);
             return;
           }
 
           const latencySec = Math.min(0.6, (performance.now() - reqStart) / 2000);
           const progressSec = ((data.progress_ms || 0) / 1000) + (data.is_playing ? latencySec : 0);
-          const clockMoved = Math.abs(progressSec - getAudioClock()) > 0.25;
+          const predictedSec = getAudioClock();
+          const clockMoved = Math.abs(progressSec - predictedSec) > 0.25;
           const playbackChanged = state.spLiveIsPlaying !== Boolean(data.is_playing);
-          state.spBaseProgressSec = progressSec;
+          // Each poll carries a few hundred ms of network jitter. While the same track keeps
+          // playing, small differences are blended in so the lyrics never twitch; a real seek
+          // (big jump), a pause/play or a new track is applied at once.
+          const drift = progressSec - predictedSec;
+          const steadyPlayback = data.is_playing && state.spLiveIsPlaying && item.id === state.spLiveTrackId;
+          state.spBaseProgressSec = steadyPlayback && Math.abs(drift) < SPOTIFY_JITTER_WINDOW
+            ? predictedSec + drift * 0.35
+            : progressSec;
           state.spBasePerf = performance.now();
           state.spLiveIsPlaying = Boolean(data.is_playing);
           state.spLiveDuration = Number.isFinite(item.duration_ms) ? Math.max(0, item.duration_ms / 1000) : 0;
@@ -2928,14 +3216,47 @@
           .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
       }
 
+      // Spotify titles carry suffixes LRCLIB usually lacks: "Song - Remastered 2011", "Song (feat. X)".
+      function stripTitleNoise(title) {
+        return String(title || "")
+          .replace(/\s+[-–—]\s+.*$/, "")
+          .replace(/\s*[\(\[][^\)\]]*[\)\]]/g, "")
+          .trim();
+      }
+
+      function matchesSpotifyTitle(candidate, title) {
+        const a = normalizeTrackMetadata(candidate), b = normalizeTrackMetadata(title);
+        if (!a || !b) return false;
+        if (a === b) return true;
+        const ca = normalizeTrackMetadata(stripTitleNoise(candidate)), cb = normalizeTrackMetadata(stripTitleNoise(title));
+        return Boolean(ca) && ca === cb;
+      }
+
+      function matchesSpotifyArtist(candidate, track) {
+        const cand = normalizeTrackMetadata(candidate);
+        if (!cand) return false;
+        const names = [track.artist, track.creditedArtists, ...String(track.creditedArtists || "").split(",")]
+          .map(normalizeTrackMetadata).filter(Boolean);
+        const padded = ` ${cand} `;
+        return names.some(name => name === cand
+          || padded.includes(` ${name} `)
+          || (cand.length >= 3 && ` ${name} `.includes(padded)));
+      }
+
       function matchesSpotifyMetadata(item, track) {
-        const title = normalizeTrackMetadata(track.title);
-        const candidateArtist = normalizeTrackMetadata(item.artistName);
-        const primaryArtist = normalizeTrackMetadata(track.artist);
-        const creditedArtists = normalizeTrackMetadata(track.creditedArtists);
-        return title && candidateArtist
-          && normalizeTrackMetadata(item.trackName) === title
-          && (candidateArtist === primaryArtist || candidateArtist === creditedArtists);
+        return matchesSpotifyTitle(item.trackName, track.title) && matchesSpotifyArtist(item.artistName, track);
+      }
+
+      // Several LRCLIB uploads often match one track; prefer the same album, then the closest duration.
+      function pickBestSyncedLyrics(timed, track) {
+        const album = normalizeTrackMetadata(track.album);
+        const scored = timed.map(result => ({
+          text: result.text,
+          score: (album && normalizeTrackMetadata(result.item.albumName) === album ? 0 : 10)
+            + Math.abs((Number(result.item.duration) || track.duration) - track.duration)
+        }));
+        scored.sort((a, b) => a.score - b.score);
+        return scored[0]?.text || "";
       }
 
       function matchesSpotifyDuration(item, track) {
@@ -2969,7 +3290,7 @@
         const result = await findSpotifyTrackLyrics(track, signal, (text, source) => {
           if (state.verses.length || signal.aborted) return;
           state.spLyricsStatus = "searching-times";
-          applyLyricsPayload(text, `Spotify Live + ${source} (Só Letra)`, false, false, { notify: false });
+          applyLyricsPayload(text, `Spotify Live + ${source} (Lyrics only)`, false, false, { notify: false });
         }, state.verses.length > 0);
         if (signal.aborted) return;
         if (result.syncedLyrics) {
@@ -3018,24 +3339,30 @@
           onPlain?.(text, source);
         }
 
-        const query = new URLSearchParams({
-          track_name: track.title,
-          artist_name: track.artist,
-          duration: Math.round(track.duration)
-        });
-        if (track.album) query.set("album_name", track.album);
-        const exact = await requestLyrics(`https://lrclib.net/api/get?${query}`, "exact");
-        if (signal.aborted) return;
-        if (exact && (!exact.trackName || !exact.artistName || matchesSpotifyMetadata(exact, track))
-          && (!exact.duration || matchesSpotifyDuration(exact, track))) {
-          // The exact endpoint matches title, artist, and duration from the request.
-          const syncedLyrics = parseSpotifySyncedLyrics(exact, track);
-          if (syncedLyrics) return { status: "synced", syncedLyrics };
-          publishPlain(getPlainLyrics(exact), "LRCLIB");
+        // Exact lookups: Spotify's own title and album first, then the title without suffixes.
+        const cleanTitle = stripTitleNoise(track.title) || track.title;
+        const exactLookups = [{ title: track.title, album: track.album }];
+        if (cleanTitle !== track.title || track.album) exactLookups.push({ title: cleanTitle, album: "" });
+        for (const lookup of exactLookups) {
+          const query = new URLSearchParams({
+            track_name: lookup.title,
+            artist_name: track.artist,
+            duration: Math.round(track.duration)
+          });
+          if (lookup.album) query.set("album_name", lookup.album);
+          const exact = await requestLyrics(`https://lrclib.net/api/get?${query}`, "exact");
+          if (signal.aborted) return;
+          if (exact && (!exact.trackName || !exact.artistName || matchesSpotifyMetadata(exact, track))
+            && (!exact.duration || matchesSpotifyDuration(exact, track))) {
+            // The exact endpoint matches title, artist, and duration from the request.
+            const syncedLyrics = parseSpotifySyncedLyrics(exact, track);
+            if (syncedLyrics) return { status: "synced", syncedLyrics };
+            publishPlain(getPlainLyrics(exact), "LRCLIB");
+          }
         }
 
         const matches = new Map();
-        const searches = [`${track.title} ${track.artist}`.trim(), track.title];
+        const searches = [`${track.title} ${track.artist}`.trim(), `${cleanTitle} ${track.artist}`.trim(), cleanTitle];
         for (const q of new Set(searches)) {
           if (!q) continue;
           const items = await requestLyrics(`https://lrclib.net/api/search?${new URLSearchParams({ q })}`, "search");
@@ -3047,10 +3374,8 @@
           const timed = [...matches.values()]
             .map(item => ({ item, text: parseSpotifySyncedLyrics(item, track) }))
             .filter(result => result.text);
-          const album = normalizeTrackMetadata(track.album);
-          const onAlbum = album && timed.filter(({ item }) => normalizeTrackMetadata(item.albumName) === album);
-          const candidates = new Set((onAlbum?.length ? onAlbum : timed).map(result => result.text));
-          if (candidates.size === 1) return { status: "synced", syncedLyrics: candidates.values().next().value };
+          const best = pickBestSyncedLyrics(timed, track);
+          if (best) return { status: "synced", syncedLyrics: best };
           const plain = [...matches.values()].find(item => getPlainLyrics(item));
           publishPlain(getPlainLyrics(plain), "LRCLIB");
         }
@@ -3073,7 +3398,7 @@
         repertoireRequest.abort();
         repertoireRequest = null;
         repertoireButton.disabled = false;
-        repertoireStatus.textContent = "Conferência interrompida. Você pode verificar a fila novamente.";
+        repertoireStatus.textContent = t("rep.interrupted");
       }
 
       async function fetchSpotifyQueue(signal) {
@@ -3097,18 +3422,18 @@
         repertoireRequest = request;
         repertoireButton.disabled = true;
         repertoireResults.replaceChildren();
-        repertoireStatus.textContent = "Carregando fila do Spotify…";
+        repertoireStatus.textContent = t("rep.loading");
 
         try {
           const result = await fetchSpotifyQueue(signal);
           if (signal.aborted) return;
           if (!result?.response.ok) {
             const queueErrors = {
-              401: "Conecte sua conta do Spotify novamente para conferir a fila.",
-              403: "O Spotify não liberou o acesso à fila para esta conta.",
-              429: "O Spotify pediu uma pausa. Tente de novo daqui a pouco."
+              401: t("rep.err401"),
+              403: t("rep.err403"),
+              429: t("rep.err429")
             };
-            repertoireStatus.textContent = queueErrors[result?.response.status] || "Falha ao carregar a fila. Tente novamente.";
+            repertoireStatus.textContent = queueErrors[result?.response.status] || t("rep.errGeneric");
             return;
           }
           const { data } = result;
@@ -3119,20 +3444,20 @@
             }
           }
           if (!tracks.size) {
-            repertoireStatus.textContent = "A fila está sem faixas. Abra uma música no Spotify ou adicione faixas à fila.";
+            repertoireStatus.textContent = t("rep.empty");
             return;
           }
 
           const labels = {
-            synced: "Sincronizada",
-            plain: "Só letra",
-            "times-error": "Só letra · tempos a verificar",
-            missing: "Sem letra encontrada",
-            error: "Falha na busca"
+            synced: t("rep.synced"),
+            plain: t("rep.plain"),
+            "times-error": t("rep.timesError"),
+            missing: t("rep.missing"),
+            error: t("rep.error")
           };
           let completed = 0;
           for (const [trackId, track] of tracks) {
-            repertoireStatus.textContent = `Verificando faixa ${completed + 1} de ${tracks.size}…`;
+            repertoireStatus.textContent = t("rep.checking", { i: completed + 1, n: tracks.size });
             const preparation = readSpotifyPreparation(trackId);
             const status = preparation
               ? (preparation.hasLrc ? "synced" : "plain")
@@ -3154,14 +3479,14 @@
             const coverage = document.createElement("span");
             coverage.className = "repertoire-result";
             coverage.dataset.status = status;
-            coverage.textContent = labels[status] + (preparation ? " · salva neste aparelho" : "");
+            coverage.textContent = labels[status] + (preparation ? t("rep.saved") : "");
             row.append(name, coverage);
             repertoireResults.append(row);
             completed++;
           }
-          repertoireStatus.textContent = completed === 1 ? "1 faixa verificada." : `${completed} faixas verificadas.`;
+          repertoireStatus.textContent = completed === 1 ? t("rep.doneOne") : t("rep.doneMany", { n: completed });
         } catch {
-          if (!signal.aborted) repertoireStatus.textContent = "Não foi possível concluir a conferência. Tente novamente.";
+          if (!signal.aborted) repertoireStatus.textContent = t("rep.fail");
         } finally {
           if (repertoireRequest === request) {
             repertoireRequest = null;
@@ -3226,14 +3551,14 @@
         linkResults.innerHTML = "";
         lrcQuery.value = "";
         lrcResults.innerHTML = "";
-        lrcStatus.innerHTML = DEFAULT_LRC_HINT;
+        lrcStatus.innerHTML = t("tools.hint");
         updateTextStats();
 
         setProgressBars(0);
         buildTracks();
         applyVisualSettings();
         updateAuditDisplay(0);
-        if (notify) showToast("Sessão zerada! Pronto para nova letra ou música.");
+        if (notify) showToast(t("toast.sessionReset"));
       }
 
       /* Parse text with optional LRC timestamps */
@@ -3362,36 +3687,35 @@
         const status = state.spLyricsStatus;
         const waiting = state.spLiveActive && !state.verses.length;
         const emptyMessages = {
-          waiting: ["Aguardando uma faixa", "Dê play no Spotify para buscar a letra."],
-          loading: ["Buscando letra…", state.spLiveTrackName],
-          missing: ["Letra não encontrada", "Você pode adicionar a letra desta faixa manualmente."],
-          error: ["Falha ao buscar a letra", "Tente novamente ou adicione a letra manualmente."]
+          waiting: [t("sp.status.waiting"), t("sp.status.waitingDesc")],
+          loading: [t("sp.status.loading"), state.spLiveTrackName],
+          missing: [t("sp.status.missing"), t("sp.status.missingDesc")],
+          error: [t("sp.status.error"), t("sp.status.errorDesc")]
         };
         const message = waiting && emptyMessages[status];
-        emptyTitle.textContent = message ? message[0] : idleEmptyTitle;
-        emptyDescription.textContent = message ? message[1] : idleEmptyDescription;
+        emptyTitle.textContent = message ? message[0] : t("empty.title");
+        emptyDescription.textContent = message ? message[1] : t("empty.desc");
         if (btnEmptyRetry) btnEmptyRetry.hidden = !waiting || status !== "error";
         btnEmptyMusic.hidden = waiting && status === "error" && Boolean(btnEmptyRetry);
         btnEmptyEdit.hidden = waiting && status === "loading";
-        if (emptyEditLabel) emptyEditLabel.textContent = waiting && ["missing", "error"].includes(status)
-          ? "Add Lyrics" : idleEmptyEditLabel;
+        if (emptyEditLabel) emptyEditLabel.textContent = t("lyrics.add");
         if (spotifyLyricsNotice) spotifyLyricsNotice.hidden = !isPlain;
         if (spotifyLyricsStatus) {
           spotifyLyricsStatus.textContent = !isPlain ? "" : state.spEstimatedScroll
-            ? "Rolagem estimada"
-            : status === "searching-times" ? "Procurando sincronização…"
-            : status === "times-error" ? "Falha ao buscar sincronização"
-            : "Letra sem sincronização";
+            ? t("sp.estimated")
+            : status === "searching-times" ? t("sp.searchingTimes")
+            : status === "times-error" ? t("sp.timesError")
+            : t("sp.noTiming");
         }
         if (btnRetryLyrics) btnRetryLyrics.hidden = !isPlain || status !== "times-error";
         if (btnEstimatedScroll) {
           btnEstimatedScroll.hidden = !canEstimateSpotifyScroll();
           btnEstimatedScroll.setAttribute("aria-pressed", String(state.spEstimatedScroll));
           const label = btnEstimatedScroll.querySelector("span") || btnEstimatedScroll;
-          label.textContent = state.spEstimatedScroll ? "Parar rolagem" : "Rolar com a música";
+          label.textContent = state.spEstimatedScroll ? t("stopScroll") : t("scrollWithMusic");
         }
         btnResync.disabled = !hasValidTimestamps();
-        btnResync.hidden = state.spLiveActive && !hasValidTimestamps();
+        btnResync.hidden = (state.spLiveActive && !hasValidTimestamps()) || isSyncLocked();
         btnAudit.hidden = state.spLiveActive && !hasValidTimestamps();
         updateOffsetLabels();
       }
@@ -3407,12 +3731,12 @@
         const f = String(fine), c = String(coarse);
         btnOffsetMinus.textContent = "\u2212" + c + "s";
         btnOffsetPlus.textContent = "+" + c + "s";
-        btnOffsetMinus.setAttribute("aria-label", `Diminuir ajuste em ${c.replace(".", ",")} segundo${coarse === 1 ? "" : "s"}`);
-        btnOffsetPlus.setAttribute("aria-label", `Aumentar ajuste em ${c.replace(".", ",")} segundo${coarse === 1 ? "" : "s"}`);
-        btnOffsetFineMinus.setAttribute("aria-label", `Diminuir ajuste em ${f.replace(".", ",")} segundo${fine === 1 ? "" : "s"}`);
-        btnOffsetFinePlus.setAttribute("aria-label", `Aumentar ajuste em ${f.replace(".", ",")} segundo${fine === 1 ? "" : "s"}`);
-        offsetFineCaption.textContent = `Fino ${f}s`;
-        offsetCoarseCaption.textContent = `Passo ${c}s`;
+        btnOffsetMinus.setAttribute("aria-label", t("fine.decrease", { n: tNum(c) }));
+        btnOffsetPlus.setAttribute("aria-label", t("fine.increase", { n: tNum(c) }));
+        btnOffsetFineMinus.setAttribute("aria-label", t("fine.decrease", { n: tNum(f) }));
+        btnOffsetFinePlus.setAttribute("aria-label", t("fine.increase", { n: tNum(f) }));
+        offsetFineCaption.textContent = t("fine.fine", { n: f });
+        offsetCoarseCaption.textContent = t("fine.step", { n: c });
       }
 
       let offsetIdleTimer = null;
@@ -3452,6 +3776,8 @@
           savePrefs();
         }
         applyVisualSettings();
+        if (isSyncLocked()) returnToSyncedVerse();
+        else if (state.spLiveActive && state.syncActive) alignSpotifyLyrics();
       }
 
       // The dock sits above the YouTube/Spotify mini-player instead of covering it.
@@ -3496,7 +3822,7 @@
 
       /* Lyrics the user wrote or saved can be edited; lyrics imported automatically
          (Spotify Live, YouTube/Spotify link, search) are read-only. */
-      const USER_LYRICS_ORIGINS = new Set(["Manual", "LRC Manual", "Letra salva neste aparelho", "Letra editada", "Tap-Sync"]);
+      const USER_LYRICS_ORIGINS = new Set(["Manual", "LRC Manual", "Saved on this device", "Edited lyrics", "Tap-Sync"]);
 
       function getLyricsEditMode() {
         if (!state.verses.length) return "add";
@@ -3505,11 +3831,11 @@
 
       function updateEditLyricsButton() {
         const mode = getLyricsEditMode();
-        const label = mode === "add" ? "Add Lyrics" : "Edit Lyrics";
+        const label = mode === "add" ? t("lyrics.add") : t("lyrics.edit");
         const text = $("editLyricsLabel");
         if (text) text.textContent = label;
         btnEdit.setAttribute("aria-disabled", String(mode === "locked"));
-        btnEdit.title = mode === "locked" ? "Letra importada automaticamente" : "";
+        btnEdit.title = mode === "locked" ? t("lyrics.locked") : "";
       }
 
       function applyVisualSettings() {
@@ -3555,7 +3881,7 @@
         document.body.classList.toggle("spotify-live", state.spLiveActive);
         document.body.classList.toggle("timed-reading", state.syncActive && validTs);
         document.body.classList.toggle("plain-lyrics-reading", isPlain && !state.tapRecording);
-        scroller.setAttribute("aria-label", isPlain ? "Letra completa" : "Letra");
+        scroller.setAttribute("aria-label", isPlain ? t("fullLyrics") : t("lyricsAria"));
         const isCard = state.animMode === "card" && !isPlain;
         const canAnticipate = isCard && state.syncActive && validTs && state.verses.length > 1;
         cardAnticipationSetting.hidden = !canAnticipate;
@@ -3594,7 +3920,7 @@
         syncOffsetVal.classList.toggle("is-set", !offsetIsOff);
         // The collapsed button is icon-only: tinted when an adjustment is active.
         offsetToggle.classList.toggle("is-set", !offsetIsOff);
-        offsetToggle.setAttribute("aria-label", offsetIsOff ? "Sincronia fina: desligada" : `Sincronia fina: ${offsetText}`);
+        offsetToggle.setAttribute("aria-label", offsetIsOff ? t("fine.off") : t("fine.value", { v: offsetText }));
         btnOffsetOff.disabled = offsetIsOff;
         const canOffset = validTs || state.spEstimatedScroll;
         offsetDock.hidden = !((state.syncActive || mediaLoaded) && canOffset);
@@ -3605,6 +3931,7 @@
           updateCardView();
           syncMirrorAndClip();
         }
+        if (isSyncLocked()) startLoop();
       }
 
       /* ================= SCROLL & CLIP-PATH SYNC ================= */
@@ -3656,7 +3983,7 @@
         const st = scroller.scrollTop;
         mirrorTrack.style.transform = `translate3d(0, ${-st}px, 0)`;
 
-        const drivenBySync = state.isPlaying && state.syncActive && hasValidTimestamps() && !state.isTouching;
+        const drivenBySync = (state.isPlaying || isSyncLocked()) && state.syncActive && hasValidTimestamps() && !state.isTouching;
         if (!drivenBySync) {
           state.activeIndex = findNearestVerseIndex();
         }
@@ -3747,18 +4074,45 @@
         return state.animMode === "card" && state.syncActive && hasValidTimestamps() ? state.cardAnticipation : 0;
       }
 
+      /* Spotify Live and YouTube report real playback time. With timed lyrics the
+         highlight always follows that clock plus Sincronia fina: a tap or a scroll can
+         look around, but the text glides back to the synced verse and the clock is
+         never touched. */
+      function isSyncLocked() {
+        return state.syncActive && hasValidTimestamps() && !state.tapRecording
+          && ((state.audioSource === "spotify-live" && state.spLiveActive)
+            || (state.audioSource === "youtube" && !!state.ytPlayer));
+      }
+
+      function returnToSyncedVerse() {
+        state.isTouching = false;
+        state.touchReleaseUntil = 0;
+        startLoop();
+      }
+
       function getReadingTime(audioSec) {
         return audioSec + state.syncOffset + getCardLead();
       }
 
       /* ================= AUDIO CLOCK (SPOTIFY LIVE / YOUTUBE / EXTERNAL) ================= */
+      let ytClockRaw = -1, ytClockPerf = 0;
+
       function getAudioClock() {
         if (state.audioSource === "spotify-live" && state.spLiveActive) {
           const progress = state.spBaseProgressSec + (state.spLiveIsPlaying ? (performance.now() - state.spBasePerf) / 1000 : 0);
           return Math.min(progress, state.spLiveDuration || Infinity);
         }
         if (state.audioSource === "youtube" && state.ytPlayer && state.ytReady && typeof state.ytPlayer.getCurrentTime === "function") {
-          return state.ytPlayer.getCurrentTime() || 0;
+          // The iframe reports time in coarse steps; extrapolate between reports while playing.
+          const raw = state.ytPlayer.getCurrentTime() || 0;
+          const now = performance.now();
+          const playing = typeof state.ytPlayer.getPlayerState === "function" && state.ytPlayer.getPlayerState() === 1;
+          if (raw !== ytClockRaw || !playing) {
+            ytClockRaw = raw;
+            ytClockPerf = now;
+            return raw;
+          }
+          return raw + Math.min(0.5, (now - ytClockPerf) / 1000);
         }
         if (state.isPlaying || state.tapRecording) {
           return state.extBaseTime + (performance.now() - state.extStartPerf) / 1000;
@@ -3778,6 +4132,10 @@
       /* ================= TAP-TO-SYNC ================= */
       function onVerseTap(idx) {
         if (state.verses.length === 0 || (state.spLiveActive && !hasValidTimestamps())) return;
+        if (isSyncLocked()) {
+          returnToSyncedVerse();
+          return;
+        }
         snapToVerse(idx, true);
         state.cardElapsed = 0;
         setProgressBars(0);
@@ -3790,7 +4148,7 @@
       /* ================= PLAY / PAUSE / RESET ================= */
       function setPlaying(play, fromExternalPlayer = false) {
         if (play && state.verses.length === 0 && !fromExternalPlayer) {
-          showToast("Adicione uma letra em Editar ou conecte uma música primeiro.");
+          showToast(t("toast.needLyrics"));
           return;
         }
         if (state.isPlaying === play) return;
@@ -3808,7 +4166,7 @@
         }
         state.isPlaying = play;
         playIcon.innerHTML = play ? ICON_PAUSE_SVG : ICON_PLAY_SVG;
-        playLabel.textContent = play ? "Pausar" : "Iniciar";
+        playLabel.textContent = play ? t("play.pause") : t("play.start");
         if (play) startLoop();
       }
 
@@ -3850,20 +4208,25 @@
         lastFrameTime = now;
 
         const audioSec = getAudioClock();
+        const locked = isSyncLocked();
         updateAuditDisplay(audioSec);
 
         if (state.tapRecording) {
           tapRecStatus.textContent = recordingSpotifyTrack
-            ? `${state.tapRecordedTimes.length} / ${state.verses.length} marcados | ${formatTime(audioSec)}`
-            : `Verso ${state.tapIndex + 1} / ${state.verses.length} | ${formatTime(audioSec)}`;
+            ? t("tap.statusMarked", { done: state.tapRecordedTimes.length, n: state.verses.length, time: formatTime(audioSec) })
+            : t("tap.status", { i: state.tapIndex + 1, n: state.verses.length, time: formatTime(audioSec) });
         }
 
         if (state.spEstimatedScroll && canEstimateSpotifyScroll()) {
           if (!state.isTouching && now > state.touchReleaseUntil) updateEstimatedSpotifyScroll(audioSec);
-        } else if (!state.tapRecording && state.isPlaying && state.verses.length > 0) {
+        } else if (!state.tapRecording && (state.isPlaying || locked) && state.verses.length > 0) {
           if (state.syncActive && hasValidTimestamps()) {
             const effTime = getReadingTime(audioSec);
-            const idx = getTimedVerseIndex(effTime);
+            let idx = getTimedVerseIndex(effTime);
+            // Hysteresis: a tiny backward clock correction must not flash the previous verse.
+            if (idx === state.activeIndex - 1 && effTime > state.timestamps[state.activeIndex] - 0.35) {
+              idx = state.activeIndex;
+            }
 
             const t0 = state.timestamps[idx];
             const t1 = state.timestamps[idx + 1] != null ? state.timestamps[idx + 1] : t0 + 4.0;
@@ -3923,7 +4286,9 @@
         syncMirrorAndClip();
 
         const ytPlayingClock = state.audioSource === "youtube" && state.ytPlayer && state.ytReady && typeof state.ytPlayer.getPlayerState === "function" && state.ytPlayer.getPlayerState() === 1;
-        if (state.isPlaying || state.tapRecording || state.isTouching || now < state.touchReleaseUntil || ytPlayingClock || state.spLiveActive) {
+        const settling = locked && state.animMode === "scroll"
+          && Math.abs(scroller.scrollTop - Math.max(0, getVerseCenterScrollTop(state.activeIndex))) > 0.5;
+        if (state.isPlaying || state.tapRecording || state.isTouching || now < state.touchReleaseUntil || ytPlayingClock || state.spLiveActive || settling) {
           rafId = requestAnimationFrame(tick);
         } else {
           rafId = null;
@@ -3952,9 +4317,10 @@
       scroller.addEventListener("touchcancel", releaseScrollerTouch, { passive: true });
 
       scroller.addEventListener("scroll", () => {
-        if (state.isTouching || performance.now() < state.touchReleaseUntil || !state.isPlaying) {
+        const following = state.isPlaying || isSyncLocked();
+        if (state.isTouching || performance.now() < state.touchReleaseUntil || !following) {
           state.scrollFloat = scroller.scrollTop;
-          if (!state.isTouching && state.isPlaying) {
+          if (!state.isTouching && following) {
             state.touchReleaseUntil = performance.now() + 220;
           }
         }
@@ -4004,7 +4370,7 @@
         state.showProgressBar = !state.showProgressBar;
         applyVisualSettings();
         savePrefs();
-        showToast(state.showProgressBar ? "Barra de progresso ativada" : "Barra de progresso desativada", 1600);
+        showToast(state.showProgressBar ? t("toast.progressOn") : t("toast.progressOff"), 1600);
       });
 
       speedRange.addEventListener("input", () => {
@@ -4031,6 +4397,25 @@
         if (!state.focusEnabled) state.focusEnabled = true;
         applyVisualSettings();
         savePrefs();
+      });
+
+      /* Language: English by default, Brazilian Portuguese on request. */
+      function applyLanguage() {
+        translateStatic();
+        document.querySelectorAll("#langGroup .seg-btn").forEach(b => setControlPressed(b, b.dataset.lang === currentLang));
+        playLabel.textContent = state.isPlaying ? t("play.pause") : t("play.start");
+        updateTextStats();
+        updateSpotifyAuthUI();
+        updateOffsetLabels();
+        applyVisualSettings();
+      }
+
+      $("langGroup").addEventListener("click", e => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn || btn.dataset.lang === currentLang) return;
+        currentLang = btn.dataset.lang;
+        savePrefs();
+        applyLanguage();
       });
 
       lineModeGroup.addEventListener("click", e => {
@@ -4104,14 +4489,14 @@
       btnResync.addEventListener("click", () => {
         const target = state.timestamps[state.activeIndex];
         if (target == null) {
-          showToast("Nenhum timestamp no verso atual. Busque a letra ou grave no Tap-Sync.");
+          showToast(t("toast.noTimestamp"));
           return;
         }
         const audioSec = getAudioClock();
         state.syncOffset = Math.round((target - audioSec) * 10) / 10 + 0;
         savePrefs();
         applyVisualSettings();
-        showToast(`Re-sincronizado! Offset: ${state.syncOffset >= 0 ? "+" : ""}${state.syncOffset.toFixed(1)}s`);
+        showToast(t("toast.resynced", { v: (state.syncOffset >= 0 ? "+" : "") + state.syncOffset.toFixed(1) }));
       });
       btnAudit.addEventListener("click", () => {
         state.auditMode = !state.auditMode;
@@ -4125,7 +4510,7 @@
         state.syncActive = false;
         state.auditMode = false;
         applyVisualSettings();
-        showToast("Modo manual ativado.");
+        showToast(t("toast.manualMode"));
       });
 
       /* ================= SPOTIFY TAB BUTTONS ================= */
@@ -4144,7 +4529,7 @@
           startSpotifyLogin();
         } else if (mode === "connected") {
           startSpotifyLiveSync();
-          showToast("Sincronia ao vivo ativada. Dê play no Spotify.");
+          showToast(t("toast.liveOn"));
         } else if (spFabMenu.hidden) {
           openSpotifyFabMenu();
         } else {
@@ -4155,7 +4540,7 @@
       // last song's lyrics behind in manual mode.
       function stopSpotifyLiveToStart() {
         resetSession(false);
-        showToast("Sincronia ao vivo parada.");
+        showToast(t("toast.liveStopped"));
       }
 
       $("spFabStop").addEventListener("click", () => {
@@ -4172,7 +4557,7 @@
       $("btnSpotifyLogout").addEventListener("click", () => {
         stopSpotifyLiveSync();
         saveSpotifyAuth(null);
-        showToast("Conta Spotify desconectada.");
+        showToast(t("toast.spLoggedOut"));
       });
 
       /* ================= TEXT EDITOR MODAL ================= */
@@ -4207,7 +4592,7 @@
         const preparation = readSpotifyPreparation(trackId);
         if (!preparation) return false;
         state.spLyricsStatus = preparation.hasLrc ? "synced" : "plain";
-        applyLyricsPayload(preparation.rawText, "Letra salva neste aparelho", preparation.hasLrc, false, { notify: false });
+        applyLyricsPayload(preparation.rawText, "Saved on this device", preparation.hasLrc, false, { notify: false });
         alignSpotifyLyrics();
         return true;
       }
@@ -4226,7 +4611,7 @@
         const val = scriptInput.value.trim();
         const lines = val ? val.split(/\r?\n/).filter(l => l.trim()).length : 0;
         const words = val ? val.split(/\s+/).filter(Boolean).length : 0;
-        textStats.textContent = `${lines} versos | ${words} palavras`;
+        textStats.textContent = t("edit.stats", { v: lines, w: words });
       }
 
       function openTextEditor() {
@@ -4236,11 +4621,11 @@
         if (note) {
           note.hidden = !editingSpotifyTrack;
           note.textContent = editingSpotifyTrack
-            ? `As alterações de “${editingSpotifyTrack.name}” ficam neste aparelho.`
+            ? t("edit.trackNote", { name: editingSpotifyTrack.name })
             : "";
         }
         if (!state.spLiveActive) setPlaying(false);
-        $("editTitle").textContent = state.verses.length ? "Edit Lyrics" : "Add Lyrics";
+        $("editTitle").textContent = state.verses.length ? t("lyrics.edit") : t("lyrics.add");
         scriptInput.value = state.rawText;
         updateTextStats();
         editModal.classList.add("open");
@@ -4248,7 +4633,7 @@
 
       btnEdit.addEventListener("click", () => {
         if (getLyricsEditMode() === "locked") {
-          showToast("Letras importadas não podem ser editadas.");
+          showToast(t("lyrics.lockedToast"));
           return;
         }
         openTextEditor();
@@ -4270,19 +4655,19 @@
             if (clip && clip.trim()) {
               scriptInput.value = clip;
               updateTextStats();
-              showToast("Texto colado com sucesso!");
+              showToast(t("toast.pasteOk"));
               return;
             }
           } catch (e) {}
         }
         scriptInput.focus();
-        showToast("Toque dentro da caixa e selecione 'Colar' no menu do iPhone.", 3500);
+        showToast(t("toast.pasteHint"), 3500);
       });
 
       scriptInput.addEventListener("paste", () => {
         setTimeout(() => {
           updateTextStats();
-          showToast("Texto colado!");
+          showToast(t("toast.pasteOk"));
         }, 60);
       });
 
@@ -4292,7 +4677,7 @@
           const { id } = editingSpotifyTrack;
           const parsed = text ? parseScript(text) : null;
           if (parsed && !parsed.verses.length) {
-            showToast("Adicione pelo menos um verso antes de salvar.");
+            showToast(t("toast.addVerse"));
             return;
           }
           const saved = saveSpotifyPreparation(id, text);
@@ -4300,7 +4685,7 @@
             cancelSpotifyLyricsSearch();
             state.spLyricsStatus = parsed ? (parsed.hasLrc ? "synced" : "plain") : "missing";
             if (text) {
-              applyLyricsPayload(text, "Letra editada", state.spLyricsStatus === "synced", false, { notify: false });
+              applyLyricsPayload(text, "Edited lyrics", state.spLyricsStatus === "synced", false, { notify: false });
               alignSpotifyLyrics();
               setPlaying(state.syncActive && state.spLiveIsPlaying, true);
             } else {
@@ -4310,19 +4695,19 @@
               state.timestamps = [];
               state.syncActive = false;
               state.spEstimatedScroll = false;
-              state.syncOrigin = "Sem letra";
+              state.syncOrigin = "No lyrics";
               buildTracks();
               applyVisualSettings();
             }
           }
           editModal.classList.remove("open");
-          showToast(saved ? (text ? "Letra salva neste aparelho." : "Letra salva removida.") : "Não foi possível salvar a letra neste aparelho.");
+          showToast(saved ? (text ? t("toast.savedDevice") : t("toast.savedRemoved")) : t("toast.saveFail"));
           return;
         }
         if (!text) {
           resetSession(false);
           editModal.classList.remove("open");
-          showToast("Letra limpa.");
+          showToast(t("toast.cleared"));
           return;
         }
         setPlaying(false);
@@ -4339,14 +4724,14 @@
         buildTracks();
         applyVisualSettings();
         editModal.classList.remove("open");
-        showToast(parsed.hasLrc ? `LRC carregado (${state.verses.length} versos sincronizados)!` : `Letra salva (${state.verses.length} versos)!`);
+        showToast(parsed.hasLrc ? t("toast.lrcLoaded", { n: state.verses.length }) : t("toast.lyricsSaved", { n: state.verses.length }));
       });
 
       /* ================= MULTI-SOURCE FREE LYRICS ENGINE ================= */
       function applyLyricsPayload(rawText, originLabel, synced, resetClock = true, { notify = true } = {}) {
         const parsed = parseScript(rawText);
         if (!parsed.verses.length) {
-          if (notify) showToast("Erro ao processar a letra.");
+          if (notify) showToast(t("toast.parseError"));
           return false;
         }
         const manualLiveSelection = state.spLiveActive && notify;
@@ -4372,8 +4757,8 @@
         if (notify) {
           musicModal.classList.remove("open");
           showToast(state.syncActive
-            ? `Sincronizado! ${state.verses.length} versos prontos.`
-            : `Letra carregada (${state.verses.length} versos). Use Tap-Sync para gravar os tempos!`, 3400);
+            ? t("toast.synced", { n: state.verses.length })
+            : t("toast.plainLoaded", { n: state.verses.length }), 3400);
         }
         return true;
       }
@@ -4423,7 +4808,7 @@
                   seenIds.add(key);
                   results.push({
                     source: "LRCLIB",
-                    trackName: item.trackName || "Sem título",
+                    trackName: item.trackName || t("res.untitled"),
                     artistName: item.artistName || "",
                     albumName: item.albumName || "",
                     duration: item.duration || 0,
@@ -4472,7 +4857,7 @@
               <div>
                 <div style="font-weight:700;font-size:13.5px;">
                   ${escapeHtml(item.trackName)}
-                  <span class="lrc-badge ${isSynced ? "synced" : "plain"}">${isSynced ? "Sincronizada" : "Só Letra"}</span>
+                  <span class="lrc-badge ${isSynced ? "synced" : "plain"}">${isSynced ? t("res.synced") : t("res.plain")}</span>
                 </div>
                 <div style="font-size:12px;color:#9ca3af;">${escapeHtml(item.artistName)} ${item.albumName ? "| " + escapeHtml(item.albumName) : ""} | ${escapeHtml(item.source)}</div>
               </div>
@@ -4480,26 +4865,26 @@
             </div>
             <div class="lrc-actions">
               ${isSynced
-                ? `<button class="btn-primary btn-use-full" style="height:32px;font-size:12px;flex:1;">Usar Letra + Tempos</button>
-                   <button class="btn-action btn-use-times" style="height:32px;font-size:12px;flex:1;">Só Tempos na Minha Letra</button>`
-                : `<button class="btn-primary btn-use-plain" style="height:32px;font-size:12px;flex:1;">Carregar Letra (sem tempos)</button>`
+                ? `<button class="btn-primary btn-use-full" style="height:32px;font-size:12px;flex:1;">${t("res.useFull")}</button>
+                   <button class="btn-action btn-use-times" style="height:32px;font-size:12px;flex:1;">${t("res.useTimes")}</button>`
+                : `<button class="btn-primary btn-use-plain" style="height:32px;font-size:12px;flex:1;">${t("res.usePlain")}</button>`
               }
             </div>
           `;
 
           if (isSynced) {
             card.querySelector(".btn-use-full").addEventListener("click", () => {
-              applyLyricsPayload(item.syncedLyrics, `${item.source} (Letra + Tempos)`, true);
+              applyLyricsPayload(item.syncedLyrics, `${item.source} (Lyrics + timing)`, true);
             });
 
             card.querySelector(".btn-use-times").addEventListener("click", () => {
               if (state.verses.length === 0) {
-                showToast("Cole sua letra em Editar primeiro, ou use 'Usar Letra + Tempos'.");
+                showToast(t("toast.pasteFirst"));
                 return;
               }
               const parsed = parseScript(item.syncedLyrics);
               if (!parsed.timestamps.length) {
-                showToast("Sem tempos válidos.");
+                showToast(t("toast.noValidTimes"));
                 return;
               }
               setPlaying(false);
@@ -4512,7 +4897,7 @@
                 mapped.push(srcTimes[srcIdx]);
               }
               state.timestamps = mapped;
-              state.syncOrigin = `${item.source} (Só Tempos)`;
+              state.syncOrigin = `${item.source} (Timing only)`;
               state.syncActive = true;
               state.activeIndex = 0;
               state.cardElapsed = 0;
@@ -4521,11 +4906,11 @@
               buildTracks();
               applyVisualSettings();
               musicModal.classList.remove("open");
-              showToast(`Tempos aplicados na sua letra (${myCount} versos)!`);
+              showToast(t("toast.timesApplied", { n: myCount }));
             });
           } else {
             card.querySelector(".btn-use-plain").addEventListener("click", () => {
-              applyLyricsPayload(item.plainLyrics, `${item.source} (Só Letra)`, false);
+              applyLyricsPayload(item.plainLyrics, `${item.source} (Lyrics only)`, false);
             });
           }
 
@@ -4563,17 +4948,17 @@
       async function runManualSearch() {
         const q = lrcQuery.value.trim();
         if (!q) {
-          showToast("Digite o nome da música ou artista.");
+          showToast(t("toast.typeQuery"));
           return;
         }
         lrcStatus.classList.remove("warn");
-        lrcStatus.textContent = "Buscando nas bases gratuitas (LRCLIB e Lyrics.ovh)...";
+        lrcStatus.textContent = t("tools.searching");
         lrcResults.innerHTML = "";
         const cleaned = cleanTrackMeta(q, "");
         const items = await searchAllFreeSources(q, cleaned.artist, cleaned.track);
         if (!items.length) {
           lrcStatus.classList.add("warn");
-          lrcStatus.innerHTML = `Nenhuma letra encontrada para <b>${escapeHtml(q)}</b> nas bases gratuitas. Cole a letra em <b>Editar</b> e use o <b>Tap-Sync</b>.`;
+          lrcStatus.innerHTML = t("tools.notFound", { q: escapeHtml(q) });
           return;
         }
         lrcStatus.textContent = `Encontrados ${items.length} resultado(s):`;
@@ -4631,6 +5016,17 @@
         });
       }
 
+      async function waitForYouTubeDuration(timeoutMs = 4000) {
+        const until = performance.now() + timeoutMs;
+        while (performance.now() < until) {
+          const player = state.ytPlayer;
+          const duration = state.ytReady && typeof player?.getDuration === "function" ? player.getDuration() : 0;
+          if (duration > 0) return duration;
+          await new Promise(resolve => setTimeout(resolve, 200));
+        }
+        return 0;
+      }
+
       function mountSpotifyEmbed(trackId) {
         stopSpotifyLiveSync();
         destroyMediaPlayers();
@@ -4647,14 +5043,14 @@
       $("btnLoadLink").addEventListener("click", async () => {
         const rawUrl = mediaUrlInput.value.trim();
         if (!rawUrl) {
-          showToast("Cole um link do YouTube ou Spotify.");
+          showToast(t("toast.pasteLink"));
           return;
         }
 
         const ytId = extractYouTubeId(rawUrl);
         const spId = extractSpotifyTrackId(rawUrl);
         if (!ytId && !spId) {
-          showToast("Link não reconhecido. Use um link do YouTube ou Spotify.");
+          showToast(t("toast.badLink"));
           return;
         }
 
@@ -4668,28 +5064,28 @@
 
         linkStatus.style.display = "block";
         linkStatus.classList.remove("warn");
-        linkStatus.textContent = "Player carregado! Identificando música pelo link...";
+        linkStatus.textContent = t("link.loading");
         linkResults.innerHTML = "";
 
         const meta = await fetchOEmbedMeta(rawUrl);
         if (!meta) {
           linkStatus.classList.add("warn");
-          linkStatus.innerHTML = "Player pronto, mas não foi possível ler o título automático deste link. Busque na aba <b>3. Buscar / Tap</b> ou cole em <b>Editar</b>.";
+          linkStatus.innerHTML = t("link.noMeta");
           return;
         }
 
         const cleaned = cleanTrackMeta(meta.title, meta.author);
         lrcQuery.value = cleaned.query;
-        linkStatus.innerHTML = `Música detectada: <b>${escapeHtml(cleaned.query)}</b>. Buscando letra e tempos...`;
+        linkStatus.innerHTML = t("link.detected", { q: escapeHtml(cleaned.query) });
 
         const items = await searchAllFreeSources(cleaned.query, cleaned.artist, cleaned.track);
         if (!items.length) {
           linkStatus.classList.add("warn");
           linkStatus.innerHTML = `
-            <div><b>${escapeHtml(cleaned.query)}</b> não está cadastrada nas bases gratuitas (<b>LRCLIB</b> / <b>Lyrics.ovh</b>).</div>
+            <div>${t("link.notInDb", { q: escapeHtml(cleaned.query) })}</div>
             <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="btnFallbackEdit" class="btn-primary" style="height:32px;font-size:12px;flex:1;">Colar Letra em Editar</button>
-              <button id="btnFallbackTap" class="btn-action" style="height:32px;font-size:12px;flex:1;">Gravar no Tap-Sync</button>
+              <button id="btnFallbackEdit" class="btn-primary" style="height:32px;font-size:12px;flex:1;">${t("link.pasteEdit")}</button>
+              <button id="btnFallbackTap" class="btn-action" style="height:32px;font-size:12px;flex:1;">${t("link.recordTap")}</button>
             </div>
           `;
           $("btnFallbackEdit").addEventListener("click", () => {
@@ -4698,7 +5094,7 @@
           });
           $("btnFallbackTap").addEventListener("click", () => {
             if (state.verses.length === 0) {
-              showToast("Cole a letra em Editar primeiro para poder marcar os tempos!");
+              showToast(t("toast.pasteBeforeTap"));
               musicModal.classList.remove("open");
               openTextEditor();
             } else {
@@ -4708,7 +5104,13 @@
           return;
         }
 
-        linkStatus.innerHTML = `Música detectada: <b>${escapeHtml(cleaned.query)}</b>. Escolha abaixo para aplicar:`;
+        // Music videos often run longer than the album cut; list the timing closest to this video first.
+        const videoDuration = ytId ? await waitForYouTubeDuration() : 0;
+        if (videoDuration > 0) {
+          const gap = item => item.duration > 0 ? Math.abs(item.duration - videoDuration) : Infinity;
+          items.sort((a, b) => (b.syncedLyrics ? 1 : 0) - (a.syncedLyrics ? 1 : 0) || gap(a) - gap(b));
+        }
+        linkStatus.innerHTML = t("link.choose", { q: escapeHtml(cleaned.query) });
         renderSearchResults(linkResults, items);
       });
 
@@ -4733,13 +5135,13 @@
         if (hasValidTimestamps()) state.syncActive = true;
         applyVisualSettings();
         musicModal.classList.remove("open");
-        showToast("Modo Externo ativado! Use Iniciar junto com sua música.");
+        showToast(t("toast.externalOn"));
       });
 
       /* ================= TAP-SYNC RECORDER ================= */
       $("btnStartTapSync").addEventListener("click", () => {
         if (state.verses.length === 0) {
-          showToast("Adicione sua letra em Editar antes de gravar os tempos.");
+          showToast(t("toast.addBeforeTap"));
           return;
         }
         musicModal.classList.remove("open");
@@ -4752,7 +5154,7 @@
         state.tapRecording = true;
         state.tapRecordedTimes = recordingSpotifyTrack ? [] : [0.0];
         state.tapIndex = 0;
-        btnTapMark.textContent = recordingSpotifyTrack ? "Marcar primeiro verso" : "Marcar próximo verso";
+        btnTapMark.textContent = recordingSpotifyTrack ? t("tap.markFirst") : t("tap.markNext");
         btnTapMark.disabled = false;
         $("btnTapSave").disabled = !!recordingSpotifyTrack;
         setAudioClock(0);
@@ -4765,8 +5167,8 @@
         tapRecBar.classList.add("visible");
         startLoop();
         showToast(recordingSpotifyTrack
-          ? "Volte ao início no Spotify e marque cada verso quando ele começar."
-          : "Toque para marcar o início de cada verso.");
+          ? t("tap.hintSpotify")
+          : t("tap.hint"));
       });
 
       function markNextTap() {
@@ -4776,13 +5178,13 @@
           const times = state.tapRecordedTimes;
           if (times.length >= state.verses.length || !state.spLiveIsPlaying) return;
           if (times.length && t <= times[times.length - 1]) {
-            showToast("A faixa voltou. Avance até o próximo verso para continuar.");
+            showToast(t("tap.trackBack"));
             return;
           }
           times.push(t);
           const complete = times.length === state.verses.length;
           state.tapIndex = Math.min(times.length, state.verses.length - 1);
-          btnTapMark.textContent = complete ? "Todos os versos marcados" : "Marcar próximo verso";
+          btnTapMark.textContent = complete ? t("tap.allMarked") : t("tap.markNext");
           btnTapMark.disabled = complete;
           $("btnTapSave").disabled = !complete;
           snapToVerse(state.tapIndex, true);
@@ -4818,7 +5220,7 @@
             const saved = saveSpotifyPreparation(trackId, lrc);
             state.spLyricsStatus = "synced";
             applyLyricsPayload(lrc, "Tap-Sync", true, false, { notify: false });
-            showToast(saved ? "Tempos salvos neste aparelho." : "Tempos aplicados. Não foi possível salvar neste aparelho.");
+            showToast(saved ? t("toast.timesSaved") : t("toast.timesSaveFail"));
           }
           alignSpotifyLyrics();
           setPlaying(state.syncActive && state.spLiveIsPlaying, true);
@@ -4840,9 +5242,9 @@
           setProgressBars(0);
           buildTracks();
           applyVisualSettings();
-          showToast(`Tap-Sync salvo (${state.verses.length} versos)!`);
+          showToast(t("toast.tapSaved", { n: state.verses.length }));
         } else {
-          showToast("Gravação cancelada.");
+          showToast(t("toast.recCancelled"));
         }
       }
 
@@ -4934,7 +5336,7 @@
       loadPrefs();
       loadSpotifyAuth();
       buildTracks();
-      applyVisualSettings();
+      applyLanguage();
       const returningFromSpotifyLogin = new URLSearchParams(window.location.search).has("code");
       handleSpotifyCallbackIfPresent();
       // Resume live mode if the app was closed while it was on.
@@ -4945,7 +5347,7 @@
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(error => {
-          console.error("Falha ao registrar o service worker.", error);
+          console.error("Service worker registration failed.", error);
         });
       });
     }
