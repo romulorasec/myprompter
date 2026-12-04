@@ -566,6 +566,8 @@
     }
 
     .set-label-stack { display: grid; gap: 2px; min-width: 0; }
+    a.set-row { text-decoration: none; }
+    a.set-row[hidden] { display: none; }
     .set-hint { font-size: 12px; color: rgba(235, 235, 245, 0.5); }
 
     .offset-value {
@@ -2109,6 +2111,9 @@
               <span class="set-label-stack"><span class="set-label" data-i18n="car.mode">Car mode</span><span class="set-hint" data-i18n="car.desc">Lyrics float over Waze and other apps.</span></span>
               <span class="switch" aria-hidden="true"></span>
             </button>
+            <a id="openInSafariRow" class="set-row set-action" href="x-safari-https://romulorasec.github.io/myprompter/" hidden>
+              <span class="set-label-stack"><span data-i18n="car.openSafari">Open in Safari</span><span class="set-hint" data-i18n="car.openSafariHint">Car mode works in Safari.</span></span>
+            </a>
           </div>
         </section>
 
@@ -2445,7 +2450,8 @@
           "car.unsupported": "This device can't float the lyrics over other apps.",
           "car.failed": "Couldn't open the floating lyrics ({code}). Try again.",
           "car.preparing": "Getting the floating lyrics ready. Tap again.",
-          "car.notHere": "This iPhone doesn't allow floating video in the Home Screen app. Open LyricSync in Safari to use Car mode.",
+          "car.notHere": "iOS blocked floating video in the Home Screen app ({code}). Use Settings > Open in Safari for Car mode.",
+          "car.openSafari": "Open in Safari", "car.openSafariHint": "Car mode works in Safari.",
           "car.waiting": "Waiting for lyrics…",
           "car.noTiming": "Lyrics without timing"
         },
@@ -2579,7 +2585,8 @@
           "car.unsupported": "Este aparelho não consegue deixar a letra flutuando sobre outros apps.",
           "car.failed": "Não foi possível abrir a letra flutuante ({code}). Tente de novo.",
           "car.preparing": "Preparando a letra flutuante. Toque de novo.",
-          "car.notHere": "Este iPhone não permite vídeo flutuante no app da tela inicial. Abra o LyricSync no Safari para usar o modo carro.",
+          "car.notHere": "O iOS bloqueou o vídeo flutuante no app da tela inicial ({code}). Use Ajustes > Abrir no Safari para o modo carro.",
+          "car.openSafari": "Abrir no Safari", "car.openSafariHint": "O modo carro funciona no Safari.",
           "car.waiting": "Aguardando a letra…",
           "car.noTiming": "Letra sem sincronização"
         }
@@ -5425,7 +5432,7 @@
          streamed into a muted video, and that video goes into the floating window.
          Painting runs on a timer and reads the audio clock directly, because the page's
          animation frames stop once the app is in the background. */
-      const carFab = $("carFab"), btnCarMode = $("btnCarMode"), carVideo = $("carVideo");
+      const carFab = $("carFab"), btnCarMode = $("btnCarMode"), carVideo = $("carVideo"), openInSafariRow = $("openInSafariRow");
       const CAR_W = 960, CAR_H = 540;
       let carCanvas = null, carCtx = null, carTimer = null, carLastFrame = "";
 
@@ -5452,6 +5459,10 @@
         carVideo.play().catch(() => {});
         // A second paint after the stream is attached gives the video its first frame.
         setTimeout(() => drawCarFrame(true), 120);
+      }
+
+      function isStandaloneApp() {
+        return navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
       }
 
       function carPipAllowedHere() {
@@ -5552,10 +5563,6 @@
           showToast(t("car.unsupported"), 3600);
           return;
         }
-        if (!carPipAllowedHere()) {
-          showToast(t("car.notHere"), 4200);
-          return;
-        }
         prepareCarStream();
         startCarPainting();
         carVideo.play().catch(() => {});
@@ -5577,7 +5584,12 @@
         } catch (e) {
           stopCarPainting();
           state.carMode = false;
-          showToast(t("car.failed", { code: e?.name || "Error" }), 4200);
+          const code = e?.name || "Error";
+          // Only after a real refusal: the Home Screen app may not get floating video on iOS.
+          showToast(isStandaloneApp() && !carPipAllowedHere()
+            ? t("car.notHere", { code })
+            : t("car.failed", { code }), 5200);
+          if (isStandaloneApp()) openInSafariRow.hidden = false;
         }
         applyVisualSettings();
       }
