@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Teleprompter Pro</title>
+  <title>LyricSync</title>
 
   <!-- PWA / Web App Tags (iOS & Android) -->
-  <meta name="application-name" content="Teleprompter Pro">
+  <meta name="application-name" content="LyricSync">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Teleprompter Pro">
+  <meta name="apple-mobile-web-app-title" content="LyricSync">
   <meta name="theme-color" content="#101112">
   <meta name="format-detection" content="telephone=no">
 
@@ -680,10 +680,6 @@
       width: 100%;
       overflow: hidden;
       background: var(--bg);
-    }
-
-    .stage.mirrored .stage-flip {
-      transform: scaleX(-1);
     }
 
     .stage-flip {
@@ -1483,69 +1479,175 @@
     .repertoire-result[data-status="synced"] { color: #8ae0aa; }
     .control-deck > summary::-webkit-details-marker { display: none; }
     .control-deck[open] > summary { background: var(--surface-2); color: var(--text); }
-    .control-deck[open] > summary svg { transform: rotate(180deg); }
 
+    /* ================= AJUSTES PANEL (iOS grouped list) ================= */
     .control-panel {
       position: absolute;
       top: calc(100% + 6px);
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(calc(100% - 24px), 804px);
-      max-height: min(70vh, 460px);
-      max-height: min(calc(100dvh - var(--safe-top) - var(--safe-bottom) - 110px), 460px);
+      right: max(12px, calc((100% - 860px) / 2 + 12px));
+      width: min(calc(100vw - 24px), 380px);
+      max-height: min(calc(100dvh - var(--safe-top) - var(--safe-bottom) - 110px), 680px);
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: 12px;
+      padding: 14px;
       display: grid;
-      gap: 12px;
-      border-radius: 16px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-1);
-      box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
+      gap: 18px;
+      border-radius: 22px;
+      background: #161718;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
+      animation: offset-panel-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform-origin: top right;
     }
 
-    .content-actions, .view-options, .timing-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .control-deck > summary svg { flex: none; opacity: 0.9; }
 
-    .content-actions > *, .view-options > * { flex: 1 0 auto; }
-    .content-actions > button { padding-inline: 10px; }
+    .quick-actions { display: flex; gap: 8px; }
 
-    .control-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: end;
-      gap: 12px;
-    }
-
-    .control-field {
-      display: grid;
-      gap: 5px;
+    .quick-action {
+      flex: 1 1 0;
       min-width: 0;
-      color: var(--text-secondary);
+      height: 68px;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 4px;
+      border: 0;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.9);
       font-size: 12px;
+      font-weight: 500;
+    }
+
+    .quick-action span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .quick-action:hover { background: rgba(255, 255, 255, 0.1); }
+    .quick-action:active { background: rgba(255, 255, 255, 0.16); transform: none; }
+    .quick-action.is-danger { color: #ff6b6b; }
+
+    .set-section { display: grid; gap: 7px; }
+
+    .set-title {
+      margin: 0;
+      padding: 0 6px;
+      font-size: 13px;
       font-weight: 600;
+      color: rgba(235, 235, 245, 0.5);
     }
 
-    .control-field .seg-group {
-      background: var(--surface-inset);
-      border-radius: 10px;
+    .set-group {
+      overflow: hidden;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .set-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 50px;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 400;
+      text-align: left;
+    }
+
+    /* Hairline between rows, inset from the left like iOS lists. */
+    .set-row + .set-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14px;
+      right: 0;
+      height: 0.5px;
+      background: rgba(235, 235, 245, 0.14);
+    }
+
+    .set-row-stack { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+    .set-row-head { display: flex; align-items: center; justify-content: space-between; }
+    .set-label { font-size: 15px; font-weight: 400; color: var(--text); }
+    .set-caption { font-size: 13px; font-weight: 500; color: rgba(235, 235, 245, 0.6); }
+
+    .set-toggle:hover, .set-action:hover { background: rgba(255, 255, 255, 0.04); }
+    .set-toggle:active, .set-action:active { background: rgba(255, 255, 255, 0.08); transform: none; }
+    .set-toggle-inline { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 32px; padding: 0; background: transparent; border: 0; }
+    .set-toggle-inline:hover, .set-toggle-inline:active { background: transparent; }
+    .set-action { font-weight: 500; color: var(--accent); }
+    .set-action.is-danger { color: #ff6b6b; }
+
+    /* iOS-style switch driven by aria-pressed. */
+    .switch {
+      position: relative;
+      flex: none;
+      width: 46px;
+      height: 28px;
+      border-radius: 14px;
+      background: rgba(120, 120, 128, 0.36);
+      transition: background 0.2s ease;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    [aria-pressed="true"] > .switch { background: var(--accent); }
+    [aria-pressed="true"] > .switch::after { transform: translateX(18px); }
+
+    .set-group .seg-group {
+      height: auto;
       padding: 2px;
+      border-radius: 10px;
+      background: rgba(120, 120, 128, 0.24);
     }
 
-    .control-field .seg-btn {
-      min-height: 44px;
+    .set-group .seg-btn {
+      min-height: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
       box-shadow: none;
     }
 
-    .control-field .seg-btn.active {
-      background: var(--surface-3);
-      color: var(--text);
+    .set-group .seg-btn.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
-    .range-field, .accent-field {
+    .set-select {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 34px;
+      padding: 0 30px 0 12px;
+      border: 0;
+      border-radius: 9px;
+      background: rgba(120, 120, 128, 0.24) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ebebf5' stroke-opacity='.6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .set-section .audit-strip { margin-top: 2px; }
+
+    .range-field {
       min-height: 44px;
       display: flex;
       align-items: center;
@@ -1559,11 +1661,8 @@
     }
 
     .range-field .slider-val { min-width: 37px; }
-    #btnFocusToggle[aria-pressed="true"] {
-      color: var(--accent);
-      border-color: rgba(var(--accent-rgb), .55);
-    }
-    .plain-lyrics-reading .focus-setting, .plain-lyrics-reading :is(#btnSolidGuide, #btnProgressToggle) {
+    .plain-lyrics-reading .focus-setting, .plain-lyrics-reading :is(#btnSolidGuide, #btnProgressToggle),
+    .plain-lyrics-reading .set-section:has(#btnSolidGuide) .set-title {
       display: none;
     }
     .color-dots { gap: 0; padding: 0; }
@@ -1633,9 +1732,9 @@
     .spotify-lyrics-actions { flex-wrap: wrap; }
     .spotify-lyrics-actions:has(> [hidden] + [hidden]) { display: none; }
     #btnEstimatedScroll[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-    .timing-controls { display: none; border-top: 1px solid var(--border-subtle); padding-top: 10px; }
+    .timing-controls { display: none; }
     .spotify-live .timing-controls, .timed-reading .timing-controls,
-    .app-header:has(.sync-bar.visible) .timing-controls { display: flex; }
+    .app-header:has(.sync-bar.visible) .timing-controls { display: grid; }
 
     .audit-strip { margin: 0; max-width: none; }
 
@@ -1645,7 +1744,6 @@
       justify-content: safe center;
     }
 
-    .stage.mirrored .empty-stage { transform: scaleX(-1); }
 
     .empty-card {
       width: min(100%, 420px);
@@ -1735,10 +1833,8 @@
     .media-dock { right: calc(12px + var(--safe-right)); }
 
     @media (max-width: 500px) {
-      .control-grid { grid-template-columns: 1fr; }
       .app-brand { gap: 5px; }
       .brand-pro { display: none; }
-      .content-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .modal-header, .modal-body, .modal-footer { padding-inline: 12px; }
       .modal { align-self: flex-start; }
     }
@@ -1769,7 +1865,7 @@
             <path d="M8 9h9m-9 5h12M8 19h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             <path d="M5 14h1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <span>Teleprompter<span class="brand-pro"> Pro</span></span>
+          <span>LyricSync</span>
         </div>
         <button id="btnPlay" class="btn-primary">
           <span id="playIcon" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
@@ -1777,55 +1873,46 @@
         </button>
         <details id="controlDeck" class="control-deck">
           <summary aria-controls="controlPanel">
-            Controles
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Ajustes</span>
           </summary>
           <div id="controlPanel" class="control-panel">
-            <div class="content-actions">
-              <button id="btnMusic" class="btn-action">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                <span>Música</span>
-              </button>
-              <button id="btnEdit" class="btn-action">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                <span>Editar texto</span>
-              </button>
-              <button id="btnReset" class="btn-action">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-                <span>Reiniciar</span>
-              </button>
-              <button id="btnNewSession" class="btn-new">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-                <span>Novo</span>
-              </button>
+            <div class="quick-actions">
+              <button id="btnMusic" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Música</span></button>
+              <button id="btnEdit" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Editar letra</span></button>
+              <button id="btnReset" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reiniciar</span></button>
+              <button id="btnNewSession" class="quick-action is-danger" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span>Novo</span></button>
             </div>
-            <div class="control-grid">
-              <div class="control-field">
-                <span id="modeLabel">Visualização</span>
-                <div class="seg-group" id="animModeGroup" role="group" aria-labelledby="modeLabel">
+
+            <section class="set-section" aria-labelledby="setDisplayTitle">
+              <h3 id="setDisplayTitle" class="set-title">Exibição</h3>
+              <div class="set-group">
+                <div class="set-row set-row-stack">
+                  <span id="modeLabel" class="set-caption">Visualização</span>
+                  <div class="seg-group" id="animModeGroup" role="group" aria-labelledby="modeLabel">
                   <button class="seg-btn active" data-mode="scroll">Rolagem</button>
                   <button class="seg-btn" data-mode="card">Card</button>
                 </div>
-              </div>
-              <div class="control-field">
-                <span id="lineLabel">Linhas por trecho</span>
-                <div class="seg-group" id="lineModeGroup" role="group" aria-labelledby="lineLabel">
+                </div>
+                <div class="set-row set-row-stack">
+                  <span id="lineLabel" class="set-caption">Linhas por trecho</span>
+                  <div class="seg-group" id="lineModeGroup" role="group" aria-labelledby="lineLabel">
                   <button class="seg-btn active" data-lines="auto">Auto</button>
                   <button class="seg-btn" data-lines="1">1</button>
                   <button class="seg-btn" data-lines="2">2</button>
                   <button class="seg-btn" data-lines="3">3</button>
                 </div>
-              </div>
-              <div id="manualSpeed" class="control-field">
-                <label for="speedRange">Velocidade de leitura</label>
-                <div class="range-field">
-                  <input id="speedRange" type="range" min="0.2" max="10.0" step="0.1" value="1.0" aria-label="Velocidade">
-                  <span id="speedVal" class="slider-val">1.0x</span>
                 </div>
-              </div>
-              <div id="cardAnticipationSetting" class="control-field" hidden>
-                <label for="cardAnticipation">Antecipação da troca</label>
-                <select id="cardAnticipation" class="btn-action">
+                <div id="manualSpeed" class="set-row set-row-stack">
+                  <div class="set-row-head">
+                    <label for="speedRange" class="set-caption">Velocidade</label>
+                    <span id="speedVal" class="slider-val">1.0x</span>
+                  </div>
+                  <input id="speedRange" type="range" min="0.2" max="10.0" step="0.1" value="1.0" aria-label="Velocidade">
+                </div>
+                <div id="cardAnticipationSetting" class="set-row" hidden>
+                  <label for="cardAnticipation" class="set-label">Antecipação da troca</label>
+                  <select id="cardAnticipation" class="set-select">
                   <option value="0">Desligado</option>
                   <option value="0.1">0,1 s</option>
                   <option value="0.2">0,2 s</option>
@@ -1833,33 +1920,24 @@
                   <option value="0.4">0,4 s</option>
                   <option value="0.5">0,5 s</option>
                 </select>
-              </div>
-              <div class="control-field focus-setting">
-                <div class="range-field">
-                  <button id="btnFocusToggle" class="btn-action" aria-pressed="true">Foco</button>
-                  <input id="focusRange" type="range" min="5" max="50" step="1" value="28" aria-label="Opacidade dos versos fora de foco">
-                  <span id="focusVal" class="slider-val">28%</span>
                 </div>
               </div>
-              <div class="control-field">
-                <div class="view-options" role="group" aria-label="Opções visuais">
-                  <button id="btnSolidGuide" class="btn-action" title="Estilo do guia de leitura">
-                    <svg id="solidGuideIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="7"/></svg>
-                    <span>Realce</span>
-                  </button>
-                  <button id="btnProgressToggle" class="btn-action active" title="Barra de Progresso do Trecho">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="20" height="6" rx="3"/><rect x="4" y="11" width="10" height="2" rx="1" fill="currentColor" stroke="none"/></svg>
-                    <span>Progresso</span>
-                  </button>
-                  <button id="btnMirror" class="btn-action" title="Espelhar Texto">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16l-4-4 4-4"/><path d="M17 8l4 4-4 4"/><path d="M3 12h18"/></svg>
-                    <span>Espelho</span>
-                  </button>
+            </section>
+
+            <section class="set-section" aria-labelledby="setHighlightTitle">
+              <h3 id="setHighlightTitle" class="set-title">Destaque</h3>
+              <div class="set-group">
+                <div class="set-row set-row-stack focus-setting">
+                  <button id="btnFocusToggle" class="set-toggle set-toggle-inline" type="button" aria-pressed="true"><span class="set-label">Foco</span><span class="switch" aria-hidden="true"></span></button>
+                  <div class="range-field">
+                    <input id="focusRange" type="range" min="5" max="50" step="1" value="28" aria-label="Opacidade dos versos fora de foco">
+                    <span id="focusVal" class="slider-val">28%</span>
+                  </div>
                 </div>
-              </div>
-              <div class="control-field">
-                <div class="accent-field">
-                  <span>Cor de destaque</span>
+                <button id="btnSolidGuide" class="set-row set-toggle" type="button" aria-pressed="false"><span class="set-label">Realce sólido</span><span class="switch" aria-hidden="true"></span></button>
+                <button id="btnProgressToggle" class="set-row set-toggle active" type="button" aria-pressed="true"><span class="set-label">Barra de progresso</span><span class="switch" aria-hidden="true"></span></button>
+                <div class="set-row">
+                  <span class="set-label">Cor</span>
                   <div class="color-dots">
                     <button class="color-dot active" data-color="#facc15" data-rgb="250, 204, 21" style="--swatch:#facc15" aria-label="Amarelo"></button>
                     <button class="color-dot" data-color="#ffffff" data-rgb="255, 255, 255" style="--swatch:#ffffff" aria-label="Branco"></button>
@@ -1867,25 +1945,23 @@
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="timing-controls" role="group" aria-label="Ajustes de sincronização">
-              <button id="btnResync" class="sync-btn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
-                <span>Alinhar verso</span>
-              </button>
-              <button id="btnAudit" class="sync-btn">Auditar</button>
-              <button id="btnExitSync" class="sync-btn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                <span>Encerrar</span>
-              </button>
-            </div>
-            <div id="auditStrip" class="audit-strip">
+            </section>
+
+            <section class="set-section timing-controls" aria-labelledby="setSyncTitle">
+              <h3 id="setSyncTitle" class="set-title">Sincronia</h3>
+              <div class="set-group">
+                <button id="btnResync" class="set-row set-action" type="button">Alinhar verso atual</button>
+                <button id="btnAudit" class="set-row set-toggle" type="button" aria-pressed="false"><span class="set-label">Auditar tempos</span><span class="switch" aria-hidden="true"></span></button>
+                <button id="btnExitSync" class="set-row set-action is-danger" type="button">Encerrar sincronia</button>
+              </div>
+              <div id="auditStrip" class="audit-strip">
               <span>Origem: <b id="auditOrigin">Vazio</b></span>
               <span>Verso: <b id="auditVerse">0/0</b></span>
               <span>Áudio: <b id="auditAudio">00:00.0</b></span>
               <span>Efetivo: <b id="auditEff">00:00.0</b></span>
               <span>Alvo: <b id="auditTarget">--:--.-</b></span>
             </div>
+            </section>
           </div>
         </details>
       </div>
@@ -1918,8 +1994,8 @@
           <div class="empty-icon-wrap">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           </div>
-          <h2 class="empty-title" aria-live="polite">Letra ou roteiro</h2>
-          <p class="empty-desc">Abra uma música ou adicione sua própria letra ou roteiro.</p>
+          <h2 class="empty-title" aria-live="polite">Cante com a letra</h2>
+          <p class="empty-desc">Toque uma música no Spotify ou no YouTube, ou adicione sua própria letra.</p>
           <div class="empty-actions">
             <button id="btnEmptyMusic" class="btn-primary">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -2042,7 +2118,7 @@
   <div id="editModal" class="modal-backdrop">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
       <div class="modal-header">
-        <h2 class="modal-title" id="editTitle">Editar roteiro ou letra</h2>
+        <h2 class="modal-title" id="editTitle">Editar letra</h2>
         <button id="btnCloseEdit" class="btn-icon" aria-label="Fechar editor"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="modal-body">
@@ -2059,7 +2135,7 @@
             </button>
           </div>
         </div>
-        <textarea id="scriptInput" aria-label="Roteiro ou letra" placeholder="Digite ou cole o texto. Aceita LRC com tempos como [00:15.40]."></textarea>
+        <textarea id="scriptInput" aria-label="Letra" placeholder="Digite ou cole o texto. Aceita LRC com tempos como [00:15.40]."></textarea>
       </div>
       <div class="modal-footer">
         <p id="editTrackNote" class="edit-track-note" hidden></p>
@@ -2107,7 +2183,7 @@
             </div>
 
             <div id="spLiveDesc" style="font-size:12.5px;color:#d4d4d8;line-height:1.48;">
-              Conecte sua conta e dê play no Spotify. O Teleprompter segue a faixa atual e carrega a letra com sincronização quando disponível.
+              Conecte sua conta e dê play no Spotify. O LyricSync segue a faixa atual e carrega a letra com sincronização quando disponível.
             </div>
 
             <div id="spDisconnectedActions" style="display:flex;gap:8px;">
@@ -2215,7 +2291,6 @@
         accentRgb: "250, 204, 21",
         solidGuide: false,
         showProgressBar: true,
-        mirrored: false,
         // Scroll engine
         scrollFloat: 0,
         activeIndex: 0,
@@ -2269,9 +2344,9 @@
       /* ================= DOM REFS ================= */
       const $ = id => document.getElementById(id);
       const btnPlay = $("btnPlay"), playIcon = $("playIcon"), playLabel = $("playLabel");
-      const btnReset = $("btnReset"), btnSolidGuide = $("btnSolidGuide"), solidGuideIcon = $("solidGuideIcon");
+      const btnReset = $("btnReset"), btnSolidGuide = $("btnSolidGuide");
       const btnProgressToggle = $("btnProgressToggle"), btnNewSession = $("btnNewSession");
-      const btnMirror = $("btnMirror"), btnMusic = $("btnMusic"), btnEdit = $("btnEdit");
+      const btnMusic = $("btnMusic"), btnEdit = $("btnEdit");
       const speedRange = $("speedRange"), speedVal = $("speedVal");
       const btnFocusToggle = $("btnFocusToggle"), focusRange = $("focusRange"), focusVal = $("focusVal");
       const lineModeGroup = $("lineModeGroup"), animModeGroup = $("animModeGroup");
@@ -2332,7 +2407,6 @@
           if (typeof saved.accentRgb === "string") state.accentRgb = saved.accentRgb;
           if (typeof saved.solidGuide === "boolean") state.solidGuide = saved.solidGuide;
           if (typeof saved.showProgressBar === "boolean") state.showProgressBar = saved.showProgressBar;
-          if (typeof saved.mirrored === "boolean") state.mirrored = saved.mirrored;
           if (Number.isFinite(saved.syncOffset) && Math.abs(saved.syncOffset) <= 30) {
             state.syncOffset = Math.round(saved.syncOffset * 10) / 10 + 0;
           }
@@ -2353,7 +2427,6 @@
             accentRgb: state.accentRgb,
             solidGuide: state.solidGuide,
             showProgressBar: state.showProgressBar,
-            mirrored: state.mirrored,
             syncOffset: state.syncOffset
           }));
         } catch (e) {}
@@ -3426,7 +3499,6 @@
         document.documentElement.style.setProperty("--focus-opacity", effFocus.toFixed(2));
 
         setControlPressed(btnSolidGuide, state.solidGuide);
-        solidGuideIcon.setAttribute("fill", state.solidGuide ? "currentColor" : "none");
         readingGuide.classList.toggle("solid", state.solidGuide);
         highlightViewport.classList.toggle("solid-text", state.solidGuide);
         cardCurrentBox.classList.toggle("solid", state.solidGuide);
@@ -3435,8 +3507,6 @@
         scrollProgressBar.classList.toggle("hidden", !state.showProgressBar);
         cardProgressBar.classList.toggle("hidden", !state.showProgressBar);
 
-        setControlPressed(btnMirror, state.mirrored);
-        stage.classList.toggle("mirrored", state.mirrored);
 
         btnFocusToggle.classList.toggle("off", !state.focusEnabled);
         btnFocusToggle.setAttribute("aria-pressed", String(state.focusEnabled));
@@ -3464,7 +3534,7 @@
         document.body.classList.toggle("spotify-live", state.spLiveActive);
         document.body.classList.toggle("timed-reading", state.syncActive && validTs);
         document.body.classList.toggle("plain-lyrics-reading", isPlain && !state.tapRecording);
-        scroller.setAttribute("aria-label", isPlain ? "Letra completa" : "Roteiro ou letra");
+        scroller.setAttribute("aria-label", isPlain ? "Letra completa" : "Letra");
         const isCard = state.animMode === "card" && !isPlain;
         const canAnticipate = isCard && state.syncActive && validTs && state.verses.length > 1;
         cardAnticipationSetting.hidden = !canAnticipate;
@@ -3916,12 +3986,6 @@
         showToast(state.showProgressBar ? "Barra de progresso ativada" : "Barra de progresso desativada", 1600);
       });
 
-      btnMirror.addEventListener("click", () => {
-        state.mirrored = !state.mirrored;
-        applyVisualSettings();
-        savePrefs();
-      });
-
       speedRange.addEventListener("input", () => {
         state.speed = parseFloat(speedRange.value);
         speedVal.textContent = state.speed.toFixed(1) + "x";
@@ -4230,7 +4294,7 @@
         if (!text) {
           resetSession(false);
           editModal.classList.remove("open");
-          showToast("Roteiro limpo.");
+          showToast("Letra limpa.");
           return;
         }
         setPlaying(false);
@@ -4247,7 +4311,7 @@
         buildTracks();
         applyVisualSettings();
         editModal.classList.remove("open");
-        showToast(parsed.hasLrc ? `LRC carregado (${state.verses.length} versos sincronizados)!` : `Roteiro salvo (${state.verses.length} versos)!`);
+        showToast(parsed.hasLrc ? `LRC carregado (${state.verses.length} versos sincronizados)!` : `Letra salva (${state.verses.length} versos)!`);
       });
 
       /* ================= MULTI-SOURCE FREE LYRICS ENGINE ================= */
