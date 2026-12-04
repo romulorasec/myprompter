@@ -735,7 +735,7 @@
     }
 
     .scroller .verse {
-      color: rgba(255, 255, 255, max(0.48, var(--focus-opacity)));
+      color: rgba(255, 255, 255, max(0.2, var(--focus-opacity)));
     }
 
     /* Clipped High-Contrast Mirror Layer */
@@ -815,7 +815,7 @@
       padding: 10px 20px;
       font-weight: 700;
       line-height: 1.3;
-      color: rgba(255, 255, 255, max(0.48, var(--focus-opacity)));
+      color: rgba(255, 255, 255, max(0.2, var(--focus-opacity)));
       text-align: left;
       pointer-events: auto;
       cursor: pointer;
@@ -3163,7 +3163,7 @@
       function applyVisualSettings() {
         document.documentElement.style.setProperty("--accent", state.accentColor);
         document.documentElement.style.setProperty("--accent-rgb", state.accentRgb);
-        const effFocus = state.focusEnabled ? 0.48 + 0.52 * (state.focusLevel / 100) : 1;
+        const effFocus = state.focusEnabled ? 0.2 + 0.8 * (state.focusLevel / 100) : 1;
         document.documentElement.style.setProperty("--focus-opacity", effFocus.toFixed(2));
 
         setControlPressed(btnSolidGuide, state.solidGuide);
