@@ -1,4 +1,4 @@
-const CACHE_NAME = "teleprompter-pro-v17";
+const CACHE_NAME = "teleprompter-pro-v18";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 const SHELL_URLS = new Set(APP_SHELL.map(path => new URL(path, self.registration.scope).href));
 const INDEX_URL = new URL("./index.html", self.registration.scope).href;

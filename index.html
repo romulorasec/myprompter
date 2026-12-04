@@ -39,7 +39,7 @@
       --accent-text: #09090b;
       --danger: #ef4444;
       --spotify: #1db954;
-      --focus-opacity: 0.10;
+      --focus-opacity: 0.28;
       --radius-panel: 18px;
       --radius-ctrl: 11px;
       --radius-seg: 8px;
@@ -391,8 +391,9 @@
       bottom: calc(14px + var(--safe-bottom) + var(--media-dock-clearance, 0px));
       z-index: 35;
       display: flex;
+      flex-direction: column;
       align-items: flex-end;
-      gap: 8px;
+      gap: 10px;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
       touch-action: manipulation;
       transition: bottom 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -527,19 +528,18 @@
 
     .offset-pill {
       position: relative;
+      width: 40px;
       height: 40px;
-      padding: 0 14px 0 12px;
-      gap: 7px;
+      padding: 0;
       border-radius: 20px;
       color: rgba(235, 235, 245, 0.62);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
       opacity: 0.72;
-      transition: opacity 0.2s ease, background 0.15s ease;
+      transition: opacity 0.2s ease, color 0.2s ease, background 0.15s ease;
     }
 
-    /* 44pt hit area around a 40px visual. */
+    .offset-pill svg { display: block; margin: 0 auto; }
+    .offset-pill.is-set { color: var(--accent); opacity: 0.9; }
+
     .offset-pill::after { content: ""; position: absolute; inset: -2px; }
     .offset-pill:hover, .offset-pill:focus-visible { opacity: 1; }
     .offset-pill:active { transform: none; background: rgba(60, 62, 64, 0.6); }
@@ -691,6 +691,10 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      /* Lyrics fade in from the bottom edge and fade out at the top edge. */
+      --stage-fade: clamp(36px, 14%, 120px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--stage-fade), #000 calc(100% - var(--stage-fade)), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 var(--stage-fade), #000 calc(100% - var(--stage-fade)), transparent 100%);
     }
 
     /* Clean Empty State */
@@ -878,7 +882,7 @@
     }
 
     .scroller .verse {
-      color: rgba(255, 255, 255, max(0.2, var(--focus-opacity)));
+      color: rgba(255, 255, 255, max(0.05, var(--focus-opacity)));
     }
 
     /* Clipped High-Contrast Mirror Layer */
@@ -958,7 +962,7 @@
       padding: 10px 20px;
       font-weight: 700;
       line-height: 1.3;
-      color: rgba(255, 255, 255, max(0.2, var(--focus-opacity)));
+      color: rgba(255, 255, 255, max(0.05, var(--focus-opacity)));
       text-align: left;
       pointer-events: auto;
       cursor: pointer;
@@ -1833,8 +1837,8 @@
               <div class="control-field focus-setting">
                 <div class="range-field">
                   <button id="btnFocusToggle" class="btn-action" aria-pressed="true">Foco</button>
-                  <input id="focusRange" type="range" min="0" max="100" step="1" value="10" aria-label="Nível de Foco">
-                  <span id="focusVal" class="slider-val">10%</span>
+                  <input id="focusRange" type="range" min="5" max="50" step="1" value="28" aria-label="Opacidade dos versos fora de foco">
+                  <span id="focusVal" class="slider-val">28%</span>
                 </div>
               </div>
               <div class="control-field">
@@ -1977,10 +1981,8 @@
     <span class="sp-fab-dot" aria-hidden="true"></span>
   </button>
   <div id="offsetDock" class="offset-dock" data-expanded="false" hidden>
-    <button id="offsetToggle" class="offset-pill" type="button" aria-expanded="false" aria-controls="offsetPanel">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-      <span id="offsetPillVal" class="offset-value">Off</span>
-      <span class="sr-only">Sincronia fina</span>
+    <button id="offsetToggle" class="offset-pill" type="button" aria-expanded="false" aria-controls="offsetPanel" aria-label="Sincronia fina: desligada">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
     </button>
     <div id="offsetPanel" class="offset-panel" role="group" aria-label="Sincronia fina">
       <button id="offsetCollapse" class="offset-head" type="button" aria-expanded="true" aria-controls="offsetPanel" aria-label="Recolher sincronia fina">
@@ -2206,7 +2208,7 @@
         isPlaying: false,
         speed: 1.0,
         focusEnabled: true,
-        focusLevel: 10,
+        focusLevel: 28,         // opacity (%) of the lines outside the highlight, 5..50
         lineMode: "auto",
         animMode: "scroll",
         accentColor: "#facc15",
@@ -2293,7 +2295,7 @@
       const btnOffsetMinus = $("btnOffsetMinus"), btnOffsetPlus = $("btnOffsetPlus"), btnResync = $("btnResync");
       const btnOffsetFineMinus = $("btnOffsetFineMinus"), btnOffsetFinePlus = $("btnOffsetFinePlus"), btnOffsetOff = $("btnOffsetOff");
       const spFab = $("spFab"), spFabMenu = $("spFabMenu"), spFabTrack = $("spFabTrack"), floatDock = $("floatDock");
-      const offsetToggle = $("offsetToggle"), offsetCollapse = $("offsetCollapse"), offsetPillVal = $("offsetPillVal");
+      const offsetToggle = $("offsetToggle"), offsetCollapse = $("offsetCollapse");
       const offsetDock = $("offsetDock"), offsetFineCaption = $("offsetFineCaption"), offsetCoarseCaption = $("offsetCoarseCaption");
       const btnAudit = $("btnAudit"), btnExitSync = $("btnExitSync");
       const auditStrip = $("auditStrip"), auditOrigin = $("auditOrigin"), auditVerse = $("auditVerse");
@@ -2317,7 +2319,11 @@
           if (!raw) return;
           const saved = JSON.parse(raw);
           if (typeof saved.speed === "number") state.speed = saved.speed;
-          if (typeof saved.focusLevel === "number") state.focusLevel = saved.focusLevel;
+          if (typeof saved.focusLevel === "number") {
+            // Before v2 the slider was a 0-100 level mapped to 20%-100% opacity: convert it.
+            const pct = saved.focusScale === 2 ? saved.focusLevel : 20 + 0.8 * saved.focusLevel;
+            state.focusLevel = Math.round(Math.max(5, Math.min(50, pct)));
+          }
           if (typeof saved.focusEnabled === "boolean") state.focusEnabled = saved.focusEnabled;
           if (["auto", "1", "2", "3"].includes(saved.lineMode)) state.lineMode = saved.lineMode;
           if (["scroll", "card"].includes(saved.animMode)) state.animMode = saved.animMode;
@@ -2338,6 +2344,7 @@
           localStorage.setItem(PREFS_KEY, JSON.stringify({
             speed: state.speed,
             focusLevel: state.focusLevel,
+            focusScale: 2,
             focusEnabled: state.focusEnabled,
             lineMode: state.lineMode,
             animMode: state.animMode,
@@ -3415,7 +3422,7 @@
       function applyVisualSettings() {
         document.documentElement.style.setProperty("--accent", state.accentColor);
         document.documentElement.style.setProperty("--accent-rgb", state.accentRgb);
-        const effFocus = state.focusEnabled ? 0.2 + 0.8 * (state.focusLevel / 100) : 1;
+        const effFocus = state.focusEnabled ? state.focusLevel / 100 : 1;
         document.documentElement.style.setProperty("--focus-opacity", effFocus.toFixed(2));
 
         setControlPressed(btnSolidGuide, state.solidGuide);
@@ -3492,10 +3499,11 @@
         const activeOffset = state.spEstimatedScroll ? state.estimatedOffset : state.syncOffset;
         const offsetIsOff = activeOffset === 0;
         const offsetText = offsetIsOff ? "Off" : (activeOffset > 0 ? "+" : "") + activeOffset.toFixed(1) + "s";
-        for (const el of [syncOffsetVal, offsetPillVal]) {
-          el.textContent = offsetText;
-          el.classList.toggle("is-set", !offsetIsOff);
-        }
+        syncOffsetVal.textContent = offsetText;
+        syncOffsetVal.classList.toggle("is-set", !offsetIsOff);
+        // The collapsed button is icon-only: tinted when an adjustment is active.
+        offsetToggle.classList.toggle("is-set", !offsetIsOff);
+        offsetToggle.setAttribute("aria-label", offsetIsOff ? "Sincronia fina: desligada" : `Sincronia fina: ${offsetText}`);
         btnOffsetOff.disabled = offsetIsOff;
         const canOffset = validTs || state.spEstimatedScroll;
         offsetDock.hidden = !((state.syncActive || mediaLoaded) && canOffset);
