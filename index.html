@@ -1923,7 +1923,7 @@
             </button>
             <button id="btnEmptyEdit" class="btn-action">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              <span>Editar texto</span>
+              <span>Add Lyrics</span>
             </button>
             <button id="btnEmptyRetry" class="btn-primary" hidden>Tentar novamente</button>
           </div>
@@ -3292,7 +3292,7 @@
         btnEmptyMusic.hidden = waiting && status === "error" && Boolean(btnEmptyRetry);
         btnEmptyEdit.hidden = waiting && status === "loading";
         if (emptyEditLabel) emptyEditLabel.textContent = waiting && ["missing", "error"].includes(status)
-          ? "Adicionar letra" : idleEmptyEditLabel;
+          ? "Add Lyrics" : idleEmptyEditLabel;
         if (spotifyLyricsNotice) spotifyLyricsNotice.hidden = !isPlain;
         if (spotifyLyricsStatus) {
           spotifyLyricsStatus.textContent = !isPlain ? "" : state.spEstimatedScroll
@@ -4039,8 +4039,8 @@
       $("btnSpotifyConnect").addEventListener("click", startSpotifyLogin);
       $("btnSpotifySyncStart").addEventListener("click", () => {
         if (state.spLiveActive) {
-          stopSpotifyLiveSync();
-          showToast("Spotify Live pausado.");
+          musicModal.classList.remove("open");
+          stopSpotifyLiveToStart();
         } else {
           startSpotifyLiveSync();
         }
@@ -4058,10 +4058,16 @@
           closeSpotifyFabMenu();
         }
       });
+      // Stopping live mode returns to the clean start screen instead of leaving the
+      // last song's lyrics behind in manual mode.
+      function stopSpotifyLiveToStart() {
+        resetSession(false);
+        showToast("Sincronia ao vivo parada.");
+      }
+
       $("spFabStop").addEventListener("click", () => {
         closeSpotifyFabMenu();
-        stopSpotifyLiveSync();
-        showToast("Sincronia ao vivo parada.");
+        stopSpotifyLiveToStart();
       });
       $("spFabOpen").addEventListener("click", closeSpotifyFabMenu);
       floatDock.addEventListener("keydown", e => {
