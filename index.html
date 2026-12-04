@@ -1522,6 +1522,8 @@
     .quick-action span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .quick-action:hover { background: rgba(255, 255, 255, 0.1); }
     .quick-action:active { background: rgba(255, 255, 255, 0.16); transform: none; }
+    .quick-action[aria-disabled="true"] { opacity: 0.38; cursor: not-allowed; }
+    .quick-action[aria-disabled="true"]:is(:hover, :active) { background: rgba(255, 255, 255, 0.06); }
     .quick-action.is-danger { color: #ff6b6b; }
 
     .set-section { display: grid; gap: 7px; }
@@ -1879,7 +1881,7 @@
           <div id="controlPanel" class="control-panel">
             <div class="quick-actions">
               <button id="btnMusic" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Música</span></button>
-              <button id="btnEdit" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Editar letra</span></button>
+              <button id="btnEdit" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span id="editLyricsLabel">Add Lyrics</span></button>
               <button id="btnReset" class="quick-action" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reiniciar</span></button>
               <button id="btnNewSession" class="quick-action is-danger" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span>Novo</span></button>
             </div>
@@ -1890,7 +1892,7 @@
                 <div class="set-row set-row-stack">
                   <span id="modeLabel" class="set-caption">Visualização</span>
                   <div class="seg-group" id="animModeGroup" role="group" aria-labelledby="modeLabel">
-                  <button class="seg-btn active" data-mode="scroll">Rolagem</button>
+                  <button class="seg-btn active" data-mode="scroll">Scroll</button>
                   <button class="seg-btn" data-mode="card">Card</button>
                 </div>
                 </div>
@@ -2118,7 +2120,7 @@
   <div id="editModal" class="modal-backdrop">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
       <div class="modal-header">
-        <h2 class="modal-title" id="editTitle">Editar letra</h2>
+        <h2 class="modal-title" id="editTitle">Add Lyrics</h2>
         <button id="btnCloseEdit" class="btn-icon" aria-label="Fechar editor"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="modal-body">
@@ -3492,7 +3494,26 @@
         button.setAttribute("aria-pressed", String(pressed));
       }
 
+      /* Lyrics the user wrote or saved can be edited; lyrics imported automatically
+         (Spotify Live, YouTube/Spotify link, search) are read-only. */
+      const USER_LYRICS_ORIGINS = new Set(["Manual", "LRC Manual", "Letra salva neste aparelho", "Letra editada", "Tap-Sync"]);
+
+      function getLyricsEditMode() {
+        if (!state.verses.length) return "add";
+        return USER_LYRICS_ORIGINS.has(state.syncOrigin) ? "edit" : "locked";
+      }
+
+      function updateEditLyricsButton() {
+        const mode = getLyricsEditMode();
+        const label = mode === "add" ? "Add Lyrics" : "Edit Lyrics";
+        const text = $("editLyricsLabel");
+        if (text) text.textContent = label;
+        btnEdit.setAttribute("aria-disabled", String(mode === "locked"));
+        btnEdit.title = mode === "locked" ? "Letra importada automaticamente" : "";
+      }
+
       function applyVisualSettings() {
+        updateEditLyricsButton();
         document.documentElement.style.setProperty("--accent", state.accentColor);
         document.documentElement.style.setProperty("--accent-rgb", state.accentRgb);
         const effFocus = state.focusEnabled ? state.focusLevel / 100 : 1;
@@ -3956,7 +3977,7 @@
       btnReset.addEventListener("click", resetToStart);
       btnNewSession.addEventListener("click", () => resetSession(true));
 
-      btnEmptyMusic.addEventListener("click", () => musicModal.classList.add("open"));
+      btnEmptyMusic.addEventListener("click", openMusicModal);
       btnEmptyRetry?.addEventListener("click", () => startSpotifyLyricsSearch());
       btnRetryLyrics?.addEventListener("click", () => startSpotifyLyricsSearch());
       btnEstimatedScroll?.addEventListener("click", () => {
@@ -4219,12 +4240,19 @@
             : "";
         }
         if (!state.spLiveActive) setPlaying(false);
+        $("editTitle").textContent = state.verses.length ? "Edit Lyrics" : "Add Lyrics";
         scriptInput.value = state.rawText;
         updateTextStats();
         editModal.classList.add("open");
       }
 
-      btnEdit.addEventListener("click", openTextEditor);
+      btnEdit.addEventListener("click", () => {
+        if (getLyricsEditMode() === "locked") {
+          showToast("Letras importadas não podem ser editadas.");
+          return;
+        }
+        openTextEditor();
+      });
 
       $("btnCloseEdit").addEventListener("click", () => editModal.classList.remove("open"));
       scriptInput.addEventListener("input", updateTextStats);
@@ -4506,10 +4534,20 @@
       }
 
       /* ================= MUSIC SYNC MODAL ================= */
-      btnMusic.addEventListener("click", () => {
+      /* Open the music sheet on the tab of whatever source is running right now. */
+      function showMusicTab(tabId) {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+      }
+
+      function openMusicModal() {
         updateSpotifyAuthUI();
+        if (state.spLiveActive) showMusicTab("tabSpotify");
+        else if (state.audioSource === "youtube" || state.audioSource === "spotify-embed") showMusicTab("tabLink");
         musicModal.classList.add("open");
-      });
+      }
+
+      btnMusic.addEventListener("click", openMusicModal);
       $("btnCloseMusic").addEventListener("click", () => musicModal.classList.remove("open"));
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
