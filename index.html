@@ -2443,7 +2443,9 @@
           "car.on": "Car mode on. Open Waze: the lyrics stay on top.",
           "car.off": "Car mode off.",
           "car.unsupported": "This device can't float the lyrics over other apps.",
-          "car.failed": "Couldn't open the floating lyrics. Try again.",
+          "car.failed": "Couldn't open the floating lyrics ({code}). Try again.",
+          "car.preparing": "Getting the floating lyrics ready. Tap again.",
+          "car.notHere": "This iPhone doesn't allow floating video in the Home Screen app. Open LyricSync in Safari to use Car mode.",
           "car.waiting": "Waiting for lyrics…",
           "car.noTiming": "Lyrics without timing"
         },
@@ -2575,7 +2577,9 @@
           "car.on": "Modo carro ativado. Abra o Waze: a letra fica por cima.",
           "car.off": "Modo carro desativado.",
           "car.unsupported": "Este aparelho não consegue deixar a letra flutuando sobre outros apps.",
-          "car.failed": "Não foi possível abrir a letra flutuante. Tente de novo.",
+          "car.failed": "Não foi possível abrir a letra flutuante ({code}). Tente de novo.",
+          "car.preparing": "Preparando a letra flutuante. Toque de novo.",
+          "car.notHere": "Este iPhone não permite vídeo flutuante no app da tela inicial. Abra o LyricSync no Safari para usar o modo carro.",
           "car.waiting": "Aguardando a letra…",
           "car.noTiming": "Letra sem sincronização"
         }
@@ -3990,6 +3994,7 @@
         const canOffset = validTs || state.spEstimatedScroll;
         offsetDock.hidden = !((state.syncActive || mediaLoaded) && canOffset);
         carFab.hidden = !(state.carMode || state.spLiveActive || mediaLoaded || !isEmpty);
+        if (!carFab.hidden) prepareCarStream();
         setControlPressed(carFab, state.carMode);
         setControlPressed(btnCarMode, state.carMode);
         if (offsetDock.hidden) setOffsetExpanded(false);
@@ -5442,9 +5447,16 @@
         carCanvas.width = CAR_W;
         carCanvas.height = CAR_H;
         carCtx = carCanvas.getContext("2d");
-        drawCarFrame(true);
         carVideo.srcObject = carCanvas.captureStream(15);
+        drawCarFrame(true);
         carVideo.play().catch(() => {});
+        // A second paint after the stream is attached gives the video its first frame.
+        setTimeout(() => drawCarFrame(true), 120);
+      }
+
+      function carPipAllowedHere() {
+        return typeof carVideo.webkitSupportsPresentationMode !== "function"
+          || carVideo.webkitSupportsPresentationMode("picture-in-picture");
       }
 
       function getCarVerseIndex() {
@@ -5533,31 +5545,39 @@
         carTimer = null;
       }
 
+      /* iOS only opens the floating window inside the tap itself: nothing may be awaited
+         before the request. The stream is warmed up ahead of time so it is ready by then. */
       async function enterCarMode() {
         if (!carSupported()) {
           showToast(t("car.unsupported"), 3600);
           return;
         }
+        if (!carPipAllowedHere()) {
+          showToast(t("car.notHere"), 4200);
+          return;
+        }
         prepareCarStream();
         startCarPainting();
+        carVideo.play().catch(() => {});
+        if (carVideo.readyState < 1) {
+          // Still warming up: asking now would happen outside the tap and be refused.
+          stopCarPainting();
+          showToast(t("car.preparing"), 2600);
+          return;
+        }
         try {
-          const playing = carVideo.play();
           if (document.pictureInPictureEnabled && typeof carVideo.requestPictureInPicture === "function") {
-            if (carVideo.readyState < 1) {
-              await new Promise(resolve => carVideo.addEventListener("loadedmetadata", resolve, { once: true }));
-            }
             await carVideo.requestPictureInPicture();
           } else {
             carVideo.webkitSetPresentationMode("picture-in-picture");
           }
-          await playing?.catch?.(() => {});
           state.carMode = true;
           controlDeck.open = false;
           showToast(t("car.on"), 3400);
         } catch (e) {
           stopCarPainting();
           state.carMode = false;
-          showToast(t("car.failed"), 3200);
+          showToast(t("car.failed", { code: e?.name || "Error" }), 4200);
         }
         applyVisualSettings();
       }
