@@ -381,7 +381,9 @@
       background: rgba(var(--accent-rgb), 0.14);
     }
 
-    /* ================= FLOATING OFFSET DOCK (translucent card, bottom-right) ================= */
+    /* ================= FLOATING OFFSET DOCK (iOS-style frosted glass) =================
+       Concentric radii (outer 24 = inner 12 + 12 padding), system font, grouped
+       capsules with hairline dividers instead of separate boxed buttons. */
     .offset-dock {
       position: fixed;
       right: calc(12px + var(--safe-right));
@@ -389,26 +391,26 @@
       z-index: 35;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 8px 9px 9px;
-      border-radius: 20px;
-      background: rgba(24, 26, 27, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-      backdrop-filter: blur(18px) saturate(150%);
+      gap: 10px;
+      padding: 12px;
+      border-radius: 24px;
+      background: rgba(34, 36, 38, 0.52);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38), inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(28px) saturate(180%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
       touch-action: manipulation;
-      animation: offset-dock-in 0.22s ease-out;
-      transition: bottom 0.2s ease;
+      animation: offset-dock-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: bottom 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .offset-dock { background: rgba(24, 26, 27, 0.94); }
+      .offset-dock { background: rgba(34, 36, 38, 0.95); }
     }
 
     @keyframes offset-dock-in {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: none; }
     }
 
     body:has(#tapRecBar.visible) .offset-dock { display: none; }
@@ -417,92 +419,89 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      padding: 0 3px;
+      gap: 16px;
+      padding: 0 4px;
     }
 
     .offset-title {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.6);
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(235, 235, 245, 0.6);
     }
 
     .offset-readout {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
-      font-size: 15px;
-      font-weight: 800;
       color: var(--accent);
     }
 
-    .offset-readout.is-off { color: rgba(255, 255, 255, 0.5); font-weight: 700; }
+    .offset-readout.is-off { color: rgba(235, 235, 245, 0.4); }
 
-    .offset-body { display: flex; align-items: flex-end; gap: 8px; }
+    .offset-body { display: flex; align-items: flex-start; gap: 10px; }
 
     .offset-group {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 5px;
+      align-items: stretch;
+      gap: 6px;
     }
-
-    .offset-row { display: flex; align-items: center; gap: 4px; }
 
     .offset-caption {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.6);
-      white-space: nowrap;
-    }
-
-    .offset-sep {
-      align-self: stretch;
-      width: 1px;
-      margin: 2px 1px;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .offset-btn, .offset-off {
-      height: 40px;
-      min-width: 44px;
-      padding: 0 8px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-variant-numeric: tabular-nums;
-      font-size: 12.5px;
-      font-weight: 700;
-      touch-action: manipulation;
-    }
-
-    .offset-btn:hover { background: rgba(255, 255, 255, 0.15); }
-
-    .offset-btn:active {
-      background: rgba(var(--accent-rgb), 0.3);
-      border-color: rgba(var(--accent-rgb), 0.55);
-    }
-
-    .offset-btn-fine {
-      width: 44px;
-      padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 22px;
+      font-size: 11px;
       font-weight: 500;
-      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+      color: rgba(235, 235, 245, 0.45);
     }
 
-    .offset-off { min-width: 56px; }
-
-    .offset-off:not(:disabled) {
-      border-color: rgba(var(--accent-rgb), 0.5);
-      color: var(--accent);
+    .offset-seg-group {
+      display: flex;
+      overflow: hidden;
+      border-radius: 12px;
+      background: rgba(120, 120, 128, 0.32);
     }
 
-    .offset-off:disabled { opacity: 0.4; }
+    .offset-seg {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 52px;
+      height: 38px;
+      padding: 0 6px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      touch-action: manipulation;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    /* Short hairline between segments, like UIStepper / UISegmentedControl. */
+    .offset-seg + .offset-seg::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: rgba(235, 235, 245, 0.2);
+    }
+
+    .offset-seg:hover { background: rgba(255, 255, 255, 0.07); }
+    .offset-seg:active { background: rgba(255, 255, 255, 0.2); transform: none; }
+    .offset-seg svg { display: block; margin: 0 auto; }
+
+    .offset-seg-glyph { min-width: 46px; }
+
+    .offset-seg-off { min-width: 50px; font-weight: 600; color: var(--accent); }
+    .offset-seg-off:disabled { color: rgba(235, 235, 245, 0.3); opacity: 1; }
+    .offset-seg-off:disabled:hover { background: transparent; }
 
     .audit-strip {
       max-width: 760px;
@@ -1601,8 +1600,8 @@
       .card-stage { padding-block: 4px; }
       .card-stage.active { row-gap: 4px; }
       .card-prev, .card-next { padding-block: 5px; }
-      .offset-dock { padding: 5px 7px 6px; gap: 6px; border-radius: 16px; }
-      .offset-btn, .offset-off { height: 34px; }
+      .offset-dock { padding: 8px; gap: 6px; border-radius: 20px; }
+      .offset-seg { height: 32px; }
       .offset-caption { display: none; }
     }
 
@@ -1830,20 +1829,19 @@
     </div>
     <div class="offset-body">
       <div class="offset-group">
+        <div class="offset-seg-group">
+          <button id="btnOffsetFineMinus" class="offset-seg offset-seg-glyph" type="button" aria-label="Diminuir ajuste em 0,1 segundo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+          <button id="btnOffsetFinePlus" class="offset-seg offset-seg-glyph" type="button" aria-label="Aumentar ajuste em 0,1 segundo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+        </div>
         <span id="offsetFineCaption" class="offset-caption">Fino 0.1s</span>
-        <div class="offset-row">
-          <button id="btnOffsetFineMinus" class="offset-btn offset-btn-fine" type="button" aria-label="Diminuir ajuste em 0,1 segundo">&minus;</button>
-          <button id="btnOffsetFinePlus" class="offset-btn offset-btn-fine" type="button" aria-label="Aumentar ajuste em 0,1 segundo">+</button>
-        </div>
       </div>
-      <div class="offset-sep" aria-hidden="true"></div>
       <div class="offset-group">
-        <span id="offsetCoarseCaption" class="offset-caption">Passo 0.3s</span>
-        <div class="offset-row">
-          <button id="btnOffsetMinus" class="offset-btn" type="button" aria-label="Diminuir ajuste em 0,3 segundo">&minus;0.3s</button>
-          <button id="btnOffsetOff" class="offset-off" type="button" aria-label="Desligar ajuste de tempo">Off</button>
-          <button id="btnOffsetPlus" class="offset-btn" type="button" aria-label="Aumentar ajuste em 0,3 segundo">+0.3s</button>
+        <div class="offset-seg-group">
+          <button id="btnOffsetMinus" class="offset-seg" type="button" aria-label="Diminuir ajuste em 0,3 segundo">&minus;0.3s</button>
+          <button id="btnOffsetOff" class="offset-seg offset-seg-off" type="button" aria-label="Desligar ajuste de tempo">Off</button>
+          <button id="btnOffsetPlus" class="offset-seg" type="button" aria-label="Aumentar ajuste em 0,3 segundo">+0.3s</button>
         </div>
+        <span id="offsetCoarseCaption" class="offset-caption">Passo 0.3s</span>
       </div>
     </div>
   </div>
